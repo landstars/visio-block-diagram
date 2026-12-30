@@ -1,0 +1,161 @@
+{
+  "title": "FPGA 板卡时钟树（Clock Tree）",
+  "caption": "图 4  FPGA 板卡时钟树",
+  "page": "auto",
+  "palette": "apple-flat",
+  "direction": "LR",
+  "legend": true,
+  "notes": [
+    "注：虚线为可选的 25 MHz 备份晶振（旁路接入 PLL）；标注为输出频率与电平标准。"
+  ],
+  "nodes": [
+    {
+      "id": "xo",
+      "text": "温补晶振",
+      "sub": "OCXO 10 MHz",
+      "kind": "clock",
+      "shape": "stadium",
+      "col": 0,
+      "row": 1.2,
+      "w": 1.25,
+      "h": 0.52
+    },
+    {
+      "id": "pll",
+      "text": "时钟发生器",
+      "sub": "LMK04828 · 双 PLL",
+      "kind": "clock",
+      "col": 1,
+      "row": 1.2,
+      "w": 1.55,
+      "h": 0.7
+    },
+    {
+      "id": "buf",
+      "text": "扇出缓冲",
+      "sub": "CDCLVD1213 · 1:8",
+      "kind": "clock",
+      "col": 2,
+      "row": 1.2,
+      "w": 1.45,
+      "h": 0.6
+    },
+    {
+      "id": "fpga",
+      "text": "主控 FPGA",
+      "sub": "XC7K325T",
+      "kind": "core",
+      "col": 3,
+      "row": 1.2,
+      "w": 1.35,
+      "h": 0.66
+    },
+    {
+      "id": "adc",
+      "text": "ADC 采样时钟",
+      "sub": "1.25 GHz · LVDS",
+      "kind": "analog",
+      "col": 3,
+      "row": 0.0,
+      "w": 1.55,
+      "h": 0.54
+    },
+    {
+      "id": "ddr",
+      "text": "DDR3 参考",
+      "sub": "200 MHz · SSTL",
+      "kind": "memory",
+      "col": 3,
+      "row": 3.2,
+      "w": 1.45,
+      "h": 0.54
+    },
+    {
+      "id": "eth",
+      "text": "以太网 PHY",
+      "sub": "25 MHz · HCSL",
+      "kind": "io",
+      "col": 3,
+      "row": 2.4,
+      "w": 1.45,
+      "h": 0.54
+    },
+    {
+      "id": "aux",
+      "text": "备份晶振",
+      "sub": "25 MHz · 可选备份",
+      "kind": "sub",
+      "col": 1,
+      "row": 2.4,
+      "w": 1.25,
+      "h": 0.5,
+      "dashed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "xo",
+      "to": "pll",
+      "label": "10 MHz REF",
+      "kind": "clock",
+      "bus": true
+    },
+    {
+      "from": "pll",
+      "to": "buf",
+      "label": "差分时钟",
+      "kind": "clock",
+      "bus": true
+    },
+    {
+      "from": "buf",
+      "to": "fpga",
+      "label": "200 MHz",
+      "kind": "clock",
+      "bus": true
+    },
+    {
+      "from": "buf",
+      "to": "adc",
+      "label": "1.25 GHz",
+      "kind": "clock",
+      "exit": "top",
+      "enter": "left"
+    },
+    {
+      "from": "buf",
+      "to": "ddr",
+      "label": "200 MHz",
+      "kind": "clock",
+      "exit": "bottom",
+      "enter": "left"
+    },
+    {
+      "from": "buf",
+      "to": "eth",
+      "label": "25 MHz",
+      "kind": "clock",
+      "exit": "bottom",
+      "enter": "left"
+    },
+    {
+      "from": "aux",
+      "to": "pll",
+      "label": "",
+      "kind": "clock",
+      "dashed": true,
+      "exit": "top",
+      "enter": "bottom"
+    }
+  ],
+  "style": {
+    "gap_y": 0.16,
+    "gap_x": 0.42,
+    "aspect": 1.5
+  },
+  "fonts": {
+    "ascii": "Times New Roman",
+    "cjk": "SimSun"
+  },
+  "target_page": "A4L"
+}

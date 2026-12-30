@@ -1,0 +1,195 @@
+{
+  "title": "电池管理系统（BMS）板卡原理框图",
+  "caption": "图 3  电池管理系统（BMS）板卡原理框图",
+  "page": "auto",
+  "palette": "apple-flat",
+  "direction": "LR",
+  "legend": true,
+  "notes": [
+    "注：电芯采样与均衡为模拟域，AFE 与主控之间为 SPI 隔离；CAN 与充电机通信。"
+  ],
+  "groups": [
+    {
+      "id": "g_sense",
+      "title": "电芯采样与均衡",
+      "kind": "analog"
+    },
+    {
+      "id": "g_ctrl",
+      "title": "主控与通信",
+      "kind": "core"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cell",
+      "text": "电芯阵列",
+      "sub": "16S · 3.2 V 磷酸铁锂",
+      "kind": "analog",
+      "shape": "stadium",
+      "col": 0,
+      "row": 0.8,
+      "w": 1.45,
+      "h": 0.5
+    },
+    {
+      "id": "afe",
+      "text": "AFE 模拟前端",
+      "sub": "BQ76952 · 16 通道",
+      "kind": "analog",
+      "group": "g_sense",
+      "col": 1,
+      "row": 0.8,
+      "w": 1.65,
+      "h": 0.72
+    },
+    {
+      "id": "bal",
+      "text": "被动均衡",
+      "sub": "100 mA 旁路",
+      "kind": "analog",
+      "group": "g_sense",
+      "col": 2,
+      "row": 0.8,
+      "w": 1.25,
+      "h": 0.56
+    },
+    {
+      "id": "mcu",
+      "text": "主控 MCU",
+      "sub": "STM32L476 · 低功耗",
+      "kind": "core",
+      "group": "g_ctrl",
+      "col": 3,
+      "row": 0.8,
+      "w": 1.65,
+      "h": 0.74
+    },
+    {
+      "id": "can",
+      "text": "CAN 收发器",
+      "sub": "隔离 500 kbps",
+      "kind": "io",
+      "group": "g_ctrl",
+      "col": 4,
+      "row": 0.8,
+      "w": 1.35,
+      "h": 0.54
+    },
+    {
+      "id": "iso",
+      "text": "SPI 隔离",
+      "sub": "数字隔离器",
+      "kind": "io",
+      "col": 2,
+      "row": 2.2,
+      "w": 1.25,
+      "h": 0.54
+    },
+    {
+      "id": "chg",
+      "text": "充电控制",
+      "sub": "继电器 + 预充",
+      "kind": "power",
+      "col": 4,
+      "row": 2.2,
+      "w": 1.35,
+      "h": 0.54
+    },
+    {
+      "id": "temp",
+      "text": "温度采样",
+      "sub": "NTC ×8",
+      "kind": "analog",
+      "col": 1,
+      "row": 2.2,
+      "w": 1.2,
+      "h": 0.52
+    },
+    {
+      "id": "pwr",
+      "text": "板载电源",
+      "sub": "12 V → 5 V / 3.3 V",
+      "kind": "power",
+      "col": 3,
+      "row": 2.2,
+      "w": 1.4,
+      "h": 0.54
+    }
+  ],
+  "edges": [
+    {
+      "from": "cell",
+      "to": "afe",
+      "label": "16S 电压",
+      "kind": "analog",
+      "bus": true,
+      "arrow": "end"
+    },
+    {
+      "from": "afe",
+      "to": "bal",
+      "label": "均衡控制",
+      "kind": "control",
+      "arrow": "end"
+    },
+    {
+      "from": "afe",
+      "to": "iso",
+      "label": "SPI",
+      "kind": "data",
+      "exit": "bottom",
+      "enter": "top",
+      "arrow": "both"
+    },
+    {
+      "from": "iso",
+      "to": "mcu",
+      "label": "SPI 隔离",
+      "kind": "data",
+      "exit": "right",
+      "enter": "left",
+      "arrow": "both"
+    },
+    {
+      "from": "temp",
+      "to": "afe",
+      "label": "NTC",
+      "kind": "analog",
+      "exit": "top",
+      "enter": "bottom"
+    },
+    {
+      "from": "mcu",
+      "to": "can",
+      "label": "CAN",
+      "kind": "data",
+      "bus": true,
+      "exit": "right",
+      "enter": "left",
+      "arrow": "both"
+    },
+    {
+      "from": "mcu",
+      "to": "chg",
+      "label": "充电使能",
+      "kind": "control",
+      "exit": "right",
+      "enter": "left",
+      "arrow": "end"
+    },
+    {
+      "from": "pwr",
+      "to": "mcu",
+      "label": "3.3 V",
+      "kind": "power",
+      "exit": "top",
+      "enter": "bottom"
+    }
+  ],
+  "fonts": {
+    "ascii": "Times New Roman",
+    "cjk": "SimSun"
+  },
+  "target_page": "A4L"
+}

@@ -1,0 +1,206 @@
+{
+  "title": "某型通信终端整机系统原理框图",
+  "caption": "图 1  整机系统原理框图（系统级）",
+  "page": "auto",
+  "palette": "apple-flat",
+  "direction": "LR",
+  "legend": true,
+  "notes": [
+    "注：实线为业务/数据通路，虚线为控制与管理通路；虚线框为外置或可选部件。"
+  ],
+  "groups": [
+    {
+      "id": "g_rf",
+      "title": "射频前端",
+      "kind": "rf"
+    },
+    {
+      "id": "g_bb",
+      "title": "基带处理单元",
+      "kind": "core"
+    },
+    {
+      "id": "g_pwr",
+      "title": "供电与时钟",
+      "kind": "sub",
+      "dashed": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ant",
+      "text": "天线阵列",
+      "sub": "4×4 MIMO",
+      "kind": "rf",
+      "shape": "stadium",
+      "col": 0,
+      "row": 1.5,
+      "w": 1.15,
+      "h": 0.5
+    },
+    {
+      "id": "fe",
+      "text": "射频前端模组",
+      "sub": "LNA + PA + 开关",
+      "kind": "rf",
+      "group": "g_rf",
+      "col": 1,
+      "row": 1.5,
+      "w": 1.5,
+      "h": 0.66
+    },
+    {
+      "id": "trx",
+      "text": "收发信机",
+      "sub": "AD9361 · 2×2",
+      "kind": "rf",
+      "group": "g_rf",
+      "col": 2,
+      "row": 1.5,
+      "w": 1.55,
+      "h": 0.7
+    },
+    {
+      "id": "fpga",
+      "text": "基带处理 FPGA",
+      "sub": "XC7Z035 · 双核 A9",
+      "kind": "core",
+      "group": "g_bb",
+      "col": 3,
+      "row": 1.5,
+      "w": 1.85,
+      "h": 0.8
+    },
+    {
+      "id": "ddr",
+      "text": "DDR3",
+      "sub": "1 GB",
+      "kind": "memory",
+      "group": "g_bb",
+      "col": 4,
+      "row": 0.4,
+      "w": 1.15,
+      "h": 0.5
+    },
+    {
+      "id": "emmc",
+      "text": "eMMC",
+      "sub": "8 GB",
+      "kind": "memory",
+      "group": "g_bb",
+      "col": 4,
+      "row": 2.4,
+      "w": 1.15,
+      "h": 0.5
+    },
+    {
+      "id": "eth",
+      "text": "千兆以太网",
+      "sub": "RJ45",
+      "kind": "io",
+      "col": 5,
+      "row": 1.5,
+      "w": 1.35,
+      "h": 0.6
+    },
+    {
+      "id": "clk",
+      "text": "时钟单元",
+      "sub": "OCXO + 时钟树",
+      "kind": "clock",
+      "group": "g_pwr",
+      "col": 2,
+      "row": 3.4,
+      "w": 1.4,
+      "h": 0.58
+    },
+    {
+      "id": "pwr",
+      "text": "电源单元",
+      "sub": "AC/DC + 多路 DC-DC",
+      "kind": "power",
+      "group": "g_pwr",
+      "col": 3,
+      "row": 3.4,
+      "w": 1.75,
+      "h": 0.62
+    }
+  ],
+  "edges": [
+    {
+      "from": "ant",
+      "to": "fe",
+      "label": "RF",
+      "kind": "analog"
+    },
+    {
+      "from": "fe",
+      "to": "trx",
+      "label": "射频",
+      "kind": "analog"
+    },
+    {
+      "from": "trx",
+      "to": "fpga",
+      "label": "LVDS 基带 I/Q",
+      "kind": "data",
+      "bus": true,
+      "arrow": "both"
+    },
+    {
+      "from": "fpga",
+      "to": "ddr",
+      "label": "DDR3",
+      "kind": "data",
+      "bus": true,
+      "arrow": "both"
+    },
+    {
+      "from": "fpga",
+      "to": "emmc",
+      "label": "eMMC",
+      "kind": "data",
+      "exit": "right",
+      "enter": "left",
+      "arrow": "both"
+    },
+    {
+      "from": "fpga",
+      "to": "eth",
+      "label": "RGMII",
+      "kind": "data",
+      "exit": "right",
+      "enter": "left",
+      "arrow": "both"
+    },
+    {
+      "from": "clk",
+      "to": "trx",
+      "label": "参考时钟",
+      "kind": "clock",
+      "exit": "top",
+      "enter": "bottom"
+    },
+    {
+      "from": "pwr",
+      "to": "fpga",
+      "label": "多路电源",
+      "kind": "power",
+      "exit": "top",
+      "enter": "bottom"
+    }
+  ],
+  "fonts": {
+    "ascii": "Times New Roman",
+    "cjk": "SimSun"
+  },
+  "target_page": "A4L",
+  "style": {
+    "gap_x": 0.42,
+    "gap_y": 0.19,
+    "group_pad": 0.1,
+    "group_title_h": 0.18,
+    "pad_x": 0.17,
+    "pad_y": 0.08
+  }
+}

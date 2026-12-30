@@ -1,0 +1,167 @@
+{
+  "title": "AFE 信号链模块连接关系图",
+  "caption": "图 3  AFE 信号链模块连接关系图",
+  "page": "auto",
+  "palette": "apple-flat",
+  "direction": "LR",
+  "notes": [
+    "注：AIN± 为差分输入；VREF 与 MCLK 由下方基准/时钟单元提供，反馈网络以虚线表示。"
+  ],
+  "nodes": [
+    {
+      "id": "in",
+      "text": "差分输入",
+      "sub": "±10 V",
+      "kind": "io",
+      "shape": "stadium",
+      "col": 0,
+      "row": 1.2,
+      "w": 1.05,
+      "h": 0.48
+    },
+    {
+      "id": "prot",
+      "text": "输入保护",
+      "sub": "TVS + 限流",
+      "kind": "analog",
+      "col": 1,
+      "row": 1.2,
+      "w": 1.15,
+      "h": 0.56
+    },
+    {
+      "id": "ina",
+      "text": "仪表放大器",
+      "sub": "AD8421 · G=10",
+      "kind": "analog",
+      "col": 2,
+      "row": 1.2,
+      "w": 1.55,
+      "h": 0.66
+    },
+    {
+      "id": "filter",
+      "text": "抗混叠滤波",
+      "sub": "RC 二阶 · fc=20 kHz",
+      "kind": "analog",
+      "col": 3,
+      "row": 1.2,
+      "w": 1.65,
+      "h": 0.66
+    },
+    {
+      "id": "adc",
+      "text": "ADC",
+      "sub": "AD7768 · 24-bit 8 通道",
+      "kind": "analog",
+      "col": 4,
+      "row": 1.2,
+      "w": 1.75,
+      "h": 0.72
+    },
+    {
+      "id": "fpga",
+      "text": "FPGA",
+      "sub": "数据接收与处理",
+      "kind": "core",
+      "col": 5,
+      "row": 1.2,
+      "w": 1.55,
+      "h": 0.7
+    },
+    {
+      "id": "vref",
+      "text": "基准源",
+      "sub": "ADR4550 · 5 V",
+      "kind": "analog",
+      "col": 4,
+      "row": 4.4,
+      "w": 1.35,
+      "h": 0.56
+    },
+    {
+      "id": "clk",
+      "text": "低抖动时钟",
+      "sub": "OCXO · 25 MHz",
+      "kind": "clock",
+      "col": 3,
+      "row": 3.9,
+      "w": 1.35,
+      "h": 0.56
+    },
+    {
+      "id": "fb",
+      "text": "反馈网络",
+      "sub": "R/C 补偿",
+      "kind": "sub",
+      "col": 2,
+      "row": -0.6,
+      "w": 1.2,
+      "h": 0.52,
+      "dashed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "in",
+      "to": "prot",
+      "label": "AIN±",
+      "kind": "analog"
+    },
+    {
+      "from": "prot",
+      "to": "ina",
+      "label": "差分",
+      "kind": "analog"
+    },
+    {
+      "from": "ina",
+      "to": "filter",
+      "label": "差分",
+      "kind": "analog"
+    },
+    {
+      "from": "filter",
+      "to": "adc",
+      "label": "差分",
+      "kind": "analog"
+    },
+    {
+      "from": "adc",
+      "to": "fpga",
+      "label": "MCLK/DATA",
+      "kind": "data",
+      "bus": true
+    },
+    {
+      "from": "vref",
+      "to": "adc",
+      "label": "VREF",
+      "kind": "analog",
+      "exit": "top",
+      "enter": "bottom"
+    },
+    {
+      "from": "clk",
+      "to": "adc",
+      "label": "MCLK",
+      "kind": "clock",
+      "exit": "right",
+      "enter": "bottom"
+    },
+    {
+      "from": "fb",
+      "to": "ina",
+      "label": "补偿",
+      "kind": "control",
+      "dashed": true,
+      "exit": "bottom",
+      "enter": "top"
+    }
+  ],
+  "fonts": {
+    "ascii": "Times New Roman",
+    "cjk": "SimSun"
+  },
+  "target_page": "A4L"
+}

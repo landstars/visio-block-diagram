@@ -1,0 +1,71 @@
+# visio-block-diagram —— 工程框图绘制（Visio）
+
+把整机 / 设备（板卡）/ 电路模块的连接关系，按大厂 datasheet 与工程制图规范画成
+**Visio 原生 `.vsdx`**（每个模块独立可编辑），也可同步输出 `.svg` / `.pdf` / `.png`。
+
+## 安装（作为 Agent Skill）
+
+把本仓库整体作为 skill 目录放到宿主的 skills 目录即可，例如：
+
+```bash
+# 克隆到宿主的 skills 目录（名称用 visio-block-diagram）
+git clone https://github.com/landstars/visio-block-diagram.git <宿主 skills 目录>/visio-block-diagram
+#   WorkBuddy:     ~/.workbuddy/skills/visio-block-diagram
+#   Claude Code:   ~/.claude/skills/visio-block-diagram
+#   Codex / 其他:  对应的 skills 目录
+```
+
+目录结构即 `SKILL.md` + `scripts/` + `references/` + `examples/` + `templates/`，无需额外安装步骤。
+
+## 快速开始
+
+```bash
+python scripts/blockdiagram.py --check
+
+# 推荐流程：先写 MD 草稿（结构层）→ 草稿体检 → 渲染
+python scripts/draft_check.py examples/drafts/capture_card.md              # D1–D9 结构体检
+python scripts/draft_check.py examples/drafts/capture_card.md --render out/capture_card --preview --svg
+
+# 或者直接用 spec JSON
+python scripts/blockdiagram.py examples/soc_board.json --out out/soc_board --preview --svg
+python scripts/blockdiagram.py examples/soc_board.json --out out/soc_board --doc 报告.docx --preview --insert 报告.docx --embed png
+python scripts/check_vsdx.py out/soc_board.vsdx
+```
+
+依赖：Python 3.10+（纯标准库即可出 `.vsdx`/`.svg`）。`--preview` 额外需要本机 Visio + `pywin32`
+（未安装/未激活时自动跳过，不影响 `.vsdx`）。
+
+## 目录
+
+```
+SKILL.md                    技能说明（触发条件、流程、硬规则、体检表）
+references/draft-format.md  MD 草稿格式（方框/连线/分组/包含关系 + D1–D9 草稿体检）
+references/spec-schema.md   spec JSON 全字段
+references/style-guide.md   配图风格调研结论（ADI/TI/Xilinx/ST/华为 + 工程制图惯例）
+references/design-patterns.md  整机/板卡/模块三类框图设计范式
+examples/                   可直接运行的示例（9 个：板卡/整机/电源树/信号链/相机板/伺服/电池/时钟树/采集回放卡）
+examples/drafts/            MD 草稿示例（capture_card.md 覆盖容器分区/宽箭头/包含关系/端口备注）
+templates/                  与 examples 同构的空白模板
+scripts/draft_check.py      MD 草稿检查器（元素/连线/包含关系统计 + 结构体检 + 导出 spec / 渲染）
+scripts/blockdiagram.py     命令行入口（--doc 读 Word 页面字体 / --embed png|ole 插入 / --insert）
+scripts/docx_profile.py     读 Word 文档的页面尺寸、横竖版与中英文字体
+scripts/docx_insert.py      把图插入 Word（png 300dpi 位图 / ole 嵌入 .vsdx）
+scripts/check_vsdx.py       .vsdx 结构自检
+scripts/vbdlib/             引擎（style/text/geom/model/layout/route/vsdx/svg/preview/lint/render）
+```
+
+## 三条硬约束的实现位置
+
+| 约束 | 实现 |
+|---|---|
+| 连线横平竖直、不交叉、少折、不绕远 | `vbdlib/route.py`：候选路径 + 代价评分 + 端口方向合法性过滤 + 贴边/小折/交叉/重叠惩罚 |
+| 同边多端口等间距、关于边框中心对称 | `vbdlib/route.py::assign_ports`；`vbdlib/lint.py` E8/E9 复核 |
+| 宋体 + Times New Roman（可用 spec.fonts 覆盖）、文字居中 | `vbdlib/style.py`（每次 layout 复位）；`vbdlib/vsdx.py`（Font/AsianFont、HorzAlign=1、VerticalAlign=1） |
+| 扁平化配色 | `vbdlib/style.py`：白底 + 浅填充 + 中饱和描边，无渐变无阴影 |
+| 每条连线一次成型（单一多段线） | `vbdlib/vsdx.py::polyline`（单 Shape，MoveTo/LineTo 多行） |
+
+## 已知限制
+
+- 引擎保证"不重叠、不交叉、端口对称"，但**自动分层不保证符合你的叙事顺序**；复杂图请显式给 `col/row`。
+- 文字宽度用经验表估算（不是真实字体度量），极长型号串可能略宽/略窄，必要时显式给 `w`。
+- 斜线不走（工程框图惯例为正交）；`direction:"TB"` 支持但示例以 `LR` 为主。

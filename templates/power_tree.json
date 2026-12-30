@@ -1,0 +1,187 @@
+{
+  "title": "板卡电源树（Power Tree）",
+  "caption": "图 2  板卡电源树",
+  "page": "auto",
+  "palette": "apple-flat",
+  "direction": "LR",
+  "notes": [
+    "注：标注为各路电源的电压/电流与负载；虚线为可选负载。"
+  ],
+  "nodes": [
+    {
+      "id": "vin",
+      "text": "12 V 输入",
+      "sub": "背板供电",
+      "kind": "io",
+      "shape": "stadium",
+      "col": 0,
+      "row": 1.5,
+      "w": 1.05,
+      "h": 0.48
+    },
+    {
+      "id": "prot",
+      "text": "输入保护",
+      "sub": "TVS + 保险丝 + 防反接",
+      "kind": "power",
+      "col": 1,
+      "row": 1.5,
+      "w": 1.65,
+      "h": 0.6
+    },
+    {
+      "id": "buck1",
+      "text": "Buck 1",
+      "sub": "TPS54331 · 5 V / 3 A",
+      "kind": "power",
+      "col": 2,
+      "row": 0.2,
+      "w": 1.6,
+      "h": 0.6
+    },
+    {
+      "id": "buck2",
+      "text": "Buck 2",
+      "sub": "TPS54331 · 3.3 V / 3 A",
+      "kind": "power",
+      "col": 2,
+      "row": 1.2,
+      "w": 1.6,
+      "h": 0.6
+    },
+    {
+      "id": "buck3",
+      "text": "Buck 3",
+      "sub": "TPS54821 · 1.8 V / 8 A",
+      "kind": "power",
+      "col": 2,
+      "row": 2.2,
+      "w": 1.6,
+      "h": 0.6
+    },
+    {
+      "id": "ldo1",
+      "text": "LDO 1",
+      "sub": "TPS7A4700 · 1.0 V / 1 A",
+      "kind": "power",
+      "col": 2,
+      "row": 3.2,
+      "w": 1.6,
+      "h": 0.6
+    },
+    {
+      "id": "fpga_core",
+      "text": "FPGA 内核电源",
+      "sub": "VCCINT 1.0 V",
+      "kind": "core",
+      "col": 3,
+      "row": 3.2,
+      "w": 1.55,
+      "h": 0.56
+    },
+    {
+      "id": "fpga_aux",
+      "text": "FPGA 辅助电源",
+      "sub": "VCCAUX 1.8 V",
+      "kind": "core",
+      "col": 3,
+      "row": 2.2,
+      "w": 1.55,
+      "h": 0.56
+    },
+    {
+      "id": "io",
+      "text": "IO 与接口",
+      "sub": "3.3 V",
+      "kind": "io",
+      "col": 3,
+      "row": 1.2,
+      "w": 1.45,
+      "h": 0.56
+    },
+    {
+      "id": "ana",
+      "text": "模拟电路",
+      "sub": "5 V · 运放/ADC 模拟侧",
+      "kind": "analog",
+      "col": 3,
+      "row": 0.2,
+      "w": 1.65,
+      "h": 0.56
+    }
+  ],
+  "edges": [
+    {
+      "from": "vin",
+      "to": "prot",
+      "label": "12 V",
+      "kind": "power",
+      "bus": true
+    },
+    {
+      "from": "prot",
+      "to": "buck1",
+      "label": "12 V",
+      "kind": "power",
+      "bus": true,
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "prot",
+      "to": "buck2",
+      "label": "12 V",
+      "kind": "power",
+      "bus": true,
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "prot",
+      "to": "buck3",
+      "label": "12 V",
+      "kind": "power",
+      "bus": true,
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "prot",
+      "to": "ldo1",
+      "label": "12 V",
+      "kind": "power",
+      "bus": true,
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "buck1",
+      "to": "ana",
+      "label": "5 V / 2 A",
+      "kind": "power"
+    },
+    {
+      "from": "buck2",
+      "to": "io",
+      "label": "3.3 V / 2 A",
+      "kind": "power"
+    },
+    {
+      "from": "buck3",
+      "to": "fpga_aux",
+      "label": "1.8 V / 6 A",
+      "kind": "power"
+    },
+    {
+      "from": "ldo1",
+      "to": "fpga_core",
+      "label": "1.0 V / 1 A",
+      "kind": "power"
+    }
+  ],
+  "fonts": {
+    "ascii": "Times New Roman",
+    "cjk": "SimSun"
+  },
+  "target_page": "A4L"
+}

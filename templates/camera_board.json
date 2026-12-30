@@ -1,0 +1,197 @@
+{
+  "title": "工业相机主板原理框图",
+  "caption": "图 1  工业相机主板原理框图",
+  "page": "auto",
+  "palette": "apple-flat",
+  "direction": "LR",
+  "legend": true,
+  "notes": [
+    "注：MIPI CSI-2 与 DDR3 为高速总线（粗线）；触发/闪光为隔离控制信号。"
+  ],
+  "groups": [
+    {
+      "id": "g_core",
+      "title": "图像处理核心",
+      "kind": "core"
+    },
+    {
+      "id": "g_io",
+      "title": "对外接口",
+      "kind": "io"
+    },
+    {
+      "id": "g_pwr",
+      "title": "供电与时钟",
+      "kind": "sub",
+      "dashed": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sensor",
+      "text": "CMOS 图像传感器",
+      "sub": "IMX296 · 1440p",
+      "kind": "analog",
+      "shape": "stadium",
+      "col": 0,
+      "row": 1.2,
+      "w": 1.55,
+      "h": 0.56
+    },
+    {
+      "id": "fpga",
+      "text": "图像处理 FPGA",
+      "sub": "XC7A200T · ISP 流水线",
+      "kind": "core",
+      "group": "g_core",
+      "col": 1,
+      "row": 1.2,
+      "w": 1.75,
+      "h": 0.78
+    },
+    {
+      "id": "ddr",
+      "text": "DDR3 帧缓存",
+      "sub": "1 Gb ×2",
+      "kind": "memory",
+      "group": "g_core",
+      "col": 2,
+      "row": 0.2,
+      "w": 1.35,
+      "h": 0.54
+    },
+    {
+      "id": "emmc",
+      "text": "eMMC 存储",
+      "sub": "8 GB",
+      "kind": "memory",
+      "group": "g_core",
+      "col": 2,
+      "row": 2.2,
+      "w": 1.35,
+      "h": 0.54
+    },
+    {
+      "id": "phy",
+      "text": "千兆以太网 PHY",
+      "sub": "GigE Vision",
+      "kind": "io",
+      "group": "g_io",
+      "col": 3,
+      "row": 1.2,
+      "w": 1.5,
+      "h": 0.56
+    },
+    {
+      "id": "trig",
+      "text": "触发 / IO 隔离",
+      "sub": "光耦 4 路",
+      "kind": "io",
+      "group": "g_io",
+      "col": 3,
+      "row": 2.2,
+      "w": 1.4,
+      "h": 0.54
+    },
+    {
+      "id": "clk",
+      "text": "时钟单元",
+      "sub": "27 MHz + 扇出缓冲",
+      "kind": "clock",
+      "group": "g_pwr",
+      "col": 0,
+      "row": 3.4,
+      "w": 1.5,
+      "h": 0.56
+    },
+    {
+      "id": "pwr",
+      "text": "电源模块",
+      "sub": "多路 DC-DC",
+      "kind": "power",
+      "group": "g_pwr",
+      "col": 1,
+      "row": 3.4,
+      "w": 1.45,
+      "h": 0.56
+    }
+  ],
+  "edges": [
+    {
+      "from": "sensor",
+      "to": "fpga",
+      "label": "MIPI CSI-2 ×4",
+      "kind": "data",
+      "bus": true,
+      "arrow": "end"
+    },
+    {
+      "from": "fpga",
+      "to": "ddr",
+      "label": "DDR3",
+      "kind": "data",
+      "bus": true,
+      "exit": "right",
+      "enter": "left",
+      "arrow": "both"
+    },
+    {
+      "from": "fpga",
+      "to": "emmc",
+      "label": "eMMC",
+      "kind": "data",
+      "exit": "right",
+      "enter": "left",
+      "arrow": "both"
+    },
+    {
+      "from": "fpga",
+      "to": "phy",
+      "label": "RGMII",
+      "kind": "data",
+      "bus": true,
+      "exit": "right",
+      "enter": "left",
+      "arrow": "both"
+    },
+    {
+      "from": "fpga",
+      "to": "trig",
+      "label": "闪光 / 触发",
+      "kind": "control",
+      "exit": "bottom",
+      "enter": "left",
+      "arrow": "end"
+    },
+    {
+      "from": "clk",
+      "to": "sensor",
+      "label": "27 MHz MCLK",
+      "kind": "clock",
+      "exit": "top",
+      "enter": "bottom",
+      "arrow": "end"
+    },
+    {
+      "from": "clk",
+      "to": "fpga",
+      "label": "系统时钟",
+      "kind": "clock",
+      "exit": "right",
+      "enter": "bottom"
+    },
+    {
+      "from": "pwr",
+      "to": "fpga",
+      "label": "3 路电源",
+      "kind": "power",
+      "exit": "top",
+      "enter": "bottom"
+    }
+  ],
+  "fonts": {
+    "ascii": "Times New Roman",
+    "cjk": "SimSun"
+  },
+  "target_page": "A4L"
+}

@@ -1,0 +1,208 @@
+{
+  "title": "某型数据采集处理板卡原理框图",
+  "caption": "图 1  数据采集处理板卡原理框图",
+  "page": "auto",
+  "palette": "apple-flat",
+  "direction": "LR",
+  "legend": true,
+  "notes": [
+    "注：粗实线为主数据链路，细实线为控制/状态信号；虚线框表示可选或外置部分。"
+  ],
+  "groups": [
+    {
+      "id": "g_afe",
+      "title": "模拟前端",
+      "kind": "analog"
+    },
+    {
+      "id": "g_core",
+      "title": "处理核心",
+      "kind": "core"
+    },
+    {
+      "id": "g_pwr",
+      "title": "电源与时钟",
+      "kind": "sub",
+      "dashed": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "in",
+      "text": "模拟输入",
+      "sub": "4 通道",
+      "kind": "io",
+      "shape": "stadium",
+      "col": 0,
+      "row": 1.2,
+      "w": 1.0,
+      "h": 0.46
+    },
+    {
+      "id": "protect",
+      "text": "输入保护",
+      "sub": "TVS + 限流",
+      "kind": "analog",
+      "group": "g_afe",
+      "col": 1,
+      "row": 1.2,
+      "w": 1.15,
+      "h": 0.56
+    },
+    {
+      "id": "afe",
+      "text": "模拟前端 AFE",
+      "sub": "AD9680 · 14-bit 1.25 GSPS",
+      "kind": "analog",
+      "group": "g_afe",
+      "col": 2,
+      "row": 1.2,
+      "w": 1.75,
+      "h": 0.72
+    },
+    {
+      "id": "fpga",
+      "text": "主控 FPGA",
+      "sub": "XC7K325T-2FFG900",
+      "kind": "core",
+      "group": "g_core",
+      "col": 3,
+      "row": 1.2,
+      "w": 1.8,
+      "h": 0.82
+    },
+    {
+      "id": "ddr",
+      "text": "DDR3 SDRAM",
+      "sub": "2 Gb ×2",
+      "kind": "memory",
+      "group": "g_core",
+      "col": 4,
+      "row": 0.2,
+      "w": 1.35,
+      "h": 0.56
+    },
+    {
+      "id": "flash",
+      "text": "QSPI Flash",
+      "sub": "128 Mb",
+      "kind": "memory",
+      "group": "g_core",
+      "col": 4,
+      "row": 2.2,
+      "w": 1.35,
+      "h": 0.56
+    },
+    {
+      "id": "pcie",
+      "text": "PCIe ×4",
+      "sub": "Gen3 主机接口",
+      "kind": "io",
+      "col": 5,
+      "row": 1.2,
+      "w": 1.25,
+      "h": 0.56
+    },
+    {
+      "id": "clk",
+      "text": "时钟发生器",
+      "sub": "LMK04828",
+      "kind": "clock",
+      "group": "g_pwr",
+      "col": 2,
+      "row": 3.2,
+      "w": 1.35,
+      "h": 0.56
+    },
+    {
+      "id": "pwr",
+      "text": "电源管理",
+      "sub": "TPS65023 · 多路 DC-DC",
+      "kind": "power",
+      "group": "g_pwr",
+      "col": 3,
+      "row": 3.2,
+      "w": 1.55,
+      "h": 0.62
+    }
+  ],
+  "edges": [
+    {
+      "from": "in",
+      "to": "protect",
+      "label": "AI±",
+      "kind": "analog"
+    },
+    {
+      "from": "protect",
+      "to": "afe",
+      "label": "差分",
+      "kind": "analog"
+    },
+    {
+      "from": "afe",
+      "to": "fpga",
+      "label": "LVDS ×8",
+      "kind": "data",
+      "bus": true,
+      "arrow": "end"
+    },
+    {
+      "from": "fpga",
+      "to": "ddr",
+      "label": "DDR3",
+      "kind": "data",
+      "bus": true,
+      "arrow": "both"
+    },
+    {
+      "from": "fpga",
+      "to": "flash",
+      "label": "QSPI",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "fpga",
+      "to": "pcie",
+      "label": "PCIe ×4",
+      "kind": "data",
+      "bus": true,
+      "exit": "right",
+      "enter": "left",
+      "arrow": "both"
+    },
+    {
+      "from": "clk",
+      "to": "afe",
+      "label": "采样时钟",
+      "kind": "clock",
+      "exit": "top",
+      "enter": "bottom"
+    },
+    {
+      "from": "clk",
+      "to": "fpga",
+      "label": "REFCLK",
+      "kind": "clock",
+      "exit": "top",
+      "enter": "bottom"
+    },
+    {
+      "from": "pwr",
+      "to": "fpga",
+      "label": "1.0 V / 1.8 V",
+      "kind": "power",
+      "exit": "top",
+      "enter": "bottom"
+    }
+  ],
+  "style": {
+    "shadow": false
+  },
+  "fonts": {
+    "ascii": "Times New Roman",
+    "cjk": "SimSun"
+  },
+  "target_page": "A4L"
+}
