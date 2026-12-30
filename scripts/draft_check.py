@@ -405,6 +405,192 @@ def draft_to_spec(text: str) -> tuple[dict, list[dict]]:
     return spec, issues
 
 
+# ---------------------------------------------------------------------------
+# 布线几何预估（粗）：只用 col/row 网格 + 出/入边，猜"哪两条线会交叉、绕多远"
+# ---------------------------------------------------------------------------
+GRID_DX = 0.85      # 一列 ≈ 0.85in（粗估，仅用于长度/绕远比较）
+GRID_DY = 0.36      # 一行 ≈ 0.36in
+
+
+def _seg_hit(a, b, c, d) -> bool:
+    """两条正交线段是否交叉（端点接触不算）。"""
+    ah = abs(a[1] - b[1]) < 1e-6
+    ch = abs(c[1] - d[1]) < 1e-6
+    if ah == ch:
+        return False
+    if not ah:
+        a, b, c, d = c, d, a, b
+    y = a[1]
+    x = c[0]
+    xlo, xhi = sorted((a[0], b[0]))
+    ylo, yhi = sorted((c[1], d[1]))
+    if not (xlo + 1e-6 < x < xhi - 1e-6 and ylo + 1e-6 < y < yhi - 1e-6):
+        return False
+    return True
+
+
+def _sides_est(e, a, b):
+    """出入边判定（与 route._decide_sides 同口径：LR 主方向优先）。"""
+    if e.get("exit") and e.get("enter"):
+        return e["exit"], e["enter"]
+    dx = b[0] - a[0]
+    dy = b[1] - a[1]
+    if abs(dx) > 0.18:
+        ex, en = ("right", "left") if dx > 0 else ("left", "right")
+    elif abs(dy) > 1e-6:
+        ex, en = ("bottom", "top") if dy > 0 else ("top", "bottom")
+    else:
+        ex, en = "right", "left"
+    if e.get("exit"):
+        ex = e["exit"]
+    if e.get("enter"):
+        en = e["enter"]
+    return ex, en
+
+
+def _simplify(pts):
+    out = []
+    for p in pts:
+        if not out or abs(p[0] - out[-1][0]) > 1e-6 or abs(p[1] - out[-1][1]) > 1e-6:
+            out.append(p)
+    changed = True
+    while changed and len(out) > 2:
+        changed = False
+        for i in range(1, len(out) - 1):
+            a0, b0, c0 = out[i - 1], out[i], out[i + 1]
+            if (abs(a0[0] - b0[0]) < 1e-6 and abs(b0[0] - c0[0]) < 1e-6) or \
+               (abs(a0[1] - b0[1]) < 1e-6 and abs(b0[1] - c0[1]) < 1e-6):
+                out.pop(i)
+                changed = True
+                break
+    return out
+
+
+def _step(p, side, d=0.5):
+    dx, dy = {"left": (-d, 0), "right": (d, 0), "top": (0, -d), "bottom": (0, d)}[side]
+    return (p[0] + dx, p[1] + dy)
+
+
+def _est_candidates(a, b, ex, en):
+    """在 col/row 网格上给几条候选正交折线：两端先按出/入方向各走一个 stub，再在中间折。"""
+    A = _step(a, ex)
+    B = _step(b, en)
+    cands = []
+    def add(mid):
+        cands.append(_simplify([a, A] + list(mid) + [B, b]))
+    # 直连：只有两端"相向"才成立（右侧口→左侧口；下→上），否则必须先 stub 绕行
+    facing = (ex, en) in (("right", "left"), ("left", "right"), ("top", "bottom"), ("bottom", "top"))
+    if facing:
+        add([B])
+    add([(A[0], B[1])])
+    add([(B[0], A[1])])
+    add([((A[0] + B[0]) / 2.0, A[1]), ((A[0] + B[0]) / 2.0, B[1])])
+    add([(A[0], (A[1] + B[1]) / 2.0), (B[0], (A[1] + B[1]) / 2.0)])
+    for yy in (min(A[1], B[1]) - 1.2, max(A[1], B[1]) + 1.2):
+        add([(A[0], yy), (B[0], yy)])
+    for xx in (min(A[0], B[0]) - 1.2, max(A[0], B[0]) + 1.2):
+        add([(xx, A[1]), (xx, B[1])])
+    out, seen = [], set()
+    for c in cands:
+        key = tuple((round(x, 3), round(y, 3)) for x, y in c)
+        if key not in seen and len(c) >= 2:
+            seen.add(key)
+            out.append(c)
+    return out
+
+
+def _plen(pts) -> float:
+    return sum(abs(pts[i + 1][0] - pts[i][0]) * GRID_DX + abs(pts[i + 1][1] - pts[i][1]) * GRID_DY
+               for i in range(len(pts) - 1))
+
+
+def estimate_routing(spec: dict) -> dict:
+    """粗估布线（草稿阶段用）：在 col/row 网格上布一遍，给出
+
+    * conflicts：**自然走法**（不绕行、不刻意避让）就会交叉的边对 —— 这些在渲染时通常要绕远或改端口；
+    * detours：**避让后**路径长度 > 1.5× 直线（或 ≥3 折）的边 —— 说明该换 row/col 或改端口；
+    * bends：折点数分布。
+    只做趋势预警，不替代渲染后的 lint（真实端口/标签/字体宽度都在那边算）。
+    """
+    from vbdlib.geom import seg_intersect as _gsi  # 真实交叉判定（正交线段，端点相接不算）
+
+    pts: dict[str, tuple] = {}
+    for n in spec.get("nodes") or []:
+        if n.get("shape") == "block_arrow":
+            continue
+        if n.get("col") is not None and n.get("row") is not None:
+            pts[n["id"]] = (float(n["col"]), float(n["row"]))
+            continue
+        sp = n.get("span") or {}
+        cs, rs = sp.get("cols"), sp.get("rows")
+        if cs and rs:
+            pts[n["id"]] = ((float(cs[0]) + float(cs[-1])) / 2.0,
+                            (float(rs[0]) + float(rs[-1])) / 2.0)
+
+    def _dist(e):
+        a, b = pts[e["from"]], pts[e["to"]]
+        return abs(a[0] - b[0]) * GRID_DX + abs(a[1] - b[1]) * GRID_DY
+
+    edges = [e for e in (spec.get("edges") or []) if e["from"] in pts and e["to"] in pts]
+    edges.sort(key=_dist)
+
+    def _run(avoid: bool):
+        placed, out = [], []
+        for e in edges:
+            a, b = pts[e["from"]], pts[e["to"]]
+            ex, en = _sides_est(e, a, b)
+            best, best_cost = None, 1e9
+            for pc in _est_candidates(a, b, ex, en):
+                L = _plen(pc)
+                bends = max(0, len(pc) - 2)
+                cost = L + 1.2 * bends
+                if avoid:
+                    for _pe, pp in placed:
+                        for i in range(len(pc) - 1):
+                            for j in range(len(pp) - 1):
+                                if _gsi(pc[i], pc[i + 1], pp[j], pp[j + 1]):
+                                    cost += 6.0
+                if cost < best_cost:
+                    best_cost, best = cost, pc
+            if best is None:
+                best = [(a[0], a[1]), (b[0], b[1])]
+            placed.append((e, best))
+            out.append((e, best))
+        return out
+
+    def _pairs(routed):
+        prs = []
+        for i in range(len(routed)):
+            for j in range(i + 1, len(routed)):
+                ei, pi = routed[i]
+                ej, pj = routed[j]
+                c = 0
+                for x in range(len(pi) - 1):
+                    for y in range(len(pj) - 1):
+                        if _gsi(pi[x], pi[x + 1], pj[y], pj[y + 1]):
+                            c += 1
+                if c:
+                    prs.append((ei["from"] + "->" + ei["to"], ej["from"] + "->" + ej["to"], c))
+        return prs
+
+    natural = _run(avoid=False)
+    conflicts = _pairs(natural)
+    routed = _run(avoid=True)
+    bends_hist: dict[int, int] = {}
+    detours = []
+    for e, pp in routed:
+        nb = max(0, len(pp) - 2)
+        bends_hist[nb] = bends_hist.get(nb, 0) + 1
+        a, b = pts[e["from"]], pts[e["to"]]
+        direct = abs(a[0] - b[0]) * GRID_DX + abs(a[1] - b[1]) * GRID_DY
+        L = _plen(pp)
+        if direct > 1e-6 and (L / direct > 1.5 or nb >= 3):
+            detours.append((e["from"] + "->" + e["to"], round(L, 2), round(direct, 2), nb))
+    return {"routed": len(routed), "conflicts": conflicts,
+            "avoid_crossings": sum(c for _, _, c in _pairs(routed)),
+            "bends": dict(sorted(bends_hist.items())), "detours": detours}
+
+
 def check_draft_structure(spec: dict, g_children: dict | None = None) -> list[dict]:
     """草稿层的结构体检（不涉及几何）。"""
     issues: list[dict] = []
@@ -497,6 +683,24 @@ def check_draft_structure(spec: dict, g_children: dict | None = None) -> list[di
             add("D8", "跨列跳级（确认是否故意跨级）：%s(col %d) → %s(col %d) 跨越 %d 列"
                 % (e["from"], a, e["to"], b, abs(int(b) - int(a))), "info")
 
+    # D10/D11 布线几何预估（粗）：交叉对 + 绕远
+    try:
+        est = estimate_routing(spec)
+    except Exception:
+        est = None
+    if est:
+        # D10 交叉预警：只给"自然走法会交叉"的边对（info 级：粗估，渲染后以 lint E1 为准）
+        if est["conflicts"]:
+            top = est["conflicts"][:5]
+            add("D10", "布线预估：自然走法有 %d 处潜在交叉（渲染时会被避让/绕行；如以 lint 交叉为准）：%s%s"
+                % (len(est["conflicts"]),
+                   "；".join("%s × %s" % (a, b) for a, b, _ in top),
+                   "…" if len(est["conflicts"]) > 5 else ""), "info")
+        if est["detours"]:
+            for (k, L, d, nb) in est["detours"][:6]:
+                add("D11", "布线预估：%s 自然路径约 %.2f（直线 %.2f，%d 折）——可调 row/col 或端口让它更直"
+                    % (k, L, d, nb), "info")
+
     # D9 尺寸预估：按框数/列数估插入 A4 后的有效字号（粗估，渲染后以 lint 为准）
     cols = [n.get("col") for n in nodes if n.get("col") is not None]
     if cols:
@@ -515,12 +719,17 @@ def check_draft_structure(spec: dict, g_children: dict | None = None) -> list[di
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
-def report(issues: list[dict], n_nodes: int, n_edges: int, n_groups: int) -> tuple[int, int, int]:
+def report(issues: list[dict], n_nodes: int, n_edges: int, n_groups: int,
+           routing_est: dict | None = None) -> tuple[int, int, int]:
     errs = sum(1 for i in issues if i["severity"] == "error")
     warns = sum(1 for i in issues if i["severity"] == "warn")
     infos = sum(1 for i in issues if i["severity"] == "info")
     print("草稿体检：方框 %d 个 / 连线 %d 条 / 分组 %d 个 → error %d / warn %d / info %d"
           % (n_nodes, n_edges, n_groups, errs, warns, infos))
+    if routing_est:
+        print("布线预估：布线 %d 条 / 自然走法潜在交叉 %d 处 / 折点分布 %s / 绕远 %d 条"
+              % (routing_est.get("routed", 0), len(routing_est.get("conflicts", [])),
+                 routing_est.get("bends", {}), len(routing_est.get("detours", []))))
     for i in issues:
         print("  [%s][%s] %s" % (i["severity"], i["code"], i["msg"]))
     return errs, warns, infos
@@ -545,7 +754,12 @@ def main(argv=None) -> int:
     n_nodes = len(spec["nodes"])
     n_edges = len(spec["edges"])
     n_groups = len(spec["groups"])
-    errs, warns, infos = report(issues, n_nodes, n_edges, n_groups)
+    est = None
+    try:
+        est = estimate_routing(spec)
+    except Exception:
+        est = None
+    errs, warns, infos = report(issues, n_nodes, n_edges, n_groups, est)
 
     if args.json:
         Path(args.json).parent.mkdir(parents=True, exist_ok=True)
