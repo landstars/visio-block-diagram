@@ -1,7 +1,7 @@
 ---
 name: visio-block-diagram
 description: "工程框图绘制：把整机/设备、板卡、电路模块的连接关系画成 Visio .vsdx 原生框图。适用于整机系统原理框图、设备内模块连接图、板卡内电路模块连接图、电源树、时钟树、信号链框图。当用户说「画一张系统框图」「画板卡原理框图」「画整机框图」「画模块连接关系图」「用 Visio 画框图」「出 .vsdx 框图」「画电源树/时钟树」时触发。输出扁平化、宋体+Times New Roman、连线横平竖直不交叉的工程图风格（参考 ADI/TI/Xilinx/ST/华为 datasheet 与 IEEE/IEC 工程制图惯例）。支持先写 MD 草稿做元素/连线/包含关系统计与布线评估再转 Visio。不用于流程图、时序图、网络拓扑、思维导图。"
-version: 1.4.1
+version: 1.4.2
 display_name: 工程框图绘制（Visio）
 display_name_en: Engineering Block Diagram (Visio)
 license: MIT
@@ -161,6 +161,7 @@ python scripts/blockdiagram.py --check
 | 分组标题让开正对竖线 | 同一条边两端端口同 x、top↔bottom 且跨组标题带时，该 x 计入标题占位（`vx`），标题自动移到不压线的位置（否则线只能绕 4 折） |
 | 隔离带留呼吸空间 | `style.col_gap: {"2": 0.72}` 按列缝下标给最小缝宽（夹在两组之间的隔离器件/双向箭头 + 标签不挤） |
 | 分组标题带几何 | 标题高 `max(0.15, size/72*1.55)`、顶距 `gb.y+0.025`；`_apply_scale` 同步缩放 `pad_x/pad_y/group_pad/group_title_h` |
+| 竖向直连留白（`style.vert_gap_pad`） | 同列上下两行的竖向直连边（带标签）默认缝 `lh+0.16`，只够放字不够放箭头；`vert_gap_pad` 追加留白（默认 0，不扰既有图），`som_carrier` 设 0.26 → LPDDR4X 与 SoC 之间 0.52in，标签与箭头不再挤在一起 |
 | 文字不折行、不溢出（2026-12-31 补） | 框宽估算 `文字宽×1.05 + pad_x + 0.10`（Visio 实测比字符表宽 4~6%）；`– — → ← × · ± ° Ω µ …` 等符号按 Times 实际字宽登记；`fit_text`/E6 可用宽按 Visio 内部口径 `w − pad_x − 0.04`（「电调输出 1–2」「12 V → Vcore / Vccin」曾多折一行压边） |
 | 直连线不占车道（`style.lane_smart`） | 同 row 的左右直连线不需求竖向车道；默认关（不扰动既有示例），新图开启后列缝可按真实转弯数收缩（`som_carrier` 9.06→8.88in、`usb_dock` 11.49→9.83in） |
 
@@ -231,13 +232,13 @@ python scripts/blockdiagram.py --check
 | `capture_card.json` | 数据处理卡 + 服务器（综合） | `container` 双分区、`block_arrow` 竖向宽连接线、分组等宽、`exit_at/enter_at` 对齐、`label_side` 方位 |
 | `usb_pd_sink.json` | USB PD 受电端（低，8.4） | 最简教学例：一条主链 + PD 落底双向 CC，`aspect` 狭长；A4 主字 7.6pt |
 | `usb_dock.json` | USB-C 多功能扩展坞（低，19.5） | 嵌套分组（低速外设 ⊂ 下行接口，虚线）、树形扇出、100 W 供电路径；纵向 6 行压缩到 9.83×5.63in |
-| `som_carrier.json` | SoM + 载板两级（中，22.1） | 载板分组 + 内嵌 `g_som` 核心模块；I2C/复位 竖直走 SoM 内部通道（0 折）、40-pin 排在 SoM 正下方；`lane_smart:true`；A4 实测 8.8pt |
+| `som_carrier.json` | SoM + 载板两级（中，21.9） | 载板分组 + 内嵌 `g_som`；左列接口自上而下 DC→Type-C→RJ45→摄像头→40-pin（USB 路在 RJ45 上方、PHY 与 SoC 同行直连 0 折）；I2C/复位 竖直走 SoM 内部通道（0 折）；`lane_smart` + `vert_gap_pad:0.26` 给 LPDDR 间距留白；A4 实测 8.6pt |
 | `server_motherboard.json` | 服务器主板（高，34.4） | 双枢纽（CPU 上 / PCH 下）+ 左 PCIe + 右 DIMM/SATA/M.2 + 底管理/散热/供电三个虚线域；整数行 + `uniform_size:null` + `exit_at` 控端口顺序；同通道 DIMM 只标一次「DDR5 通道 X」 |
 | `flight_controller.json` | 飞控主板（高，32.9） | 传感器左 / 控制核心中（分组只圈 MCU + I/O 协处理器）/ 执行右 / 供电独立虚线域（孤立，不画供电线）；同总线传感器只标一次协议名 |
 
 **35 个示例按 `complexity.py` 实测分档**（阈值 低 <21 / 中 <32 / 高；分数含几何估算项，与上表 9 个基础例有重叠）：
 - **高（7）**：`capture_card`（38.2）、`st_datacard`（38.2）、`mcu_bus_matrix`（37.4）、`fpga_transceiver`（36.3）、`data_converter_card`（35.4）、`server_motherboard`（34.4）、`flight_controller`（32.9）
-- **中（11）**：`iot_gateway`（31.3）、`soc_media`（30.8）、`power_tree2`（27.9）、`radio_unit`（27.2）、`servo_drive_unit`（25.8）、`clock_tree2`（24.2）、`rf_frontend`（23.1）、`eth_switch`（23.0）、`memory_subsys`（22.5）、`som_carrier`（22.1）、`data_acq_card`（21.7）
+- **中（11）**：`iot_gateway`（31.3）、`soc_media`（30.8）、`power_tree2`（27.9）、`radio_unit`（27.2）、`servo_drive_unit`（25.8）、`clock_tree2`（24.2）、`rf_frontend`（23.1）、`eth_switch`（23.0）、`memory_subsys`（22.5）、`som_carrier`（21.9）、`data_acq_card`（21.7）
 - **低（17）**：`sat_transceiver`（20.9）、`bms_board2`（20.3）、`thermal_control`（20.1）、`auto_domain`（19.9）、`vision_board`（19.7）、`usb_dock`（19.5）、`secure_mcu`（19.0）、`pv_inverter`（18.2）、`camera_board`（12.3）、`soc_board`（12.3）、`servo_drive`（11.6）、`power_tree`（11.4）、`system_block`（11.0）、`bms_board`（9.7）、`clock_tree`（9.2）、`usb_pd_sink`（8.4）、`signal_chain`（8.3）
 
 35 套渲染成品（png/svg/pdf/vsdx）在 `gallery/`（已脱敏，可直接在 GitHub 预览）。
@@ -261,7 +262,7 @@ MD 草稿示例在 `examples/drafts/`（`capture_card.md` 覆盖全部草稿语�
 | camera_board / bms_board / clock_tree / power_tree | 1.000 | 7.9pt | 6.6pt | 7.0pt |
 | usb_pd_sink（低 8.4） | 0.959 | 7.6pt | 6.3pt | 6.8pt |
 | usb_dock（低 19.5） | 1.000 | 7.9pt | 6.6pt | 7.0pt |
-| som_carrier（中 22.1） | 1.000 | 8.8pt | 7.3pt | 7.8pt |
+| som_carrier（中 21.9） | 1.000 | 8.6pt | 7.2pt | 7.7pt |
 | flight_controller（高 32.9） | 0.956 | 8.2pt | 6.5pt | 6.9pt |
 | server_motherboard（高 34.4） | 0.903 | 8.1pt | 6.6pt | 7.0pt |
 

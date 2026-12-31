@@ -778,7 +778,9 @@ def layout(spec: Spec) -> LayoutResult:
             if e.label:
                 from .text import line_height_pt as _lhp
                 _lh = _lhp(_es) / 72.0
-                g = max(g, _lh + 0.16)
+                # vert_gap_pad：同列竖向直连边的额外留白（默认 0）。标签贴竖线两侧时
+                # 0.16 只够放字、不够放箭头，调大后箭头与标签不挤（如 SoM 的 LPDDR4X 间距）。
+                g = max(g, _lh + 0.16 + float(st.get("vert_gap_pad", 0.0) or 0.0))
         return g
 
     # 统一处理：按 row 升序，整数行占满，半行作为额外偏移

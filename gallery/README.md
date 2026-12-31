@@ -34,7 +34,7 @@
 | 24 | `rf_frontend` | 超外差射频收发前端原理框图 | 中 | 23.1 | 18 | 17 | 3 |
 | 25 | `eth_switch` | 工业以太网交换机原理框图 | 中 | 23.0 | 17 | 14 | 4 |
 | 26 | `memory_subsys` | 高速存储子系统原理框图 | 中 | 22.5 | 12 | 10 | 4 |
-| 27 | `som_carrier` | 核心模块（SoM）与载板接口框图 | 中 | 22.1 | 16 | 15 | 2 |
+| 27 | `som_carrier` | 核心模块（SoM）与载板接口框图 | 中 | 21.9 | 16 | 15 | 2 |
 | 28 | `data_acq_card` | 四通道数据记录卡原理框图 | 中 | 21.7 | 15 | 12 | 5 |
 | 29 | `capture_card` | 数据处理卡系统组成框图 | 高 | 38.2 | 35 | 29 | 6 |
 | 30 | `st_datacard` | 数据处理卡系统组成框图 | 高 | 38.2 | 35 | 29 | 6 |
@@ -47,7 +47,7 @@
 分档口径：`complexity.py`（低 <21 ≤ 中 <32 ≤ 高），分数含几何估算项（交叉/折点）。
 
 v1.4.0 新增的 5 套（#6 `usb_dock` / #16 `usb_pd_sink` / #27 `som_carrier` / #34 `server_motherboard` / #35 `flight_controller`）
-在 v1.4.1 重新排版后的实测：`errors=0 warnings=0 crossings=0 overlaps=0`；插入 A4 横版主字号 7.6–8.8pt、标注 6.3–7.3pt（详见 `SKILL.md` 五之二）。
+重新排版后的实测：`errors=0 warnings=0 crossings=0 overlaps=0`；插入 A4 横版主字号 7.6–8.6pt、标注 6.3–7.2pt（详见 `SKILL.md` 五之二）。
 
 ## 重新生成
 

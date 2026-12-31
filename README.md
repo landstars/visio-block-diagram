@@ -79,6 +79,10 @@ scripts/vbdlib/             引擎（style/text/geom/model/layout/route/vsdx/svg
 
 ## 版本
 
+- `1.4.2`（2026-12-31）：`som_carrier` 按标注二次重排——左列外部接口按信号归类自上而下排 `DC → USB Type-C → RJ45 → 摄像头 FPC → 40-pin 扩展排针`，
+  USB 路移到 RJ45 上方后不再与网口线并行抢道，PHY 与 SoC 同行 `RGMII` 成为 0 折直线；摄像头 FPC 与 40-pin 均落到左侧；
+  LPDDR4X 与 SoC 的竖向间隙加宽（新令牌 `style.vert_gap_pad: 0.26` → 0.52in），`I2C/复位` 与 `LPDDR4X` 标签和箭头不再挤在一起；
+  40-pin 改由 SoC 底部右侧出线、2 折直落左下（原 4 折阶梯取消）；整页 8.74×6.36in，A4 主字 8.6pt，0 error/0 warn/0 交叉。
 - `1.4.1`（2026-12-31）：按标注反馈重修 4 张示例并修引擎文字度量——
   ① 文字宽度加 1.05 保险系数 + 补登记 `→ – × · ±` 等符号字宽（修「电调输出 1–2」「VRM 12 V → Vcore/Vccin」在 Visio 里折行溢出），E6 口径同步；
   ② 新增 `style.lane_smart`（同 row 直连线不占竖向车道，默认关，避免扰动既有示例）；

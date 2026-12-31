@@ -20,7 +20,7 @@
         ],
         "rows": [
           0,
-          5
+          4
         ]
       }
     },
@@ -52,6 +52,15 @@
       "row": 0
     },
     {
+      "id": "typec",
+      "text": "USB Type-C 接口",
+      "sub": "USB 3.0 · DRP",
+      "kind": "io",
+      "group": "g_carrier",
+      "col": 0,
+      "row": 1
+    },
+    {
       "id": "rj45",
       "text": "RJ45 千兆网口",
       "sub": "10/100/1000",
@@ -61,21 +70,21 @@
       "row": 2
     },
     {
-      "id": "typec",
-      "text": "USB Type-C 接口",
-      "sub": "USB 3.0 · DRP",
+      "id": "csi",
+      "text": "摄像头 FPC 座",
+      "sub": "MIPI CSI-2",
       "kind": "io",
       "group": "g_carrier",
       "col": 0,
       "row": 3
     },
     {
-      "id": "csi",
-      "text": "摄像头 FPC 座",
-      "sub": "MIPI CSI-2",
+      "id": "exp",
+      "text": "40-pin 扩展排针",
+      "sub": "UART / I2C / SPI / GPIO",
       "kind": "io",
       "group": "g_carrier",
-      "col": 1,
+      "col": 0,
       "row": 4
     },
     {
@@ -88,6 +97,15 @@
       "row": 0
     },
     {
+      "id": "usbhub",
+      "text": "USB 3.0 Hub",
+      "sub": "上行 1 口 · 下行 4 口",
+      "kind": "io",
+      "group": "g_carrier",
+      "col": 1,
+      "row": 1
+    },
+    {
       "id": "phy",
       "text": "千兆以太网 PHY",
       "sub": "RGMII → MDI",
@@ -95,15 +113,6 @@
       "group": "g_carrier",
       "col": 1,
       "row": 2
-    },
-    {
-      "id": "usbhub",
-      "text": "USB 3.0 Hub",
-      "sub": "上行 1 口 · 下行 4 口",
-      "kind": "io",
-      "group": "g_carrier",
-      "col": 1,
-      "row": 3
     },
     {
       "id": "pmic",
@@ -142,17 +151,7 @@
       "kind": "memory",
       "group": "g_som",
       "col": 2,
-      "row": 3,
-      "w": 0.95
-    },
-    {
-      "id": "exp",
-      "text": "40-pin 扩展排针",
-      "sub": "UART / I2C / SPI / GPIO",
-      "kind": "io",
-      "group": "g_carrier",
-      "col": 2,
-      "row": 5
+      "row": 3
     },
     {
       "id": "hdmi",
@@ -162,6 +161,16 @@
       "group": "g_carrier",
       "col": 3,
       "row": 0
+    },
+    {
+      "id": "m2e",
+      "text": "M.2 Key E 模组",
+      "sub": "Wi-Fi / BT · 可选",
+      "kind": "rf",
+      "group": "g_carrier",
+      "col": 3,
+      "row": 1,
+      "dashed": true
     },
     {
       "id": "usba",
@@ -180,16 +189,6 @@
       "group": "g_carrier",
       "col": 3,
       "row": 3
-    },
-    {
-      "id": "m2e",
-      "text": "M.2 Key E 模组",
-      "sub": "Wi-Fi / BT · 可选",
-      "kind": "rf",
-      "group": "g_carrier",
-      "col": 3,
-      "row": 1,
-      "dashed": true
     }
   ],
   "edges": [
@@ -208,19 +207,6 @@
       "bus": true
     },
     {
-      "from": "rj45",
-      "to": "phy",
-      "label": "MDI",
-      "kind": "data"
-    },
-    {
-      "from": "phy",
-      "to": "soc",
-      "label": "RGMII",
-      "kind": "data",
-      "bus": true
-    },
-    {
       "from": "typec",
       "to": "usbhub",
       "label": "USB 3.0",
@@ -234,6 +220,19 @@
       "kind": "data",
       "bus": true,
       "arrow": "both"
+    },
+    {
+      "from": "rj45",
+      "to": "phy",
+      "label": "MDI",
+      "kind": "data"
+    },
+    {
+      "from": "phy",
+      "to": "soc",
+      "label": "RGMII",
+      "kind": "data",
+      "bus": true
     },
     {
       "from": "csi",
@@ -301,24 +300,24 @@
       "kind": "data",
       "arrow": "both",
       "exit": "bottom",
-      "enter": "top",
-      "exit_at": 0.912,
-      "enter_at": 0.917
+      "enter": "right",
+      "exit_at": 0.939
     }
   ],
   "style": {
     "gap_x": 0.28,
-    "gap_y": 0.1,
+    "gap_y": 0.12,
     "group_pad": 0.08,
     "group_title_h": 0.18,
     "aspect": 1.5,
     "node_w": 1.0,
     "node_h": 0.42,
     "uniform_size": null,
+    "lane_smart": true,
+    "vert_gap_pad": 0.26,
     "col_gap": {
       "2": 0.98
-    },
-    "lane_smart": true
+    }
   },
   "fonts": {
     "ascii": "Times New Roman",
