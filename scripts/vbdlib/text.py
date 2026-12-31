@@ -30,7 +30,15 @@ _TNR = {
     "h": 0.5, "i": 0.28, "j": 0.28, "k": 0.5, "l": 0.28, "m": 0.78, "n": 0.5,
     "o": 0.5, "p": 0.5, "q": 0.5, "r": 0.33, "s": 0.39, "t": 0.28, "u": 0.5,
     "v": 0.5, "w": 0.72, "x": 0.5, "y": 0.5, "z": 0.44,
+    # 工程图常用符号（Visio 实际宽度，之前按默认 0.55 低估导致文字溢出/折行）
+    "\u2013": 0.5, "\u2014": 1.0, "\u00d7": 0.55, "\u2192": 1.0, "\u2190": 1.0,
+    "\u00b7": 0.28, "\u00b1": 0.56, "\u00b0": 0.4, "\u03a9": 0.72, "\u00b5": 0.5,
+    "\u2026": 1.0, "\u2022": 0.35, "\u00b0": 0.4, "\u2264": 0.56, "\u2265": 0.56,
 }
+
+# Visio 对 Times New Roman / 宋体混排的实测宽度比"字符表估算"宽约 4~6%（字距、
+# 全角标点与混排基线），宽度估算统一乘此保险系数，避免 Visio 端偷偷折行/溢出。
+WIDTH_SAFE = 1.05
 
 # 宋体全角字符按 1.0em，半角按 0.5em；英文在宋体里会略宽于 Times
 _CJK_RE = re.compile(r"[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef\u3000-\u303f]")
@@ -44,7 +52,12 @@ def char_width_em(ch: str) -> float:
     """单个字符的宽度（em）。CJK 1.0，西文查 Times 表。"""
     if _is_cjk(ch):
         return 1.0
-    return _TNR.get(ch, 0.55)
+    return _TNR.get(ch, 0.60)
+
+
+def text_width_safe_in(s: str, size_pt: float) -> float:
+    """给"排版可用宽度"用的保守宽度（×WIDTH_SAFE）。"""
+    return text_width_in(s, size_pt) * WIDTH_SAFE
 
 
 def text_width_pt(s: str, size_pt: float) -> float:

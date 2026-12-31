@@ -122,7 +122,7 @@
       "col": 2,
       "row": 1,
       "w": 1.55,
-      "h": 0.85
+      "h": 0.95
     },
     {
       "id": "pch",
@@ -294,7 +294,6 @@
     {
       "from": "cpu",
       "to": "d2",
-      "label": "DDR5 通道 A",
       "kind": "bus",
       "bus": true,
       "arrow": "both",
@@ -314,7 +313,6 @@
     {
       "from": "cpu",
       "to": "d4",
-      "label": "DDR5 通道 B",
       "kind": "bus",
       "bus": true,
       "arrow": "both",
@@ -471,7 +469,7 @@
   ],
   "style": {
     "gap_x": 0.3,
-    "gap_y": 0.1,
+    "gap_y": 0.08,
     "group_pad": 0.07,
     "group_title_h": 0.14,
     "pad_x": 0.11,
@@ -481,16 +479,17 @@
     "node_w_max": 1.6,
     "node_h": 0.34,
     "aspect": 1.55,
-    "margin_x": 0.32,
+    "margin_x": 0.26,
     "edge_size": 7.4,
     "group_size": 7.8,
     "bus_gap": 0.28,
-    "margin_top": 0.32,
-    "margin_bottom": 0.3,
+    "margin_top": 0.26,
+    "margin_bottom": 0.26,
     "uniform_size": null,
     "col_gap": {
       "2": 0.55
-    }
+    },
+    "lane_smart": true
   },
   "fonts": {
     "ascii": "Times New Roman",

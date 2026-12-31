@@ -116,7 +116,6 @@
       "text": "传感器总线",
       "sub": "SPI ×2 · I2C ×2",
       "kind": "bus",
-      "group": "g_core",
       "col": 1,
       "row": 1
     },
@@ -253,7 +252,6 @@
     {
       "from": "imu1",
       "to": "sbus",
-      "label": "SPI",
       "kind": "data"
     },
     {
@@ -271,7 +269,6 @@
     {
       "from": "mag",
       "to": "sbus",
-      "label": "I2C",
       "kind": "data"
     },
     {
@@ -393,12 +390,14 @@
       "to": "pwr",
       "label": "22.2 V",
       "kind": "power",
-      "bus": true
+      "bus": true,
+      "exit": "top",
+      "enter": "bottom"
     }
   ],
   "style": {
     "gap_x": 0.3,
-    "gap_y": 0.09,
+    "gap_y": 0.07,
     "group_pad": 0.06,
     "group_title_h": 0.14,
     "pad_x": 0.11,
@@ -408,13 +407,14 @@
     "node_w_max": 1.5,
     "node_h": 0.32,
     "aspect": 1.55,
-    "margin_x": 0.28,
+    "margin_x": 0.24,
     "edge_size": 7.2,
     "group_size": 7.6,
     "bus_gap": 0.26,
-    "margin_top": 0.3,
-    "margin_bottom": 0.28,
-    "uniform_size": null
+    "margin_top": 0.26,
+    "margin_bottom": 0.24,
+    "uniform_size": null,
+    "lane_smart": true
   },
   "fonts": {
     "ascii": "Times New Roman",

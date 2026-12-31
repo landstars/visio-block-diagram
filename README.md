@@ -79,6 +79,14 @@ scripts/vbdlib/             引擎（style/text/geom/model/layout/route/vsdx/svg
 
 ## 版本
 
+- `1.4.1`（2026-12-31）：按标注反馈重修 4 张示例并修引擎文字度量——
+  ① 文字宽度加 1.05 保险系数 + 补登记 `→ – × · ±` 等符号字宽（修「电调输出 1–2」「VRM 12 V → Vcore/Vccin」在 Visio 里折行溢出），E6 口径同步；
+  ② 新增 `style.lane_smart`（同 row 直连线不占竖向车道，默认关，避免扰动既有示例）；
+  ③ 重排 `som_carrier`（I2C/复位 改走 SoM 内部竖直通道 0 折、40-pin 移到 SoM 正下方、整页 8.88×6.54in，8.8pt）、
+  `usb_dock`（PD 移到上行口正下方、纵向 10 行压到 6 行：9.83×5.63in，字号 7.3→7.9pt）、
+  `server_motherboard`（同通道只标一次「DDR5 通道 A/B」、修 DDR5 B2 绕行，8.1pt）、
+  `flight_controller`（控制核心分组只圈 MCU+IO、状态显示屏移出、去重复协议标注，10.46×7.40in / 8.2pt）；
+  4 张全部 0 error / 0 warn / 0 交叉 / 0 重叠。
 - `1.4.0`（2026-12-31）：样本蒸馏扩到 **40 张**（新增 NVIDIA Jetson ×4、华为硬件工程师手册 ×3、Advantech
   服务器/工控主板 ×3；低13/中14/高13），`references/style-samples-40.md` 更新四维结论（两级模块框 SoM/载板、
   整机配色上限 26%、电源树按电压域着色、块内引脚清单、教科书/整机手册/系列图三种气质）；

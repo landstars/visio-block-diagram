@@ -277,14 +277,18 @@ def _measure_node(n: NodeSpec, st: dict) -> tuple[float, float]:
         return (n.w or 0.80), (n.h or 0.30)
     # 文本所需宽度
     # +0.06in：渲染时左右各留 pad_x/2+0.02，Visio 的度量略宽于估算，少留就会折行
-    w_need_title = text_width_in(title, size) + st["pad_x"] + 0.06
-    w_need_sub = text_width_in(sub, subsize) + st["pad_x"] + 0.06 if sub else 0.0
+    # ×WIDTH_SAFE：Visio 实测宽度比字符表估算宽 4~6%（含 → – × 等符号），不乘就会在
+    # Visio 端折行/溢出（电调输出 1–2、VRM 12 V → Vcore 曾各多折一行）。
+    from .text import WIDTH_SAFE as _WS
+    w_need_title = text_width_in(title, size) * _WS + st["pad_x"] + 0.10
+    w_need_sub = text_width_in(sub, subsize) * _WS + st["pad_x"] + 0.10 if sub else 0.0
     w_need = max(w_need_title, w_need_sub, 0.5)
     w = n.w or max(st["node_w_min"], min(st["node_w_max"], max(st["node_w"], w_need)))
     w = max(w, min(w_need, st["node_w_max"] + 0.4)) if n.w is None else w
-    # 折行后高度
-    lines_t = fit_text(title, w, 10.0, size, pad_x_in=st["pad_x"], pad_y_in=st["pad_y"])[1]
-    lines_s = fit_text(sub, w, 10.0, subsize, pad_x_in=st["pad_x"], pad_y_in=st["pad_y"])[1] if sub else []
+    # 折行后高度（可用宽度按 Visio 内部实际：w - pad_x - 0.04，再用保守宽度算）
+    _pad = st["pad_x"] + 0.04
+    lines_t = fit_text(title, w, 10.0, size, pad_x_in=_pad, pad_y_in=st["pad_y"])[1]
+    lines_s = fit_text(sub, w, 10.0, subsize, pad_x_in=_pad, pad_y_in=st["pad_y"])[1] if sub else []
     h_need = (block_height_in(lines_t, size, 1.16) + block_height_in(lines_s, subsize, 1.14) +
               st["pad_y"])
     h = n.h or max(st["node_h"], h_need)
@@ -514,6 +518,12 @@ def layout(spec: Spec) -> LayoutResult:
         k = min(cs, cd)                      # 该边跨越的列缝索引
         ex, en = _dsides(e, _probe[e.src], _probe[e.dst], True) if _dsides is not None else (None, None)
         if ex in ("left", "right") and en in ("left", "right"):
+            # 同一通道（同 row）的左右直连线是 0 折水平线，不占竖向车道。
+            # 该优化会让列缝变窄、改变既有示例的布线结果，故默认关闭；
+            # spec 写 style.lane_smart:true 才启用（新图 som_carrier / usb_dock 已验证）。
+            if st.get("lane_smart") and abs(row.get(e.src, 0.0) - row.get(e.dst, 0.0)) < 0.02 and \
+               not e.exit_at and not e.enter_at:
+                continue
             bend_need[k] = bend_need.get(k, 0) + 1
     for k, cnt in bend_need.items():
         if cnt >= 3:

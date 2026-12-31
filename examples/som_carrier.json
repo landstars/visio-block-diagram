@@ -20,7 +20,7 @@
         ],
         "rows": [
           0,
-          3.55
+          5
         ]
       }
     },
@@ -36,7 +36,7 @@
         ],
         "rows": [
           0,
-          2.75
+          3
         ]
       }
     }
@@ -49,7 +49,7 @@
       "kind": "power",
       "group": "g_carrier",
       "col": 0,
-      "row": 0.15
+      "row": 0
     },
     {
       "id": "rj45",
@@ -58,7 +58,7 @@
       "kind": "io",
       "group": "g_carrier",
       "col": 0,
-      "row": 0.95
+      "row": 2
     },
     {
       "id": "typec",
@@ -67,7 +67,7 @@
       "kind": "io",
       "group": "g_carrier",
       "col": 0,
-      "row": 1.75
+      "row": 3
     },
     {
       "id": "csi",
@@ -75,8 +75,8 @@
       "sub": "MIPI CSI-2",
       "kind": "io",
       "group": "g_carrier",
-      "col": 0,
-      "row": 2.55
+      "col": 1,
+      "row": 4
     },
     {
       "id": "pwr",
@@ -85,7 +85,7 @@
       "kind": "power",
       "group": "g_carrier",
       "col": 1,
-      "row": 0.15
+      "row": 0
     },
     {
       "id": "phy",
@@ -94,7 +94,7 @@
       "kind": "io",
       "group": "g_carrier",
       "col": 1,
-      "row": 0.95
+      "row": 2
     },
     {
       "id": "usbhub",
@@ -103,7 +103,7 @@
       "kind": "io",
       "group": "g_carrier",
       "col": 1,
-      "row": 1.75
+      "row": 3
     },
     {
       "id": "pmic",
@@ -112,18 +112,17 @@
       "kind": "power",
       "group": "g_som",
       "col": 2,
-      "row": 0.15,
-      "w": 1.25
+      "row": 0,
+      "w": 1.4
     },
     {
       "id": "lpddr",
-      "text": "LPDDR4X 内存",
+      "text": "LPDDR4X",
       "sub": "4 GB · 32 bit",
       "kind": "memory",
       "group": "g_som",
       "col": 2,
-      "row": 0.85,
-      "w": 0.95
+      "row": 1
     },
     {
       "id": "soc",
@@ -132,9 +131,9 @@
       "kind": "core",
       "group": "g_som",
       "col": 2,
-      "row": 1.75,
-      "w": 1.3,
-      "h": 0.62
+      "row": 2,
+      "w": 1.5,
+      "h": 1.35
     },
     {
       "id": "emmc",
@@ -143,8 +142,17 @@
       "kind": "memory",
       "group": "g_som",
       "col": 2,
-      "row": 2.55,
+      "row": 3,
       "w": 0.95
+    },
+    {
+      "id": "exp",
+      "text": "40-pin 扩展排针",
+      "sub": "UART / I2C / SPI / GPIO",
+      "kind": "io",
+      "group": "g_carrier",
+      "col": 2,
+      "row": 5
     },
     {
       "id": "hdmi",
@@ -153,7 +161,7 @@
       "kind": "io",
       "group": "g_carrier",
       "col": 3,
-      "row": 0.15
+      "row": 0
     },
     {
       "id": "usba",
@@ -162,7 +170,7 @@
       "kind": "io",
       "group": "g_carrier",
       "col": 3,
-      "row": 0.95
+      "row": 2
     },
     {
       "id": "m2m",
@@ -171,7 +179,7 @@
       "kind": "memory",
       "group": "g_carrier",
       "col": 3,
-      "row": 1.75
+      "row": 3
     },
     {
       "id": "m2e",
@@ -180,17 +188,8 @@
       "kind": "rf",
       "group": "g_carrier",
       "col": 3,
-      "row": 2.55,
+      "row": 1,
       "dashed": true
-    },
-    {
-      "id": "exp",
-      "text": "40-pin 扩展排针",
-      "sub": "UART / I2C / SPI / GPIO",
-      "kind": "io",
-      "group": "g_carrier",
-      "col": 3,
-      "row": 3.35
     }
   ],
   "edges": [
@@ -244,6 +243,32 @@
     },
     {
       "from": "soc",
+      "to": "lpddr",
+      "label": "LPDDR4X",
+      "kind": "bus",
+      "bus": true,
+      "arrow": "both"
+    },
+    {
+      "from": "soc",
+      "to": "emmc",
+      "label": "eMMC 5.1",
+      "kind": "bus",
+      "arrow": "both"
+    },
+    {
+      "from": "soc",
+      "to": "pmic",
+      "label": "I2C/复位",
+      "kind": "control",
+      "arrow": "both",
+      "exit": "top",
+      "enter": "bottom",
+      "exit_at": 0.06,
+      "enter_at": 0.029
+    },
+    {
+      "from": "soc",
       "to": "hdmi",
       "label": "HDMI 1.4",
       "kind": "data"
@@ -265,42 +290,20 @@
     {
       "from": "soc",
       "to": "m2e",
-      "label": "PCIe / SDIO",
+      "label": "PCIe/SDIO",
       "kind": "data",
       "arrow": "both"
     },
     {
       "from": "soc",
       "to": "exp",
-      "label": "UART / I2C / SPI",
+      "label": "UART/I2C/SPI",
       "kind": "data",
-      "arrow": "both"
-    },
-    {
-      "from": "soc",
-      "to": "lpddr",
-      "label": "LPDDR4X",
-      "kind": "bus",
-      "bus": true,
-      "arrow": "both"
-    },
-    {
-      "from": "soc",
-      "to": "emmc",
-      "label": "eMMC 5.1",
-      "kind": "bus",
-      "arrow": "both"
-    },
-    {
-      "from": "soc",
-      "to": "pmic",
-      "label": "I2C / 复位",
-      "kind": "control",
       "arrow": "both",
-      "exit": "top",
-      "enter": "bottom",
-      "exit_at": 0.05,
-      "enter_at": 0.032
+      "exit": "bottom",
+      "enter": "top",
+      "exit_at": 0.912,
+      "enter_at": 0.917
     }
   ],
   "style": {
@@ -310,7 +313,12 @@
     "group_title_h": 0.18,
     "aspect": 1.5,
     "node_w": 1.0,
-    "node_h": 0.42
+    "node_h": 0.42,
+    "uniform_size": null,
+    "col_gap": {
+      "2": 0.98
+    },
+    "lane_smart": true
   },
   "fonts": {
     "ascii": "Times New Roman",

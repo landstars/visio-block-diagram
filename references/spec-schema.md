@@ -24,6 +24,7 @@
 `aspect`(1.62) `shadow`(false) `frame_pad`(0.16) `insert_inset`(0.6) `side_margin`(默认=margin_x)
 `bus_gap`(0.22) `uniform_size`("col" 同列等长等高 / "all" / "group" / 关)
 `col_gap`(如 `{"2": 0.80}`) 显式列缝最小宽度（按列缝下标；用于"隔离带"这类需要呼吸空间的缝）
+`lane_smart`(false 默认；true 时「同 row 的左右直连线」不再计入竖向车道需求 → 列缝更窄更紧凑；会改变既有图布线，按图开启)
 
 ## groups
 

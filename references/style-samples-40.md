@@ -141,10 +141,10 @@ SoM/载板两级（模块框+引脚列）；高 = 引脚级全芯片框图、多
 | 新图 | 档 / 分 | 采用的样本规律 | 体检 |
 |---|---|---|---|
 | `usb_pd_sink` | 低 8.4 | L1 主链水平 + L5 辅助域下沉（PD 控制器落底）；R3 双向箭头；`aspect` 狭长条 | 0 error / 0 warn / 0 cross；A4 主字 7.6pt |
-| `usb_dock` | 中 21.5 | L3 重复堆叠（USB-A×2、低速外设嵌套）、R9 树形扇出、R5 嵌套虚线域（g_low⊂g_out） | 0 / 0 / 0；7.3pt |
-| `som_carrier` | 中 22.9 | L8 两级模块框（载板 frame + SoM 内嵌分组）、L4 引脚名（左右 I/O 列）、R9 树形扇出 | 0 / 0 / 0；8.5pt |
-| `server_motherboard` | 高 34.8 | L4 双枢纽（CPU 上 / PCH 下）+ 左 PCIe 列 + 右外设列 + 底管理/散热；R2 总线粗线；R11 竖直接入 | 0 / 0 / 0；8.0pt |
-| `flight_controller` | 高 32.9 | L4 传感器左 / 执行右 / 控制核心居中 / 供电独立小域（虚线）；L5 辅助域孤立；R11 顶底接入 | 0 / 0 / 0；7.8pt |
+| `usb_dock` | 低 19.5 | L3 重复堆叠（USB-A×2、低速外设嵌套）、R9 树形扇出、R5 嵌套虚线域（g_low⊂g_out）；PD 置于上行口正下方（CC/供电两条 0 折竖线） | 0 / 0 / 0；7.9pt |
+| `som_carrier` | 中 22.1 | L8 两级模块框（载板 + SoM 内嵌分组）、L4 引脚名（左右 I/O 列）、R11 控制线竖走 SoM 内部通道 | 0 / 0 / 0；8.8pt |
+| `server_motherboard` | 高 34.4 | L4 双枢纽（CPU 上 / PCH 下）+ 左 PCIe 列 + 右外设列 + 底管理/散热；R2 总线粗线；R11 竖直接入 | 0 / 0 / 0；8.1pt |
+| `flight_controller` | 高 32.9 | L4 传感器左 / 执行右 / 控制核心（只圈 MCU+IO）/ 供电独立小域（虚线）；L5 辅助域孤立；R11 顶底接入 | 0 / 0 / 0；8.2pt |
 
 **建议下一版（待拍板，不在本轮改引擎）**
 1. `shape:"symbol"`：支持 5 种原理符号（mosfet / inductor / resistor / capacitor / crystal）供功率/模拟图使用。

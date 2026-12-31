@@ -96,13 +96,15 @@ def lint_all(spec, lay, routes, palette, lr: bool) -> dict:
             continue
         size = b.size or st["font_size"]
         sub_size = max(size - 1.5, 6.0) if b.sub else 0.0
-        inner_w = b.w - st["pad_x"] - 0.02
+        inner_w = b.w - st["pad_x"] - 0.04
         inner_h = b.h - st["pad_y"]
-        lt = fit_text(b.text, b.w, 10.0, size, pad_x_in=st["pad_x"], pad_y_in=st["pad_y"])[1]
-        ls = fit_text(b.sub, b.w, 10.0, sub_size, pad_x_in=st["pad_x"], pad_y_in=st["pad_y"])[1] if b.sub else []
+        _pad = st["pad_x"] + 0.04
+        lt = fit_text(b.text, b.w, 10.0, size, pad_x_in=_pad, pad_y_in=st["pad_y"])[1]
+        ls = fit_text(b.sub, b.w, 10.0, sub_size, pad_x_in=_pad, pad_y_in=st["pad_y"])[1] if b.sub else []
         need_h = block_height_in(lt, size, 1.16) + block_height_in(ls, sub_size, 1.14)
-        max_w = max(text_width_in(l, size) for l in lt) if lt else 0
-        if max_w > inner_w + 0.03:
+        from .text import WIDTH_SAFE as _WS
+        max_w = max(text_width_in(l, size) for l in lt) * _WS if lt else 0
+        if max_w > inner_w + 0.01:
             add("E6", "方框 %s 文字超宽：需要 %.2f in，可用 %.2f in" % (nid, max_w, inner_w), "warn")
         if need_h > inner_h + 0.02:
             add("E6", "方框 %s 文字超高：需要 %.2f in，可用 %.2f in" % (nid, need_h, inner_h), "warn")
