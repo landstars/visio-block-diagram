@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="946" height="451" viewBox="0 0 946 451">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="30.72" y="32.64" width="440.16" height="120.81" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#5B7FA6" stroke-width="1.00"/>
+<text x="36.48" y="45.52" font-family="'SimSun', 'Times New Roman', serif" font-size="9.15" fill="#5B7FA6" font-weight="bold">控制链路</text>
+<rect x="524.19" y="56.72" width="390.65" height="72.65" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="529.95" y="69.60" font-family="'SimSun', 'Times New Roman', serif" font-size="9.15" fill="#C98A3C" font-weight="bold">热循环</text>
+<rect x="524.19" y="161.89" width="390.65" height="130.10" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#4F9A72" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="529.95" y="174.77" font-family="'SimSun', 'Times New Roman', serif" font-size="9.15" fill="#4F9A72" font-weight="bold">温度采样</text>
+<rect x="193.44" y="300.44" width="458.11" height="72.65" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#7E8A93" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="394.81" y="313.32" font-family="'SimSun', 'Times New Roman', serif" font-size="9.15" fill="#7E8A93" font-weight="bold">辅助与保护</text>
+<polyline points="121.96,99.80 188.79,99.80" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="188.79,99.80 178.13,104.28 178.13,95.32" fill="#6C8494"/>
+<polyline points="302.84,78.17 341.24,78.17 341.24,99.80 379.64,99.80" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="379.64,99.80 368.97,104.28 368.97,95.32" fill="#6C8494"/>
+<polyline points="457.36,92.24 482.32,92.24 482.32,99.80 537.72,99.80" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="537.72,99.80 527.05,104.28 527.05,95.32" fill="#C98A3C"/>
+<polygon points="457.36,92.24 468.03,87.76 468.03,96.72" fill="#C98A3C"/>
+<polyline points="638.04,99.80 707.30,99.80" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="707.30,99.80 696.63,104.28 696.63,95.32" fill="#C98A3C"/>
+<polyline points="785.02,99.80 820.96,99.80" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="820.96,99.80 810.30,104.28 810.30,95.32" fill="#C98A3C"/>
+<polyline points="861.15,115.85 861.15,195.69" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="861.15,195.69 856.67,185.02 865.63,185.02" fill="#4F9A72"/>
+<polyline points="820.96,211.74 785.02,211.74" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="785.02,211.74 795.69,207.26 795.69,216.22" fill="#4F9A72"/>
+<polyline points="707.30,204.17 497.54,204.17 497.54,68.33 327.80,68.33 327.80,99.80 302.84,99.80" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="302.84,99.80 313.51,95.32 313.51,104.28" fill="#4F9A72"/>
+<polyline points="638.04,262.43 675.14,262.43 675.14,219.30 707.30,219.30" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="707.30,219.30 696.63,223.78 696.63,214.82" fill="#C98A3C"/>
+<polyline points="457.36,107.37 487.14,107.37 487.14,343.53 537.72,343.53" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="537.72,343.53 527.05,348.01 527.05,339.05" fill="#6C8494"/>
+<polyline points="245.82,139.93 245.82,327.48" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="245.82,327.48 241.34,316.81 250.30,316.81" fill="#6C8494"/>
+<polyline points="379.64,343.53 341.24,343.53 341.24,121.43 302.84,121.43" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="302.84,121.43 313.51,116.95 313.51,125.91" fill="#6C8494"/>
+<text x="155.38" y="86.04" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">目标温度</text>
+<text x="324.23" y="107.58" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">控制量</text>
+<text x="413.39" y="60.37" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">双向电流</text>
+<text x="672.67" y="86.04" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">制冷/加热</text>
+<text x="802.99" y="86.04" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">热流</text>
+<text x="884.23" y="175.73" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">温度</text>
+<text x="802.99" y="197.97" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">mV</text>
+<text x="612.02" y="190.41" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">温度反馈</text>
+<text x="656.59" y="276.19" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">基准</text>
+<text x="455.38" y="225.45" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">风扇控制</text>
+<text x="268.90" y="233.70" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">超温</text>
+<text x="374.22" y="232.48" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">复位/监控</text>
+<rect x="44.24" y="83.75" width="77.72" height="32.10" rx="16.05" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="83.10" y="99.80" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#1B2126">设定值接口</text>
+<rect x="188.79" y="59.67" width="114.05" height="80.26" rx="0.00" fill="#D6E3F0" stroke="#5B7FA6" stroke-width="1.00"/>
+<text x="245.82" y="94.75" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#142132">PID 控制器</text>
+<text x="245.82" y="106.03" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">数字补偿</text>
+<rect x="379.64" y="76.99" width="77.72" height="45.62" rx="0.00" fill="#D6E3F0" stroke="#5B7FA6" stroke-width="1.00"/>
+<text x="418.50" y="99.80" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#142132">PWM 驱动</text>
+<rect x="537.71" y="83.75" width="100.32" height="32.10" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="587.87" y="94.75" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2408">半导体制冷片 TEC</text>
+<text x="587.87" y="106.03" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">帕尔贴</text>
+<rect x="707.30" y="83.75" width="77.72" height="32.10" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="746.16" y="99.80" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">热交换腔</text>
+<rect x="820.97" y="83.75" width="80.36" height="32.10" rx="16.05" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="861.15" y="99.80" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">被控对象</text>
+<rect x="820.97" y="195.69" width="80.36" height="32.10" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="861.15" y="211.74" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">热敏电阻 NTC</text>
+<rect x="707.30" y="188.93" width="77.72" height="45.62" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="746.16" y="206.69" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">24 位 ADC</text>
+<text x="746.16" y="217.97" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">差分输入</text>
+<rect x="537.71" y="246.37" width="100.32" height="32.10" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="587.87" y="262.43" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2408">基准电压源</text>
+<rect x="537.71" y="327.48" width="100.32" height="32.10" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="587.87" y="343.53" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#1B2126">散热风扇</text>
+<rect x="206.95" y="327.48" width="77.72" height="32.10" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="245.82" y="343.53" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#1B2126">超温报警</text>
+<rect x="379.64" y="327.48" width="77.72" height="32.10" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="418.50" y="343.53" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#1B2126">看门狗监控</text>
+<text x="30.72" y="425.52" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">注：TEC 由 PWM 双向驱动，温度经 24 位 ADC 回读构成闭环。</text>
+<rect x="30.72" y="392.29" width="333.12" height="21.60" rx="2.88" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="0.67"/>
+<rect x="35.04" y="399.01" width="14.40" height="8.16" rx="1.92" fill="#D6E3F0" stroke="#5B7FA6" stroke-width="0.67"/>
+<text x="52.80" y="405.95" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">处理器/主控</text>
+<rect x="116.16" y="399.01" width="14.40" height="8.16" rx="1.92" fill="#D5EEDC" stroke="#4F9A72" stroke-width="0.67"/>
+<text x="133.92" y="405.95" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">模拟</text>
+<rect x="197.28" y="399.01" width="14.40" height="8.16" rx="1.92" fill="#FBE7D0" stroke="#C98A3C" stroke-width="0.67"/>
+<text x="215.04" y="405.95" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">电源</text>
+<rect x="278.40" y="399.01" width="14.40" height="8.16" rx="1.92" fill="#E3E8EC" stroke="#7E8A93" stroke-width="0.67"/>
+<text x="296.16" y="405.95" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">接口/外设</text>
+</svg>

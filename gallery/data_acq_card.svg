@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1014" height="782" viewBox="0 0 1014 782">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="30.72" y="32.64" width="309.91" height="477.12" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#4F9A72" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="36.48" y="45.52" font-family="'SimSun', 'Times New Roman', serif" font-size="10.40" fill="#4F9A72" font-weight="bold">模拟输入前端</text>
+<rect x="529.84" y="209.28" width="165.12" height="330.24" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="535.60" y="222.16" font-family="'SimSun', 'Times New Roman', serif" font-size="10.40" fill="#4F9A72" font-weight="bold">转换核心</text>
+<rect x="822.54" y="105.60" width="160.32" height="419.52" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#5B7FA6" stroke-width="1.00"/>
+<text x="828.30" y="118.48" font-family="'SimSun', 'Times New Roman', serif" font-size="10.40" fill="#5B7FA6" font-weight="bold">数字接口</text>
+<rect x="529.84" y="549.12" width="165.12" height="142.08" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#4A8CA6" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="535.60" y="562.00" font-family="'SimSun', 'Times New Roman', serif" font-size="10.40" fill="#4A8CA6" font-weight="bold">时钟</text>
+<rect x="221.59" y="578.88" width="119.04" height="82.56" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#C98A3C" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="227.35" y="591.76" font-family="'SimSun', 'Times New Roman', serif" font-size="10.40" fill="#C98A3C" font-weight="bold">电源</text>
+<polyline points="134.40,81.60 236.95,81.60" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="236.95,81.60 226.28,86.08 226.28,77.12" fill="#4F9A72"/>
+<polyline points="134.40,169.92 236.95,169.92" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="236.95,169.92 226.28,174.40 226.28,165.44" fill="#4F9A72"/>
+<polyline points="134.40,382.08 236.95,382.08" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="236.95,382.08 226.28,386.56 226.28,377.60" fill="#4F9A72"/>
+<polyline points="134.40,476.16 236.95,476.16" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="236.95,476.16 226.28,480.64 226.28,471.68" fill="#4F9A72"/>
+<polyline points="325.27,81.60 350.23,81.60 350.23,118.08 389.46,118.08 389.46,257.76 545.19,257.76" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="545.19,257.76 534.53,262.24 534.53,253.28" fill="#4F9A72"/>
+<polyline points="325.27,169.92 363.30,169.92 363.30,277.92 545.19,277.92" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="545.19,277.92 534.53,282.40 534.53,273.44" fill="#4F9A72"/>
+<polyline points="325.27,382.08 376.38,382.08 376.38,298.08 545.19,298.08" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="545.19,298.08 534.53,302.56 534.53,293.60" fill="#4F9A72"/>
+<polyline points="325.27,476.16 389.46,476.16 389.46,318.24 545.19,318.24" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="545.19,318.24 534.53,322.72 534.53,313.76" fill="#4F9A72"/>
+<polyline points="679.59,288.00 758.75,288.00 758.75,169.92 837.91,169.92" fill="none" stroke="#6E8494" stroke-width="1.33"/>
+<polygon points="837.91,169.92 827.24,174.40 827.24,165.44" fill="#6E8494"/>
+<polygon points="679.59,288.00 690.26,283.52 690.26,292.48" fill="#6E8494"/>
+<polyline points="612.39,428.16 612.39,382.08 624.87,382.08 624.87,336.00" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="624.87,336.00 629.35,346.67 620.39,346.67" fill="#C98A3C"/>
+<polyline points="612.39,579.84 612.39,541.98 520.23,541.98 520.23,360.96 599.91,360.96 599.91,336.00" fill="none" stroke="#4A8CA6" stroke-width="1.33"/>
+<polygon points="599.91,336.00 604.39,346.67 595.43,346.67" fill="#4A8CA6"/>
+<polyline points="902.71,203.52 902.71,348.48" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="902.71,348.48 898.23,337.81 907.19,337.81" fill="#6C8494"/>
+<text x="186.63" y="67.14" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.87" fill="#4E555C">AIN0</text>
+<text x="186.63" y="155.46" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.87" fill="#4E555C">AIN1</text>
+<text x="186.63" y="367.62" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.87" fill="#4E555C">AIN2</text>
+<text x="186.63" y="461.70" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.87" fill="#4E555C">AIN3</text>
+<text x="458.69" y="243.30" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.87" fill="#4E555C">差分</text>
+<text x="495.97" y="263.46" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.87" fill="#4E555C">差分</text>
+<text x="412.16" y="333.23" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.87" fill="#4E555C">差分</text>
+<text x="458.69" y="332.70" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.87" fill="#4E555C">差分</text>
+<text x="728.77" y="273.54" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.87" fill="#4E555C">SPI</text>
+<text x="636.66" y="405.12" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.87" fill="#4E555C">基准</text>
+<text x="560.07" y="375.42" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.87" fill="#4E555C">时钟</text>
+<text x="926.97" y="276.00" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.87" fill="#4E555C">控制</text>
+<rect x="46.08" y="63.36" width="88.32" height="36.48" rx="18.24" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="90.24" y="81.60" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#12301F">通道 0 输入</text>
+<rect x="46.08" y="151.68" width="88.32" height="36.48" rx="18.24" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="90.24" y="169.92" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#12301F">通道 1 输入</text>
+<rect x="46.08" y="363.84" width="88.32" height="36.48" rx="18.24" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="90.24" y="382.08" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#12301F">通道 2 输入</text>
+<rect x="46.08" y="457.92" width="88.32" height="36.48" rx="18.24" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="90.24" y="476.16" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#12301F">通道 3 输入</text>
+<rect x="236.95" y="63.36" width="88.32" height="36.48" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="281.11" y="81.60" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#12301F">模拟前端 0</text>
+<rect x="236.95" y="151.68" width="88.32" height="36.48" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="281.11" y="169.92" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#12301F">模拟前端 1</text>
+<rect x="236.95" y="363.84" width="88.32" height="36.48" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="281.11" y="382.08" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#12301F">模拟前端 2</text>
+<rect x="236.95" y="457.92" width="88.32" height="36.48" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="281.11" y="476.16" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#12301F">模拟前端 3</text>
+<rect x="545.20" y="240.00" width="134.40" height="96.00" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="612.40" y="282.10" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#12301F">Σ-Δ ADC 阵列</text>
+<text x="612.40" y="295.08" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">4 × 24 bit</text>
+<rect x="837.90" y="136.32" width="129.60" height="67.20" rx="0.00" fill="#D6E3F0" stroke="#5B7FA6" stroke-width="1.00"/>
+<text x="902.70" y="164.02" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#142132">数据接口 MCU</text>
+<text x="902.70" y="177.00" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">SPI / USB</text>
+<rect x="545.20" y="428.16" width="134.40" height="96.00" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="612.40" y="476.16" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#3A2408">基准源</text>
+<rect x="545.20" y="579.84" width="134.40" height="96.00" rx="0.00" fill="#DCEBF2" stroke="#4A8CA6" stroke-width="1.00"/>
+<text x="612.40" y="627.84" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#16323D">时钟源</text>
+<rect x="837.90" y="348.48" width="129.60" height="67.20" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="902.70" y="382.08" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#1B2126">数字 I/O 控制</text>
+<rect x="236.95" y="609.60" width="88.32" height="36.48" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="281.11" y="627.84" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#3A2408">电源滤波</text>
+<rect x="837.90" y="442.56" width="129.60" height="67.20" rx="0.00" fill="#EEF2F5" stroke="#8A959D" stroke-width="1.00"/>
+<text x="902.70" y="476.16" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#1B2126">数字隔离</text>
+<text x="30.72" y="756.63" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">注：四路差分输入经模拟前端进入 Σ-Δ ADC 阵列，由 MCU 经 SPI 汇总输出。</text>
+<rect x="30.72" y="710.40" width="333.12" height="34.56" rx="2.88" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="0.67"/>
+<rect x="35.04" y="717.12" width="14.40" height="8.16" rx="1.92" fill="#D6E3F0" stroke="#5B7FA6" stroke-width="0.67"/>
+<text x="52.80" y="724.05" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">处理器/主控</text>
+<rect x="116.16" y="717.12" width="14.40" height="8.16" rx="1.92" fill="#D5EEDC" stroke="#4F9A72" stroke-width="0.67"/>
+<text x="133.92" y="724.05" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">模拟</text>
+<rect x="197.28" y="717.12" width="14.40" height="8.16" rx="1.92" fill="#FBE7D0" stroke="#C98A3C" stroke-width="0.67"/>
+<text x="215.04" y="724.05" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">电源</text>
+<rect x="278.40" y="717.12" width="14.40" height="8.16" rx="1.92" fill="#DCEBF2" stroke="#4A8CA6" stroke-width="0.67"/>
+<text x="296.16" y="724.05" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">时钟</text>
+<rect x="35.04" y="730.08" width="14.40" height="8.16" rx="1.92" fill="#E3E8EC" stroke="#7E8A93" stroke-width="0.67"/>
+<text x="52.80" y="737.01" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">接口/外设</text>
+<rect x="116.16" y="730.08" width="14.40" height="8.16" rx="1.92" fill="#EEF2F5" stroke="#8A959D" stroke-width="0.67"/>
+<text x="133.92" y="737.01" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">逻辑/其他</text>
+</svg>

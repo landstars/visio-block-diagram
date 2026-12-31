@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="852" height="521" viewBox="0 0 852 521">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="254.69" y="32.64" width="365.72" height="277.09" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#5B7FA6" stroke-width="1.00"/>
+<text x="260.45" y="45.52" font-family="'SimSun', 'Times New Roman', serif" font-size="9.39" fill="#5B7FA6" font-weight="bold">图像处理核心</text>
+<rect x="660.03" y="131.90" width="153.75" height="178.68" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="665.79" y="144.78" font-family="'SimSun', 'Times New Roman', serif" font-size="9.39" fill="#7E8A93" font-weight="bold">对外接口</text>
+<rect x="38.40" y="319.03" width="391.16" height="111.51" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#4E555C" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="44.16" y="331.91" font-family="'SimSun', 'Times New Roman', serif" font-size="9.39" fill="#4E555C" font-weight="bold">供电与时钟</text>
+<polyline points="182.86,187.66 268.20,187.66" fill="none" stroke="#6C8494" stroke-width="2.00"/>
+<polygon points="268.20,187.66 256.20,192.70 256.20,182.62" fill="#6C8494"/>
+<polyline points="416.04,166.03 454.44,166.03 454.44,87.55 492.84,87.55" fill="none" stroke="#6C8494" stroke-width="2.00"/>
+<polygon points="492.84,87.55 480.84,92.59 480.84,82.51" fill="#6C8494"/>
+<polygon points="416.04,166.03 428.04,160.99 428.04,171.07" fill="#6C8494"/>
+<polyline points="416.04,209.29 454.44,209.29 454.44,273.41 492.84,273.41" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="492.84,273.41 482.18,277.89 482.18,268.93" fill="#6C8494"/>
+<polygon points="416.04,209.29 426.71,204.81 426.71,213.77" fill="#6C8494"/>
+<polyline points="416.04,187.66 673.55,187.66" fill="none" stroke="#6C8494" stroke-width="2.00"/>
+<polygon points="673.55,187.66 661.55,192.70 661.55,182.62" fill="#6C8494"/>
+<polygon points="416.04,187.66 428.04,182.62 428.04,192.70" fill="#6C8494"/>
+<polyline points="354.60,227.79 354.60,314.36 631.85,314.36 631.85,273.41 673.55,273.41" fill="none" stroke="#8B969E" stroke-width="1.33"/>
+<polygon points="673.55,273.41 662.88,277.89 662.88,268.93" fill="#8B969E"/>
+<polyline points="117.39,360.42 117.39,211.32" fill="none" stroke="#4A8CA6" stroke-width="1.33"/>
+<polygon points="117.39,211.32 121.87,221.98 112.91,221.98" fill="#4A8CA6"/>
+<polyline points="182.86,384.08 207.82,384.08 207.82,265.20 329.64,265.20 329.64,227.79" fill="none" stroke="#4A8CA6" stroke-width="1.33"/>
+<polygon points="329.64,227.79 334.12,238.46 325.16,238.46" fill="#4A8CA6"/>
+<text x="218.12" y="179.23" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">MIPI CSI-2 ×4</text>
+<text x="480.33" y="126.79" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">DDR3</text>
+<text x="481.56" y="225.32" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">eMMC</text>
+<text x="545.76" y="173.83" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">RGMII</text>
+<text x="493.23" y="328.19" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">闪光 / 触发</text>
+<text x="160.12" y="285.87" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">27 MHz MCLK</text>
+<text x="289.96" y="251.37" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">系统时钟</text>
+<rect x="51.92" y="164.01" width="130.94" height="47.31" rx="23.65" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="117.39" y="182.61" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">CMOS 图像传感器</text>
+<text x="117.39" y="193.89" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">IMX296 · 1440p</text>
+<rect x="268.20" y="147.53" width="147.84" height="80.26" rx="0.00" fill="#D6E3F0" stroke="#5B7FA6" stroke-width="1.00"/>
+<text x="342.12" y="182.61" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#142132">图像处理 FPGA</text>
+<text x="342.12" y="193.89" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">XC7A200T · ISP 流水线</text>
+<rect x="492.84" y="64.74" width="114.05" height="45.62" rx="0.00" fill="#FCEFB4" stroke="#B99A3A" stroke-width="1.00"/>
+<text x="549.87" y="82.50" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2E08">DDR3 帧缓存</text>
+<text x="549.87" y="93.78" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">1 Gb ×2</text>
+<rect x="492.84" y="250.60" width="114.05" height="45.62" rx="0.00" fill="#FCEFB4" stroke="#B99A3A" stroke-width="1.00"/>
+<text x="549.87" y="268.36" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2E08">eMMC 存储</text>
+<text x="549.87" y="279.64" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">8 GB</text>
+<rect x="673.54" y="164.01" width="126.72" height="47.31" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="736.90" y="182.61" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#1B2126">千兆以太网 PHY</text>
+<text x="736.90" y="193.89" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">GigE Vision</text>
+<rect x="673.54" y="249.75" width="126.72" height="47.31" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="736.90" y="268.36" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#1B2126">触发 / IO 隔离</text>
+<text x="736.90" y="279.64" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">光耦 4 路</text>
+<rect x="51.92" y="360.42" width="130.94" height="47.31" rx="0.00" fill="#DCEBF2" stroke="#4A8CA6" stroke-width="1.00"/>
+<text x="117.39" y="379.03" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#16323D">时钟单元</text>
+<text x="117.39" y="390.31" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">27 MHz + 扇出缓冲</text>
+<rect x="268.20" y="351.13" width="147.84" height="65.89" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="342.12" y="379.03" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2408">电源模块</text>
+<text x="342.12" y="390.31" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">多路 DC-DC</text>
+<text x="38.40" y="495.99" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">注：MIPI CSI-2 与 DDR3 为高速总线（粗线）；触发/闪光为隔离控制信号。</text>
+<rect x="38.40" y="449.74" width="333.12" height="34.56" rx="2.88" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="0.67"/>
+<rect x="42.72" y="456.46" width="14.40" height="8.16" rx="1.92" fill="#D6E3F0" stroke="#5B7FA6" stroke-width="0.67"/>
+<text x="60.48" y="463.39" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">处理器/主控</text>
+<rect x="123.84" y="456.46" width="14.40" height="8.16" rx="1.92" fill="#D5EEDC" stroke="#4F9A72" stroke-width="0.67"/>
+<text x="141.60" y="463.39" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">模拟</text>
+<rect x="204.96" y="456.46" width="14.40" height="8.16" rx="1.92" fill="#FBE7D0" stroke="#C98A3C" stroke-width="0.67"/>
+<text x="222.72" y="463.39" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">电源</text>
+<rect x="286.08" y="456.46" width="14.40" height="8.16" rx="1.92" fill="#DCEBF2" stroke="#4A8CA6" stroke-width="0.67"/>
+<text x="303.84" y="463.39" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">时钟</text>
+<rect x="42.72" y="469.42" width="14.40" height="8.16" rx="1.92" fill="#FCEFB4" stroke="#B99A3A" stroke-width="0.67"/>
+<text x="60.48" y="476.35" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">存储</text>
+<rect x="123.84" y="469.42" width="14.40" height="8.16" rx="1.92" fill="#E3E8EC" stroke="#7E8A93" stroke-width="0.67"/>
+<text x="141.60" y="476.35" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">接口/外设</text>
+</svg>

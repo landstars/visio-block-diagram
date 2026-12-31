@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="873" height="453" viewBox="0 0 873 453">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="30.72" y="39.40" width="653.61" height="72.65" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#4F8C82" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="36.48" y="52.28" font-family="'SimSun', 'Times New Roman', serif" font-size="9.15" fill="#4F8C82" font-weight="bold">接收链路</text>
+<rect x="170.67" y="127.26" width="513.66" height="72.65" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#4F8C82" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="404.40" y="140.14" font-family="'SimSun', 'Times New Roman', serif" font-size="9.15" fill="#4F8C82" font-weight="bold">发射链路</text>
+<rect x="737.64" y="32.64" width="104.76" height="86.17" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#5B7FA6" stroke-width="1.00"/>
+<text x="743.40" y="45.52" font-family="'SimSun', 'Times New Roman', serif" font-size="9.15" fill="#5B7FA6" font-weight="bold">基带处理</text>
+<rect x="297.86" y="208.36" width="259.28" height="72.65" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#4A8CA6" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="303.62" y="221.24" font-family="'SimSun', 'Times New Roman', serif" font-size="9.15" fill="#4A8CA6" font-weight="bold">频率源</text>
+<rect x="170.67" y="289.46" width="671.73" height="72.65" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#7E8A93" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="176.43" y="302.34" font-family="'SimSun', 'Times New Roman', serif" font-size="9.15" fill="#7E8A93" font-weight="bold">对外接口与供电</text>
+<polyline points="121.96,82.48 184.19,82.48" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="184.19,82.48 173.52,86.96 173.52,78.00" fill="#6C8494"/>
+<polygon points="121.96,82.48 132.63,78.00 132.63,86.96" fill="#6C8494"/>
+<polyline points="261.91,82.48 311.38,82.48" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="311.38,82.48 300.71,86.96 300.71,78.00" fill="#6C8494"/>
+<polyline points="389.10,82.48 465.90,82.48" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="465.90,82.48 455.23,86.96 455.23,78.00" fill="#6C8494"/>
+<polyline points="543.62,82.48 593.09,82.48" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="593.09,82.48 582.42,86.96 582.42,78.00" fill="#4F9A72"/>
+<polyline points="670.81,82.48 710.99,82.48 710.99,74.92 751.16,74.92" fill="none" stroke="#6E8494" stroke-width="1.33"/>
+<polygon points="751.16,74.92 740.49,79.40 740.49,70.44" fill="#6E8494"/>
+<polyline points="751.16,90.05 710.99,90.05 710.99,170.34 670.81,170.34" fill="none" stroke="#6E8494" stroke-width="1.33"/>
+<polygon points="670.81,170.34 681.48,165.86 681.48,174.82" fill="#6E8494"/>
+<polyline points="593.09,170.34 543.62,170.34" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="543.62,170.34 554.29,165.86 554.29,174.82" fill="#4F9A72"/>
+<polyline points="465.90,170.34 389.10,170.34" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="389.10,170.34 399.76,165.86 399.76,174.82" fill="#6C8494"/>
+<polyline points="311.38,170.34 261.91,170.34" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="261.91,170.34 272.57,165.86 272.57,174.82" fill="#6C8494"/>
+<polyline points="223.05,154.29 223.05,98.53" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="223.05,98.53 227.53,109.20 218.57,109.20" fill="#6C8494"/>
+<polyline points="389.10,251.44 465.90,251.44" fill="none" stroke="#4A8CA6" stroke-width="1.33"/>
+<polygon points="465.90,251.44 455.23,255.92 455.23,246.96" fill="#4A8CA6"/>
+<polyline points="492.28,235.39 492.28,202.07 548.56,202.07 548.56,123.49 504.76,123.49 504.76,98.53" fill="none" stroke="#4A8CA6" stroke-width="1.33"/>
+<polygon points="504.76,98.53 509.24,109.20 500.28,109.20" fill="#4A8CA6"/>
+<polyline points="517.24,235.39 517.24,219.72 504.76,219.72 504.76,186.39" fill="none" stroke="#4A8CA6" stroke-width="1.33"/>
+<polygon points="504.76,186.39 509.24,197.06 500.28,197.06" fill="#4A8CA6"/>
+<polyline points="790.02,316.49 790.02,105.29" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="790.02,105.29 794.50,115.96 785.54,115.96" fill="#6C8494"/>
+<polygon points="790.02,316.49 785.54,305.83 794.50,305.83" fill="#6C8494"/>
+<text x="153.07" y="68.72" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">Ku 波段</text>
+<text x="286.64" y="68.72" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">接收</text>
+<text x="427.50" y="68.72" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">射频</text>
+<text x="568.35" y="68.72" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">中频</text>
+<text x="711.89" y="66.34" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">数字中频</text>
+<text x="742.75" y="150.27" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">数字基带</text>
+<text x="568.35" y="156.58" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">中频</text>
+<text x="427.50" y="156.58" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">射频</text>
+<text x="286.64" y="156.58" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">射频</text>
+<text x="246.13" y="140.35" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">发射</text>
+<text x="427.50" y="237.68" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">10 MHz</text>
+<text x="518.24" y="139.18" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">本振</text>
+<text x="534.24" y="219.86" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">本振</text>
+<text x="821.79" y="210.89" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.68" fill="#4E555C">业务数据</text>
+<rect x="44.24" y="66.43" width="77.72" height="32.10" rx="16.05" fill="#CDE8E0" stroke="#4F8C82" stroke-width="1.00"/>
+<text x="83.10" y="82.48" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12302B">天线</text>
+<rect x="184.19" y="66.43" width="77.72" height="32.10" rx="0.00" fill="#CDE8E0" stroke="#4F8C82" stroke-width="1.00"/>
+<text x="223.05" y="82.48" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12302B">双工器</text>
+<rect x="311.38" y="66.43" width="77.72" height="32.10" rx="0.00" fill="#CDE8E0" stroke="#4F8C82" stroke-width="1.00"/>
+<text x="350.24" y="82.48" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12302B">低噪放大器</text>
+<rect x="465.90" y="66.43" width="77.72" height="32.10" rx="0.00" fill="#CDE8E0" stroke="#4F8C82" stroke-width="1.00"/>
+<text x="504.76" y="82.48" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12302B">下变频</text>
+<rect x="593.09" y="66.43" width="77.72" height="32.10" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="631.95" y="77.43" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">中频 ADC</text>
+<text x="631.95" y="88.71" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">14 bit</text>
+<rect x="751.16" y="59.67" width="77.72" height="45.62" rx="0.00" fill="#D6E3F0" stroke="#5B7FA6" stroke-width="1.00"/>
+<text x="790.02" y="77.43" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#142132">调制解调</text>
+<text x="790.02" y="88.71" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">FPGA</text>
+<rect x="593.09" y="154.29" width="77.72" height="32.10" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="631.95" y="165.29" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">中频 DAC</text>
+<text x="631.95" y="176.57" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">16 bit</text>
+<rect x="465.90" y="154.29" width="77.72" height="32.10" rx="0.00" fill="#CDE8E0" stroke="#4F8C82" stroke-width="1.00"/>
+<text x="504.76" y="170.34" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12302B">上变频</text>
+<rect x="311.38" y="154.29" width="77.72" height="32.10" rx="0.00" fill="#CDE8E0" stroke="#4F8C82" stroke-width="1.00"/>
+<text x="350.24" y="170.34" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12302B">高功放 HPA</text>
+<rect x="184.19" y="154.29" width="77.72" height="32.10" rx="0.00" fill="#CDE8E0" stroke="#4F8C82" stroke-width="1.00"/>
+<text x="223.05" y="170.34" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12302B">带通滤波</text>
+<rect x="465.90" y="235.39" width="77.72" height="32.10" rx="0.00" fill="#DCEBF2" stroke="#4A8CA6" stroke-width="1.00"/>
+<text x="504.76" y="246.39" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#16323D">频率综合器</text>
+<text x="504.76" y="257.67" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">PLL + VCO</text>
+<rect x="311.38" y="235.39" width="77.72" height="32.10" rx="16.05" fill="#DCEBF2" stroke="#4A8CA6" stroke-width="1.00"/>
+<text x="350.24" y="246.39" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#16323D">参考源</text>
+<text x="350.24" y="257.67" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">10 MHz</text>
+<rect x="751.16" y="316.49" width="77.72" height="32.10" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="790.02" y="332.54" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#1B2126">网口 / 串口</text>
+<rect x="184.19" y="316.49" width="77.72" height="32.10" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="223.05" y="327.49" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2408">二次电源</text>
+<text x="223.05" y="338.77" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">28 V → 多路</text>
+<text x="30.72" y="427.54" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">注：收发共用双工器与频率综合器；基带由 FPGA 完成调制解调。</text>
+<rect x="30.72" y="381.31" width="333.12" height="34.56" rx="2.88" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="0.67"/>
+<rect x="35.04" y="388.03" width="14.40" height="8.16" rx="1.92" fill="#D6E3F0" stroke="#5B7FA6" stroke-width="0.67"/>
+<text x="52.80" y="394.96" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">处理器/主控</text>
+<rect x="116.16" y="388.03" width="14.40" height="8.16" rx="1.92" fill="#D5EEDC" stroke="#4F9A72" stroke-width="0.67"/>
+<text x="133.92" y="394.96" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">模拟</text>
+<rect x="197.28" y="388.03" width="14.40" height="8.16" rx="1.92" fill="#CDE8E0" stroke="#4F8C82" stroke-width="0.67"/>
+<text x="215.04" y="394.96" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">射频</text>
+<rect x="278.40" y="388.03" width="14.40" height="8.16" rx="1.92" fill="#FBE7D0" stroke="#C98A3C" stroke-width="0.67"/>
+<text x="296.16" y="394.96" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">电源</text>
+<rect x="35.04" y="400.99" width="14.40" height="8.16" rx="1.92" fill="#DCEBF2" stroke="#4A8CA6" stroke-width="0.67"/>
+<text x="52.80" y="407.92" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">时钟</text>
+<rect x="116.16" y="400.99" width="14.40" height="8.16" rx="1.92" fill="#E3E8EC" stroke="#7E8A93" stroke-width="0.67"/>
+<text x="133.92" y="407.92" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">接口/外设</text>
+</svg>

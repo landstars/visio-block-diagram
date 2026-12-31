@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1053" height="372" viewBox="0 0 1053 372">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<polyline points="127.10,130.89 169.34,130.89" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="169.34,130.89 158.68,135.37 158.68,126.41" fill="#4F9A72"/>
+<polyline points="266.50,130.89 308.74,130.89" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="308.74,130.89 298.07,135.37 298.07,126.41" fill="#4F9A72"/>
+<polyline points="439.68,130.89 481.92,130.89" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="481.92,130.89 471.25,135.37 471.25,126.41" fill="#4F9A72"/>
+<polyline points="621.31,130.89 665.33,130.89" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="665.33,130.89 654.66,135.37 654.66,126.41" fill="#4F9A72"/>
+<polyline points="813.17,130.89 884.03,130.89" fill="none" stroke="#6C8494" stroke-width="2.00"/>
+<polygon points="884.03,130.89 872.03,135.93 872.03,125.85" fill="#6C8494"/>
+<polyline points="739.25,260.99 739.25,211.14 751.73,211.14 751.73,161.30" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="751.73,161.30 756.21,171.97 747.25,171.97" fill="#4F9A72"/>
+<polyline points="621.31,211.14 726.77,211.14 726.77,161.30" fill="none" stroke="#4A8CA6" stroke-width="1.33"/>
+<polygon points="726.77,161.30 731.25,171.97 722.29,171.97" fill="#4A8CA6"/>
+<polyline points="374.21,76.57 374.21,103.01" fill="none" stroke="#8B969E" stroke-width="1.33" stroke-dasharray="5 3"/>
+<polygon points="374.21,103.01 369.73,92.34 378.69,92.34" fill="#8B969E"/>
+<text x="148.22" y="117.05" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">AIN±</text>
+<text x="287.62" y="117.05" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">差分</text>
+<text x="460.80" y="117.05" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">差分</text>
+<text x="643.32" y="117.05" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">差分</text>
+<text x="848.60" y="117.05" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">MCLK/DATA</text>
+<text x="764.91" y="236.06" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">VREF</text>
+<text x="683.64" y="197.31" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">MCLK</text>
+<text x="397.41" y="89.79" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">补偿</text>
+<rect x="38.40" y="110.61" width="88.70" height="40.55" rx="20.28" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="82.75" y="125.83" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#1B2126">差分输入</text>
+<text x="82.75" y="137.11" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">±10 V</text>
+<rect x="169.34" y="107.23" width="97.15" height="47.31" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="217.92" y="125.83" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">输入保护</text>
+<text x="217.92" y="137.11" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">TVS + 限流</text>
+<rect x="308.74" y="103.00" width="130.94" height="55.76" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="374.21" y="125.83" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">仪表放大器</text>
+<text x="374.21" y="137.11" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">AD8421 · G=10</text>
+<rect x="481.92" y="103.00" width="139.39" height="55.76" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="551.62" y="125.83" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">抗混叠滤波</text>
+<text x="551.62" y="137.11" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">RC 二阶 · fc=20 kHz</text>
+<rect x="665.33" y="100.47" width="147.84" height="60.83" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="739.25" y="125.83" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">ADC</text>
+<text x="739.25" y="137.11" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">AD7768 · 24-bit 8 通道</text>
+<rect x="884.03" y="101.32" width="130.94" height="59.14" rx="0.00" fill="#D6E3F0" stroke="#5B7FA6" stroke-width="1.00"/>
+<text x="949.50" y="125.83" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#142132">FPGA</text>
+<text x="949.50" y="137.11" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">数据接收与处理</text>
+<rect x="665.33" y="260.98" width="147.84" height="60.83" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="739.25" y="286.34" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">基准源</text>
+<text x="739.25" y="297.63" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">ADR4550 · 5 V</text>
+<rect x="481.92" y="183.26" width="139.39" height="55.76" rx="0.00" fill="#DCEBF2" stroke="#4A8CA6" stroke-width="1.00"/>
+<text x="551.62" y="206.09" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#16323D">低抖动时钟</text>
+<text x="551.62" y="217.37" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">OCXO · 25 MHz</text>
+<rect x="323.52" y="32.64" width="101.38" height="43.93" rx="0.00" fill="#F4F6F8" stroke="#B9C2C8" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="374.21" y="49.55" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#4A5258">反馈网络</text>
+<text x="374.21" y="60.84" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">R/C 补偿</text>
+<text x="38.40" y="346.90" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">注：AIN± 为差分输入；VREF 与 MCLK 由下方基准/时钟单元提供，反馈网络以虚线表示。</text>
+</svg>

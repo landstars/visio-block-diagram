@@ -1,7 +1,7 @@
 ---
 name: visio-block-diagram
 description: "工程框图绘制：把整机/设备、板卡、电路模块的连接关系画成 Visio .vsdx 原生框图。适用于整机系统原理框图、设备内模块连接图、板卡内电路模块连接图、电源树、时钟树、信号链框图。当用户说「画一张系统框图」「画板卡原理框图」「画整机框图」「画模块连接关系图」「用 Visio 画框图」「出 .vsdx 框图」「画电源树/时钟树」时触发。输出扁平化、宋体+Times New Roman、连线横平竖直不交叉的工程图风格（参考 ADI/TI/Xilinx/ST/华为 datasheet 与 IEEE/IEC 工程制图惯例）。支持先写 MD 草稿做元素/连线/包含关系统计与布线评估再转 Visio。不用于流程图、时序图、网络拓扑、思维导图。"
-version: 1.2.0
+version: 1.3.0
 display_name: 工程框图绘制（Visio）
 display_name_en: Engineering Block Diagram (Visio)
 license: MIT
@@ -228,10 +228,12 @@ python scripts/blockdiagram.py --check
 | `clock_tree.json` | FPGA 时钟树 | 1→4 时钟分配 + 可选备份晶振（虚线） |
 | `capture_card.json` | 数据处理卡 + 服务器（综合） | `container` 双分区、`block_arrow` 竖向宽连接线、分组等宽、`exit_at/enter_at` 对齐、`label_side` 方位 |
 
-其余 21 个示例按复杂度分档（`complexity.py` 实测；新 20 张按 5:10:5 选型，另 `st_datacard` 为高复杂度大卡）：
-- **高**：`mcu_bus_matrix`（总线矩阵）、`iot_gateway`（工业网关）、`fpga_transceiver`（FPGA 收发器板）、`soc_media`（SoC 媒体板）、`servo_drive_unit`（伺服驱动器整机）、`st_datacard`（大卡+服务器）
-- **中**：`data_converter_card`、`power_tree2`、`radio_unit`、`eth_switch`、`memory_subsys`、`clock_tree2`、`auto_domain`、`sat_transceiver`、`data_acq_card`、`rf_frontend`
-- **低**：`bms_board2`、`vision_board`、`secure_mcu`、`thermal_control`、`pv_inverter`
+**30 个示例按 `complexity.py` 实测分档**（阈值 低 <21 / 中 <32 / 高；分数含几何估算项，与上表 9 个基础例有重叠）：
+- **高（5）**：`capture_card`（38.2）、`st_datacard`（38.2）、`mcu_bus_matrix`（37.4）、`fpga_transceiver`（36.3）、`data_converter_card`（35.4）
+- **中（10）**：`iot_gateway`（31.3）、`soc_media`（30.8）、`power_tree2`（27.9）、`radio_unit`（27.2）、`servo_drive_unit`（25.8）、`clock_tree2`（24.2）、`rf_frontend`（23.1）、`eth_switch`（23.0）、`memory_subsys`（22.5）、`data_acq_card`（21.7）
+- **低（15）**：`sat_transceiver`（20.9）、`bms_board2`（20.3）、`thermal_control`（20.1）、`auto_domain`（19.9）、`vision_board`（19.7）、`secure_mcu`（19.0）、`pv_inverter`（18.2）、`camera_board`（12.3）、`soc_board`（12.3）、`servo_drive`（11.6）、`power_tree`（11.4）、`system_block`（11.0）、`bms_board`（9.7）、`clock_tree`（9.2）、`signal_chain`（8.3）
+
+30 套渲染成品（png/svg/pdf/vsdx）在 `gallery/`（已脱敏，可直接在 GitHub 预览）。
 
 **新增/修改示例时的自查顺序**（本轮复盘沉淀）：
 1. `python scripts/complexity.py examples/x.json --brief` 定档；
@@ -274,5 +276,6 @@ MD 草稿示例在 `examples/drafts/`（`capture_card.md` 覆盖全部草稿语�
   不保证符合你的"信号流叙事"。
 - 不要手工改 `.vsdx` 的 XML；要改就改 spec 重渲染，保证可复现。
 - 文字里不要用生僻 Unicode 上下标（Visio 可能显示空框）；用 `CO2`、`×`、`±` 等常见字符。
-- 参考风格结论（ADI/TI/Xilinx/ST/华为/研华 + IEEE/IEC/JEDEC 制图惯例）见 `references/style-guide.md`，
-  落地时以本文件第三节的硬规则为准。
+- 参考风格结论（ADI/TI/Xilinx/ST/华为/研华 + IEEE/IEC/JEDEC 制图惯例）见 `references/style-guide.md`；
+  30 张样本（低/中/高各 10 张，TI/ADI/Renesas/Intel/Advantech/ST）的布局·走线·风格·配色蒸馏见
+  `references/style-samples-30.md`（先看结论再落笔）。落地时以本文件第三节的硬规则为准。

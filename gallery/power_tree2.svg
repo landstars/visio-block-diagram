@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="998" height="668" viewBox="0 0 998 668">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="30.72" y="240.33" width="236.28" height="110.71" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="36.48" y="253.21" font-family="'SimSun', 'Times New Roman', serif" font-size="9.91" fill="#C98A3C" font-weight="bold">输入</text>
+<rect x="517.37" y="32.64" width="450.31" height="110.71" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#C98A3C" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="523.13" y="45.52" font-family="'SimSun', 'Times New Roman', serif" font-size="9.91" fill="#C98A3C" font-weight="bold">第一级：5 V / 3.3 V</text>
+<rect x="517.37" y="152.50" width="450.31" height="189.85" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#C98A3C" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="523.13" y="165.38" font-family="'SimSun', 'Times New Roman', serif" font-size="9.91" fill="#C98A3C" font-weight="bold">第二级：低压数字与模拟</text>
+<rect x="517.37" y="360.19" width="113.45" height="93.33" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#C98A3C" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="523.13" y="373.07" font-family="'SimSun', 'Times New Roman', serif" font-size="9.91" fill="#C98A3C" font-weight="bold">第三级：核电压</text>
+<rect x="30.72" y="462.67" width="796.57" height="128.09" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#4E555C" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="36.48" y="475.55" font-family="'SimSun', 'Times New Roman', serif" font-size="9.91" fill="#4E555C" font-weight="bold">时序与监控</text>
+<polyline points="129.53,303.00 168.19,303.00" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="168.19,303.00 157.53,307.48 157.53,298.52" fill="#C98A3C"/>
+<polyline points="252.36,285.87 392.19,285.87 392.19,82.84 532.00,82.84" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="532.00,82.84 521.34,87.32 521.34,78.36" fill="#C98A3C"/>
+<polyline points="252.36,303.00 392.19,303.00 392.19,294.50 532.00,294.50" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="532.00,294.50 521.34,298.98 521.34,290.02" fill="#C98A3C"/>
+<polyline points="252.36,320.15 392.19,320.15 392.19,405.67 532.00,405.67" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="532.00,405.67 521.34,410.15 521.34,401.19" fill="#C98A3C"/>
+<polyline points="616.19,95.32 672.33,95.32 672.33,103.82 728.48,103.82" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="728.48,103.82 717.81,108.30 717.81,99.34" fill="#C98A3C"/>
+<polyline points="616.19,78.17 829.34,78.17 829.34,86.80 868.29,86.80" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="868.29,86.80 857.62,91.28 857.62,82.32" fill="#C98A3C"/>
+<polyline points="616.19,112.45 641.15,112.45 641.15,145.69 829.34,145.69 829.34,199.16 868.29,199.16" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="868.29,199.16 857.62,203.64 857.62,194.68" fill="#C98A3C"/>
+<polyline points="616.19,303.00 868.29,303.00" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="868.29,303.00 857.62,307.48 857.62,298.52" fill="#C98A3C"/>
+<polyline points="616.19,414.17 672.33,414.17 672.33,199.16 728.48,199.16" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="728.48,199.16 717.81,203.64 717.81,194.68" fill="#C98A3C"/>
+<polyline points="812.65,103.82 868.29,103.82" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="868.29,103.82 857.62,108.30 857.62,99.34" fill="#C98A3C"/>
+<polyline points="434.28,508.22 459.24,508.22 459.24,107.80 532.00,107.80" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="532.00,107.80 521.34,112.28 521.34,103.32" fill="#6C8494"/>
+<polyline points="434.28,525.44 471.19,525.44 471.19,311.52 532.00,311.52" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="532.00,311.52 521.34,316.00 521.34,307.04" fill="#6C8494"/>
+<polyline points="434.28,542.64 483.14,542.64 483.14,422.69 532.00,422.69" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="532.00,422.69 521.34,427.17 521.34,418.21" fill="#6C8494"/>
+<polyline points="728.48,534.04 579.80,534.04 579.80,559.84 434.28,559.84" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="434.28,559.84 444.94,555.36 444.94,564.32" fill="#6C8494"/>
+<polyline points="252.36,546.52 350.10,546.52" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="350.10,546.52 339.44,551.00 339.44,542.04" fill="#6C8494"/>
+<polyline points="129.53,521.56 350.10,521.56" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="350.10,521.56 339.44,526.04 339.44,517.08" fill="#6C8494"/>
+<text x="148.86" y="288.82" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">24 V</text>
+<text x="331.88" y="271.68" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">24 V</text>
+<text x="423.53" y="280.31" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">24 V</text>
+<text x="423.53" y="391.48" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">24 V</text>
+<text x="700.40" y="118.01" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">5 V</text>
+<text x="732.36" y="63.98" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">5 V</text>
+<text x="848.82" y="184.97" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">5 V</text>
+<text x="743.20" y="288.82" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">1.8 V</text>
+<text x="700.40" y="184.97" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">1.2 V</text>
+<text x="840.47" y="118.01" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">3.3 V</text>
+<text x="486.98" y="121.99" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">EN</text>
+<text x="493.76" y="325.71" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">EN</text>
+<text x="503.79" y="482.66" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">EN</text>
+<text x="663.74" y="519.85" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">PGOOD</text>
+<text x="302.19" y="560.71" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">状态</text>
+<text x="240.78" y="507.37" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.40" fill="#4E555C">使能</text>
+<rect x="45.36" y="285.62" width="84.18" height="34.77" rx="17.38" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="87.45" y="303.01" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#3A2408">输入 24 V</text>
+<rect x="168.19" y="269.61" width="84.18" height="66.79" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="210.28" y="303.01" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#3A2408">输入保护</text>
+<rect x="532.01" y="61.92" width="84.18" height="66.79" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="574.10" y="89.75" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#3A2408">Buck 5 V</text>
+<text x="574.10" y="102.06" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.44" fill="#4E555C">5 A</text>
+<rect x="728.47" y="86.44" width="84.18" height="34.77" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="770.56" y="98.26" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#3A2408">LDO 3.3 V</text>
+<text x="770.56" y="110.57" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.44" fill="#4E555C">1 A</text>
+<rect x="728.47" y="181.78" width="84.18" height="34.77" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="770.56" y="193.59" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#3A2408">核电压 0.9 V</text>
+<text x="770.56" y="205.91" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.44" fill="#4E555C">20 A</text>
+<rect x="532.01" y="278.30" width="84.18" height="49.41" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="574.10" y="297.44" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#3A2408">Buck 1.8 V</text>
+<text x="574.10" y="309.76" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.44" fill="#4E555C">3 A</text>
+<rect x="532.01" y="389.47" width="84.18" height="49.41" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="574.10" y="408.61" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#3A2408">Buck 1.2 V</text>
+<text x="574.10" y="420.92" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.44" fill="#4E555C">4 A</text>
+<rect x="868.29" y="285.62" width="84.75" height="34.77" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="910.67" y="297.44" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#3A2408">LDO 2.5 V</text>
+<text x="910.67" y="309.76" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.44" fill="#4E555C">0.5 A</text>
+<rect x="868.29" y="70.61" width="84.75" height="49.41" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="910.67" y="89.75" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#3A2408">模拟 3.3 V</text>
+<text x="910.67" y="102.06" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.44" fill="#4E555C">低噪声</text>
+<rect x="868.29" y="181.78" width="84.75" height="34.77" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="910.67" y="193.59" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#3A2408">I/O 电压 3.3 V</text>
+<text x="910.67" y="205.91" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="9.44" fill="#4E555C">2 A</text>
+<rect x="350.10" y="491.95" width="84.18" height="84.18" rx="0.00" fill="#EEF2F5" stroke="#8A959D" stroke-width="1.00"/>
+<text x="392.19" y="534.03" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#1B2126">上电时序控制</text>
+<rect x="728.47" y="516.65" width="84.18" height="34.77" rx="0.00" fill="#EEF2F5" stroke="#8A959D" stroke-width="1.00"/>
+<text x="770.56" y="534.03" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#1B2126">电压监控</text>
+<rect x="168.19" y="529.13" width="84.18" height="34.77" rx="17.38" fill="#EEF2F5" stroke="#8A959D" stroke-width="1.00"/>
+<text x="210.28" y="546.51" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#1B2126">PGOOD 汇总</text>
+<rect x="45.36" y="504.17" width="84.18" height="34.77" rx="17.38" fill="#EEF2F5" stroke="#8A959D" stroke-width="1.00"/>
+<text x="87.45" y="521.55" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="11.44" fill="#1B2126">使能信号</text>
+<text x="30.72" y="643.25" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">注：24 V 输入经保护后分三路 Buck；上电时序由上电时序控制模块统一管理。</text>
+<rect x="30.72" y="609.96" width="333.12" height="21.60" rx="2.88" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="0.67"/>
+<rect x="35.04" y="616.68" width="14.40" height="8.16" rx="1.92" fill="#FBE7D0" stroke="#C98A3C" stroke-width="0.67"/>
+<text x="52.80" y="623.61" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">电源</text>
+<rect x="116.16" y="616.68" width="14.40" height="8.16" rx="1.92" fill="#EEF2F5" stroke="#8A959D" stroke-width="0.67"/>
+<text x="133.92" y="623.61" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">逻辑/其他</text>
+</svg>

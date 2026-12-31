@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1116" height="307" viewBox="0 0 1116 307">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="213.01" y="41.47" width="325.81" height="106.44" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="218.77" y="54.35" font-family="'SimSun', 'Times New Roman', serif" font-size="9.39" fill="#4F9A72" font-weight="bold">电芯采样与均衡</text>
+<rect x="742.88" y="40.62" width="334.26" height="108.13" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#5B7FA6" stroke-width="1.00"/>
+<text x="748.64" y="53.50" font-family="'SimSun', 'Times New Roman', serif" font-size="9.39" fill="#5B7FA6" font-weight="bold">主控与通信</text>
+<polyline points="160.90,103.99 226.53,103.99" fill="none" stroke="#4F9A72" stroke-width="2.00"/>
+<polygon points="226.53,103.99 214.53,109.03 214.53,98.95" fill="#4F9A72"/>
+<polyline points="365.92,103.99 419.70,103.99" fill="none" stroke="#8B969E" stroke-width="1.33"/>
+<polygon points="419.70,103.99 409.04,108.47 409.04,99.51" fill="#8B969E"/>
+<polyline points="538.82,103.99 586.13,103.99" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="586.13,103.99 575.46,108.47 575.46,99.51" fill="#6C8494"/>
+<polygon points="538.82,103.99 549.49,99.51 549.49,108.47" fill="#6C8494"/>
+<polyline points="691.73,103.99 756.39,103.99" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="756.39,103.99 745.73,108.47 745.73,99.51" fill="#6C8494"/>
+<polygon points="691.73,103.99 702.39,99.51 702.39,108.47" fill="#6C8494"/>
+<polyline points="296.23,159.98 296.23,134.40" fill="none" stroke="#4F9A72" stroke-width="1.33"/>
+<polygon points="296.23,134.40 300.71,145.07 291.75,145.07" fill="#4F9A72"/>
+<polyline points="895.79,92.20 949.56,92.20" fill="none" stroke="#6C8494" stroke-width="2.00"/>
+<polygon points="949.56,92.20 937.56,97.24 937.56,87.16" fill="#6C8494"/>
+<polygon points="895.79,92.20 907.79,87.16 907.79,97.24" fill="#6C8494"/>
+<polyline points="895.79,115.78 922.68,115.78 922.68,190.40 949.56,190.40" fill="none" stroke="#8B969E" stroke-width="1.33"/>
+<polygon points="949.56,190.40 938.90,194.88 938.90,185.92" fill="#8B969E"/>
+<text x="186.19" y="95.56" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">16S 电压</text>
+<text x="392.81" y="90.16" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">均衡控制</text>
+<text x="562.47" y="90.16" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">SPI</text>
+<text x="716.17" y="95.56" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">SPI 隔离</text>
+<text x="313.71" y="63.76" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">NTC</text>
+<text x="922.68" y="78.37" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">CAN</text>
+<text x="954.68" y="134.43" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">充电使能</text>
+<rect x="38.40" y="82.86" width="122.50" height="42.24" rx="21.12" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="99.65" y="98.93" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">电芯阵列</text>
+<text x="99.65" y="110.21" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">16S · 3.2 V 磷酸铁锂</text>
+<rect x="226.53" y="73.57" width="139.39" height="60.83" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="296.22" y="98.93" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">AFE 模拟前端</text>
+<text x="296.22" y="110.21" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">BQ76952 · 16 通道</text>
+<rect x="419.70" y="80.33" width="105.60" height="47.31" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="472.50" y="98.93" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">被动均衡</text>
+<text x="472.50" y="110.21" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">100 mA 旁路</text>
+<rect x="756.39" y="72.73" width="139.39" height="62.52" rx="0.00" fill="#D6E3F0" stroke="#5B7FA6" stroke-width="1.00"/>
+<text x="826.09" y="98.93" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#142132">主控 MCU</text>
+<text x="826.09" y="110.21" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">STM32L476 · 低功耗</text>
+<rect x="949.57" y="69.38" width="114.05" height="45.62" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="1006.59" y="87.14" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#1B2126">CAN 收发器</text>
+<text x="1006.59" y="98.42" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">隔离 500 kbps</text>
+<rect x="586.13" y="81.17" width="105.60" height="45.62" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="638.93" y="98.93" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#1B2126">SPI 隔离</text>
+<text x="638.93" y="110.21" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">数字隔离器</text>
+<rect x="949.57" y="167.59" width="114.05" height="45.62" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="1006.59" y="185.35" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2408">充电控制</text>
+<text x="1006.59" y="196.63" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">继电器 + 预充</text>
+<rect x="226.53" y="159.99" width="139.39" height="60.83" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="296.22" y="185.35" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">温度采样</text>
+<text x="296.22" y="196.63" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">NTC ×8</text>
+<rect x="756.39" y="159.14" width="139.39" height="62.52" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="826.09" y="185.35" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2408">板载电源</text>
+<text x="826.09" y="196.63" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">12 V → 5 V / 3.3 V</text>
+<text x="38.40" y="282.10" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">注：电芯采样与均衡为模拟域，AFE 与主控之间为 SPI 隔离；CAN 与充电机通信。</text>
+<rect x="38.40" y="248.84" width="333.12" height="21.60" rx="2.88" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="0.67"/>
+<rect x="42.72" y="255.56" width="14.40" height="8.16" rx="1.92" fill="#D6E3F0" stroke="#5B7FA6" stroke-width="0.67"/>
+<text x="60.48" y="262.49" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">处理器/主控</text>
+<rect x="123.84" y="255.56" width="14.40" height="8.16" rx="1.92" fill="#D5EEDC" stroke="#4F9A72" stroke-width="0.67"/>
+<text x="141.60" y="262.49" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">模拟</text>
+<rect x="204.96" y="255.56" width="14.40" height="8.16" rx="1.92" fill="#FBE7D0" stroke="#C98A3C" stroke-width="0.67"/>
+<text x="222.72" y="262.49" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">电源</text>
+<rect x="286.08" y="255.56" width="14.40" height="8.16" rx="1.92" fill="#E3E8EC" stroke="#7E8A93" stroke-width="0.67"/>
+<text x="303.84" y="262.49" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">接口/外设</text>
+</svg>
