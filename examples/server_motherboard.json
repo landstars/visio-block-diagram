@@ -1,0 +1,499 @@
+{
+  "title": "服务器主板原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "notes": [
+    "注：CPU 直连 DDR5 内存与 PCIe ×16 插槽，PCH 聚合存储、网络、音频、USB 等接口；BMC 经 eSPI 管理整板并控制风扇。电源链路单列，不逐路画出电源轨。"
+  ],
+  "groups": [
+    {
+      "id": "g_pcie",
+      "title": "PCIe 扩展插槽",
+      "kind": "io"
+    },
+    {
+      "id": "g_cpu",
+      "title": "处理器与内存",
+      "kind": "core"
+    },
+    {
+      "id": "g_pch",
+      "title": "芯片组与存储",
+      "kind": "logic"
+    },
+    {
+      "id": "g_io",
+      "title": "网络与音频",
+      "kind": "io"
+    },
+    {
+      "id": "g_mgmt",
+      "title": "管理与散热",
+      "kind": "logic",
+      "dashed": true
+    },
+    {
+      "id": "g_pwr",
+      "title": "供电",
+      "kind": "power",
+      "dashed": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pcie1",
+      "text": "PCIe ×16 插槽 1",
+      "sub": "CPU 直连",
+      "kind": "io",
+      "group": "g_pcie",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "pcie2",
+      "text": "PCIe ×16 插槽 2",
+      "sub": "CPU 直连",
+      "kind": "io",
+      "group": "g_pcie",
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "pcie3",
+      "text": "PCIe ×4 插槽 1",
+      "sub": "PCH 引出",
+      "kind": "io",
+      "group": "g_pcie",
+      "col": 0,
+      "row": 3
+    },
+    {
+      "id": "pcie4",
+      "text": "PCIe ×4 插槽 2",
+      "sub": "PCH 引出",
+      "kind": "io",
+      "group": "g_pcie",
+      "col": 0,
+      "row": 4
+    },
+    {
+      "id": "clk",
+      "text": "时钟发生器",
+      "sub": "100 MHz 差分",
+      "kind": "clock",
+      "col": 1,
+      "row": 2
+    },
+    {
+      "id": "usb",
+      "text": "USB 3.0 接口 ×4",
+      "sub": "后窗 + 板载",
+      "kind": "io",
+      "col": 1,
+      "row": 5
+    },
+    {
+      "id": "fan",
+      "text": "风扇接口 ×4",
+      "sub": "PWM / 测速",
+      "kind": "io",
+      "group": "g_mgmt",
+      "col": 1,
+      "row": 6
+    },
+    {
+      "id": "bmc",
+      "text": "基板管理 BMC",
+      "sub": "IPMI 2.0 · eSPI",
+      "kind": "logic",
+      "group": "g_mgmt",
+      "col": 1,
+      "row": 7
+    },
+    {
+      "id": "cpu",
+      "text": "主处理器 CPU",
+      "sub": "8 核 · DDR5 双通道",
+      "kind": "core",
+      "group": "g_cpu",
+      "col": 2,
+      "row": 1,
+      "w": 1.55,
+      "h": 0.85
+    },
+    {
+      "id": "pch",
+      "text": "平台控制器 PCH",
+      "sub": "PCIe / SATA / USB 聚合",
+      "kind": "logic",
+      "group": "g_pch",
+      "col": 2,
+      "row": 4,
+      "w": 1.55,
+      "h": 0.8
+    },
+    {
+      "id": "spi",
+      "text": "SPI Flash BIOS",
+      "sub": "32 MB",
+      "kind": "memory",
+      "group": "g_mgmt",
+      "col": 2,
+      "row": 6
+    },
+    {
+      "id": "buzzer",
+      "text": "报警蜂鸣器",
+      "sub": "BMC 驱动",
+      "kind": "io",
+      "group": "g_mgmt",
+      "col": 2,
+      "row": 7
+    },
+    {
+      "id": "d1",
+      "text": "DDR5 DIMM A1",
+      "sub": "32 GB · ECC",
+      "kind": "memory",
+      "group": "g_cpu",
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "d2",
+      "text": "DDR5 DIMM A2",
+      "sub": "32 GB · ECC",
+      "kind": "memory",
+      "group": "g_cpu",
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "d3",
+      "text": "DDR5 DIMM B1",
+      "sub": "32 GB · ECC",
+      "kind": "memory",
+      "group": "g_cpu",
+      "col": 3,
+      "row": 2
+    },
+    {
+      "id": "d4",
+      "text": "DDR5 DIMM B2",
+      "sub": "32 GB · ECC",
+      "kind": "memory",
+      "group": "g_cpu",
+      "col": 3,
+      "row": 3
+    },
+    {
+      "id": "sata",
+      "text": "SATA 3.0 接口 ×4",
+      "sub": "6 Gbps",
+      "kind": "io",
+      "group": "g_pch",
+      "col": 3,
+      "row": 4
+    },
+    {
+      "id": "nvme",
+      "text": "M.2 NVMe 插槽",
+      "sub": "PCIe ×4",
+      "kind": "memory",
+      "group": "g_pch",
+      "col": 3,
+      "row": 5
+    },
+    {
+      "id": "phy",
+      "text": "千兆以太网 PHY",
+      "sub": "双口 · PCIe ×1",
+      "kind": "io",
+      "group": "g_io",
+      "col": 3,
+      "row": 6
+    },
+    {
+      "id": "codec",
+      "text": "音频 Codec",
+      "sub": "HDA 总线",
+      "kind": "analog",
+      "group": "g_io",
+      "col": 3,
+      "row": 7
+    },
+    {
+      "id": "rj45",
+      "text": "RJ45 网口 1 / 2",
+      "sub": "双口堆叠 · 10/100/1000",
+      "kind": "io",
+      "group": "g_io",
+      "col": 4,
+      "row": 6
+    },
+    {
+      "id": "audio",
+      "text": "音频插孔",
+      "sub": "3.5 mm ×3",
+      "kind": "analog",
+      "group": "g_io",
+      "col": 4,
+      "row": 7
+    },
+    {
+      "id": "pwr",
+      "text": "电源接口 24-pin",
+      "sub": "ATX 12 V 输入",
+      "kind": "power",
+      "group": "g_pwr",
+      "col": 0,
+      "row": 6
+    },
+    {
+      "id": "vrm",
+      "text": "VRM 供电",
+      "sub": "12 V → Vcore / Vccin",
+      "kind": "power",
+      "group": "g_pwr",
+      "col": 0,
+      "row": 7
+    }
+  ],
+  "edges": [
+    {
+      "from": "cpu",
+      "to": "pcie1",
+      "label": "PCIe ×16",
+      "kind": "data",
+      "bus": true,
+      "exit": "left",
+      "enter": "right"
+    },
+    {
+      "from": "cpu",
+      "to": "pcie2",
+      "label": "PCIe ×16",
+      "kind": "data",
+      "bus": true,
+      "exit": "left",
+      "enter": "right"
+    },
+    {
+      "from": "cpu",
+      "to": "d1",
+      "label": "DDR5 通道 A",
+      "kind": "bus",
+      "bus": true,
+      "arrow": "both",
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "cpu",
+      "to": "d2",
+      "label": "DDR5 通道 A",
+      "kind": "bus",
+      "bus": true,
+      "arrow": "both",
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "cpu",
+      "to": "d3",
+      "label": "DDR5 通道 B",
+      "kind": "bus",
+      "bus": true,
+      "arrow": "both",
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "cpu",
+      "to": "d4",
+      "label": "DDR5 通道 B",
+      "kind": "bus",
+      "bus": true,
+      "arrow": "both",
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "cpu",
+      "to": "pch",
+      "label": "DMI ×4",
+      "kind": "bus",
+      "bus": true,
+      "arrow": "both",
+      "exit": "bottom",
+      "enter": "top"
+    },
+    {
+      "from": "pch",
+      "to": "pcie3",
+      "label": "PCIe ×4",
+      "kind": "data",
+      "bus": true,
+      "exit": "left",
+      "enter": "right"
+    },
+    {
+      "from": "pch",
+      "to": "pcie4",
+      "label": "PCIe ×4",
+      "kind": "data",
+      "bus": true,
+      "exit": "left",
+      "enter": "right"
+    },
+    {
+      "from": "pch",
+      "to": "sata",
+      "label": "SATA 3.0",
+      "kind": "data",
+      "bus": true,
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "pch",
+      "to": "nvme",
+      "label": "PCIe ×4",
+      "kind": "data",
+      "bus": true,
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "pch",
+      "to": "usb",
+      "label": "USB 3.0",
+      "kind": "data",
+      "arrow": "both",
+      "exit": "left",
+      "enter": "right"
+    },
+    {
+      "from": "pch",
+      "to": "phy",
+      "label": "PCIe ×1",
+      "kind": "data",
+      "exit": "bottom",
+      "enter": "left",
+      "exit_at": 0.78
+    },
+    {
+      "from": "phy",
+      "to": "rj45",
+      "label": "MDI",
+      "kind": "data",
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "pch",
+      "to": "codec",
+      "label": "HDA",
+      "kind": "data",
+      "exit": "bottom",
+      "enter": "left",
+      "exit_at": 0.6
+    },
+    {
+      "from": "codec",
+      "to": "audio",
+      "label": "模拟音频",
+      "kind": "analog",
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "pch",
+      "to": "spi",
+      "label": "SPI",
+      "kind": "data",
+      "arrow": "both",
+      "exit": "bottom",
+      "enter": "top",
+      "exit_at": 0.35
+    },
+    {
+      "from": "pch",
+      "to": "bmc",
+      "label": "eSPI",
+      "kind": "data",
+      "arrow": "both",
+      "exit": "left",
+      "enter": "top"
+    },
+    {
+      "from": "bmc",
+      "to": "fan",
+      "label": "PWM / 测速",
+      "kind": "control",
+      "exit": "top",
+      "enter": "bottom"
+    },
+    {
+      "from": "bmc",
+      "to": "buzzer",
+      "label": "告警",
+      "kind": "control",
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "clk",
+      "to": "cpu",
+      "label": "100 MHz",
+      "kind": "clock",
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "clk",
+      "to": "pch",
+      "label": "100 MHz",
+      "kind": "clock",
+      "exit": "right",
+      "enter": "left"
+    },
+    {
+      "from": "pwr",
+      "to": "vrm",
+      "label": "12 V",
+      "kind": "power",
+      "bus": true
+    }
+  ],
+  "style": {
+    "gap_x": 0.3,
+    "gap_y": 0.1,
+    "group_pad": 0.07,
+    "group_title_h": 0.14,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.34,
+    "aspect": 1.55,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28,
+    "margin_top": 0.32,
+    "margin_bottom": 0.3,
+    "uniform_size": null,
+    "col_gap": {
+      "2": 0.55
+    }
+  },
+  "fonts": {
+    "ascii": "Times New Roman",
+    "cjk": "SimSun"
+  }
+}

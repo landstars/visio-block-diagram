@@ -44,10 +44,10 @@ references/complexity-workflow.md  复杂度评估与低/中/高三档标准流�
 references/draft-format.md  MD 草稿格式（方框/连线/分组/包含关系 + D1–D9 草稿体检）
 references/spec-schema.md   spec JSON 全字段
 references/style-guide.md   配图风格调研结论（ADI/TI/Xilinx/ST/华为 + 工程制图惯例）
-references/style-samples-30.md  30 张样本蒸馏（低/中/高各 10 张）：布局·走线·风格·配色结论
+references/style-samples-40.md  40 张样本蒸馏（低13/中14/高13，TI/ADI/NVIDIA/Advantech/华为等）：布局·走线·风格·配色结论
 references/design-patterns.md  整机/板卡/模块三类框图设计范式
-gallery/                    30 套示例成品图册（png/svg/pdf/vsdx，已脱敏；README 含清单与复杂度实测）
-examples/                   可直接运行的示例（30 个：整机/板卡/模块三级 + 电源树/时钟树/信号链 + 高复杂度综合图）
+gallery/                    35 套示例成品图册（png/svg/pdf/vsdx，已脱敏；README 含清单与复杂度实测）
+examples/                   可直接运行的示例（35 个：整机/板卡/模块三级 + 电源树/时钟树/信号链 + SoM/载板两级 + 高复杂度综合图）
 examples/drafts/            MD 草稿示例（capture_card.md 覆盖容器分区/宽箭头/包含关系/端口备注）
 templates/                  与 examples 同构的空白模板（9 个基础图型）
 scripts/complexity.py       复杂度评估（低/中/高 → 对应标准流程与令牌档位）
@@ -74,13 +74,19 @@ scripts/vbdlib/             引擎（style/text/geom/model/layout/route/vsdx/svg
 
 ## 示例图册
 
-`gallery/` 放 30 套渲染成品（每套 png/svg/pdf/vsdx 四件），清单与复杂度实测见 `gallery/README.md`；
-先看总览：`gallery/00_contact30.png`。示例均为通用工程场景，已脱敏。
+`gallery/` 放 35 套渲染成品（每套 png/svg/pdf/vsdx 四件），清单与复杂度实测见 `gallery/README.md`；
+先看总览：`gallery/00_contact35.png`。示例均为通用工程场景，已脱敏。
 
 ## 版本
 
+- `1.4.0`（2026-12-31）：样本蒸馏扩到 **40 张**（新增 NVIDIA Jetson ×4、华为硬件工程师手册 ×3、Advantech
+  服务器/工控主板 ×3；低13/中14/高13），`references/style-samples-40.md` 更新四维结论（两级模块框 SoM/载板、
+  整机配色上限 26%、电源树按电压域着色、块内引脚清单、教科书/整机手册/系列图三种气质）；
+  按蒸馏结论新建 5 张示例（低 `usb_pd_sink` 8.4、中 `usb_dock` 21.5 / `som_carrier` 22.9、
+  高 `flight_controller` 32.9 / `server_motherboard` 34.8，均 0 error/0 warn/0 交叉，A4 主字 7.3–8.5pt），
+  示例与图册扩到 35 套；SKILL 分档改为 低16 / 中12 / 高7。
 - `1.3.0`（2026-12-31）：`gallery/` 30 套成品入库（脱敏）；新增
-  `references/style-samples-30.md`——本地资料库取 30 张样本（低/中/高 1:1:1），蒸馏布局/走线/风格/配色，
+  `references/style-samples-30.md`——本地资料库取 30 张样本（低/中/高 1:1:1），蒸馏布局/走线/风格/配色，（v1.4.0 已扩为 `style-samples-40.md`）
   并给出与引擎的映射与下一版候选（原理符号、引脚墙、重复通道缩写、hw-mono/intel-blue 调色板、配色 lint）；
   SKILL 示例分档改为 `complexity.py` 实测口径（低 15 / 中 10 / 高 5）。
 - `1.2.0`（2026-12-31）：多车道并行布线 + 车道指派（`canon_x`/`vcanon_y`）、列缝按并行线数加宽、

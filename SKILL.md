@@ -1,7 +1,7 @@
 ---
 name: visio-block-diagram
 description: "工程框图绘制：把整机/设备、板卡、电路模块的连接关系画成 Visio .vsdx 原生框图。适用于整机系统原理框图、设备内模块连接图、板卡内电路模块连接图、电源树、时钟树、信号链框图。当用户说「画一张系统框图」「画板卡原理框图」「画整机框图」「画模块连接关系图」「用 Visio 画框图」「出 .vsdx 框图」「画电源树/时钟树」时触发。输出扁平化、宋体+Times New Roman、连线横平竖直不交叉的工程图风格（参考 ADI/TI/Xilinx/ST/华为 datasheet 与 IEEE/IEC 工程制图惯例）。支持先写 MD 草稿做元素/连线/包含关系统计与布线评估再转 Visio。不用于流程图、时序图、网络拓扑、思维导图。"
-version: 1.3.0
+version: 1.4.0
 display_name: 工程框图绘制（Visio）
 display_name_en: Engineering Block Diagram (Visio)
 license: MIT
@@ -214,7 +214,7 @@ python scripts/blockdiagram.py --check
 ```
 
 完整字段（含 `shape`、`dashed`、`exit/enter`、`style`、`notes`）见 `references/spec-schema.md`。
-可直接复制的图型模板在 `examples/`（**30 个**，覆盖整机/板卡/模块三级 + 电源树/时钟树/信号链 + 5 张高复杂度综合图；`templates/` 里是与其中 9 个同构的空白骨架）：
+可直接复制的图型模板在 `examples/`（**35 个**，覆盖整机/板卡/模块三级 + 电源树/时钟树/信号链 + 高复杂度综合图 + SoM/载板两级；`templates/` 里是与其中 9 个同构的空白骨架）：
 
 | 文件 | 类型 | 看点 |
 |---|---|---|
@@ -227,13 +227,18 @@ python scripts/blockdiagram.py --check
 | `bms_board.json` | BMS 电池管理板 | 电芯采样/均衡模拟域 + SPI 隔离 + CAN |
 | `clock_tree.json` | FPGA 时钟树 | 1→4 时钟分配 + 可选备份晶振（虚线） |
 | `capture_card.json` | 数据处理卡 + 服务器（综合） | `container` 双分区、`block_arrow` 竖向宽连接线、分组等宽、`exit_at/enter_at` 对齐、`label_side` 方位 |
+| `usb_pd_sink.json` | USB PD 受电端（低，8.4） | 最简教学例：一条主链 + PD 落底双向 CC，`aspect` 狭长；A4 主字 7.6pt |
+| `usb_dock.json` | USB-C 多功能扩展坞（中，21.5） | 嵌套分组（低速外设 ⊂ 下行接口，虚线）、树形扇出、100 W 供电路径 |
+| `som_carrier.json` | SoM + 载板两级（中，22.9） | 外层 `frame` 载板 + 内嵌 `g_som` 核心模块 + 左右 I/O 列；A4 实测 8.5pt |
+| `server_motherboard.json` | 服务器主板（高，34.8） | 双枢纽（CPU 上 / PCH 下）+ 左 PCIe + 右 DIMM/SATA/M.2 + 底管理/散热/供电三个虚线域；整数行 + `uniform_size:null` + `exit_at` 控端口顺序 |
+| `flight_controller.json` | 飞控主板（高，32.9） | 传感器左 / 控制核心中（MCU + I/O 协处理器）/ 执行右 / 供电独立虚线域（孤立，不画供电线） |
 
-**30 个示例按 `complexity.py` 实测分档**（阈值 低 <21 / 中 <32 / 高；分数含几何估算项，与上表 9 个基础例有重叠）：
-- **高（5）**：`capture_card`（38.2）、`st_datacard`（38.2）、`mcu_bus_matrix`（37.4）、`fpga_transceiver`（36.3）、`data_converter_card`（35.4）
-- **中（10）**：`iot_gateway`（31.3）、`soc_media`（30.8）、`power_tree2`（27.9）、`radio_unit`（27.2）、`servo_drive_unit`（25.8）、`clock_tree2`（24.2）、`rf_frontend`（23.1）、`eth_switch`（23.0）、`memory_subsys`（22.5）、`data_acq_card`（21.7）
-- **低（15）**：`sat_transceiver`（20.9）、`bms_board2`（20.3）、`thermal_control`（20.1）、`auto_domain`（19.9）、`vision_board`（19.7）、`secure_mcu`（19.0）、`pv_inverter`（18.2）、`camera_board`（12.3）、`soc_board`（12.3）、`servo_drive`（11.6）、`power_tree`（11.4）、`system_block`（11.0）、`bms_board`（9.7）、`clock_tree`（9.2）、`signal_chain`（8.3）
+**35 个示例按 `complexity.py` 实测分档**（阈值 低 <21 / 中 <32 / 高；分数含几何估算项，与上表 9 个基础例有重叠）：
+- **高（7）**：`capture_card`（38.2）、`st_datacard`（38.2）、`mcu_bus_matrix`（37.4）、`fpga_transceiver`（36.3）、`data_converter_card`（35.4）、`server_motherboard`（34.8）、`flight_controller`（32.9）
+- **中（12）**：`iot_gateway`（31.3）、`soc_media`（30.8）、`power_tree2`（27.9）、`radio_unit`（27.2）、`servo_drive_unit`（25.8）、`clock_tree2`（24.2）、`rf_frontend`（23.1）、`eth_switch`（23.0）、`som_carrier`（22.9）、`memory_subsys`（22.5）、`data_acq_card`（21.7）、`usb_dock`（21.5）
+- **低（16）**：`sat_transceiver`（20.9）、`bms_board2`（20.3）、`thermal_control`（20.1）、`auto_domain`（19.9）、`vision_board`（19.7）、`secure_mcu`（19.0）、`pv_inverter`（18.2）、`camera_board`（12.3）、`soc_board`（12.3）、`servo_drive`（11.6）、`power_tree`（11.4）、`system_block`（11.0）、`bms_board`（9.7）、`clock_tree`（9.2）、`usb_pd_sink`（8.4）、`signal_chain`（8.3）
 
-30 套渲染成品（png/svg/pdf/vsdx）在 `gallery/`（已脱敏，可直接在 GitHub 预览）。
+35 套渲染成品（png/svg/pdf/vsdx）在 `gallery/`（已脱敏，可直接在 GitHub 预览）。
 
 **新增/修改示例时的自查顺序**（本轮复盘沉淀）：
 1. `python scripts/complexity.py examples/x.json --brief` 定档；
@@ -252,6 +257,11 @@ MD 草稿示例在 `examples/drafts/`（`capture_card.md` 覆盖全部草稿语�
 | signal_chain | 0.956 | 7.6pt | 6.3pt | 6.7pt |
 | servo_drive | 1.000 | 7.9pt | 6.6pt | 7.0pt |
 | camera_board / bms_board / clock_tree / power_tree | 1.000 | 7.9pt | 6.6pt | 7.0pt |
+| usb_pd_sink（低 8.4） | 0.959 | 7.6pt | 6.3pt | 6.8pt |
+| usb_dock（中 21.5） | 0.816 | 7.3pt | 6.1pt | 6.5pt |
+| som_carrier（中 22.9） | 1.000 | 8.5pt | 7.1pt | 7.6pt |
+| flight_controller（高 32.9） | 0.866 | 7.8pt | 6.2pt | 6.6pt |
+| server_motherboard（高 34.8） | 0.911 | 8.0pt | 6.5pt | 6.9pt |
 
 同一个图插入 A4 **竖版** 会掉到 4.9~7.3pt（多数不可读）——所以「横版/竖版」必须在画之前问清。
 
@@ -277,5 +287,5 @@ MD 草稿示例在 `examples/drafts/`（`capture_card.md` 覆盖全部草稿语�
 - 不要手工改 `.vsdx` 的 XML；要改就改 spec 重渲染，保证可复现。
 - 文字里不要用生僻 Unicode 上下标（Visio 可能显示空框）；用 `CO2`、`×`、`±` 等常见字符。
 - 参考风格结论（ADI/TI/Xilinx/ST/华为/研华 + IEEE/IEC/JEDEC 制图惯例）见 `references/style-guide.md`；
-  30 张样本（低/中/高各 10 张，TI/ADI/Renesas/Intel/Advantech/ST）的布局·走线·风格·配色蒸馏见
-  `references/style-samples-30.md`（先看结论再落笔）。落地时以本文件第三节的硬规则为准。
+  40 张样本（低13/中14/高13，TI/ADI/NVIDIA/Advantech/华为/Renesas/Intel/ST）的布局·走线·风格·配色蒸馏见
+  `references/style-samples-40.md`（先看结论再落笔）。落地时以本文件第三节的硬规则为准。

@@ -1,0 +1,263 @@
+{
+  "title": "USB-C 多功能扩展坞原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "notes": [
+    "注：上行口接入主机 USB 3.2 Gen2 与 DP Alt Mode，由多路复用器分离高速数据与视频；PD 控制器协商供电并向主机回送 100 W，低速外设经 USB 2.0 Hub 级联。"
+  ],
+  "groups": [
+    {
+      "id": "g_out",
+      "title": "下行接口",
+      "kind": "io"
+    },
+    {
+      "id": "g_low",
+      "title": "低速外设",
+      "kind": "io",
+      "dashed": true,
+      "parent": "g_out"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "host",
+      "text": "USB Type-C 上行口",
+      "sub": "USB 3.2 Gen2 · DP Alt",
+      "kind": "io",
+      "col": 0,
+      "row": 2.0
+    },
+    {
+      "id": "mux",
+      "text": "高速多路复用器",
+      "sub": "USB3 / DP 通道切换",
+      "kind": "logic",
+      "col": 1,
+      "row": 1.0
+    },
+    {
+      "id": "pd",
+      "text": "PD 控制器",
+      "sub": "受电 / 供电管理",
+      "kind": "logic",
+      "col": 1,
+      "row": 4.2
+    },
+    {
+      "id": "dp2hdmi",
+      "text": "DP 转 HDMI 桥",
+      "sub": "4K 30 Hz",
+      "kind": "io",
+      "col": 2,
+      "row": 0.2
+    },
+    {
+      "id": "hub1",
+      "text": "USB 3.2 Hub 主控",
+      "sub": "上行 1 口 · 下行 4 口",
+      "kind": "io",
+      "col": 2,
+      "row": 2.0,
+      "w": 1.35,
+      "h": 0.62
+    },
+    {
+      "id": "clk",
+      "text": "25 MHz 晶振",
+      "sub": "Hub 参考时钟",
+      "kind": "clock",
+      "col": 2,
+      "row": 3.2
+    },
+    {
+      "id": "usba1",
+      "text": "USB 3.0 Type-A 1",
+      "sub": "下行主机口",
+      "kind": "io",
+      "col": 3,
+      "row": 1.0,
+      "group": "g_out"
+    },
+    {
+      "id": "usba2",
+      "text": "USB 3.0 Type-A 2",
+      "sub": "下行主机口",
+      "kind": "io",
+      "col": 3,
+      "row": 1.8,
+      "group": "g_out"
+    },
+    {
+      "id": "eth",
+      "text": "USB 转千兆网桥",
+      "sub": "RGMII → MDI",
+      "kind": "io",
+      "col": 3,
+      "row": 2.7,
+      "group": "g_out"
+    },
+    {
+      "id": "hub2",
+      "text": "USB 2.0 Hub",
+      "sub": "上行 1 口 · 下行 4 口",
+      "kind": "logic",
+      "col": 3,
+      "row": 4.0,
+      "group": "g_low"
+    },
+    {
+      "id": "hdmi",
+      "text": "HDMI 输出座",
+      "sub": "Type-A",
+      "kind": "io",
+      "col": 4,
+      "row": 0.2
+    },
+    {
+      "id": "rj45",
+      "text": "RJ45 千兆网口",
+      "sub": "10/100/1000",
+      "kind": "io",
+      "col": 4,
+      "row": 2.7,
+      "group": "g_out"
+    },
+    {
+      "id": "sdcard",
+      "text": "SD / TF 卡槽",
+      "sub": "UHS-I",
+      "kind": "memory",
+      "col": 4,
+      "row": 3.6,
+      "group": "g_low"
+    },
+    {
+      "id": "audio",
+      "text": "音频解码与插孔",
+      "sub": "3.5 mm · 耳机 / 麦克风",
+      "kind": "analog",
+      "col": 4,
+      "row": 4.5,
+      "group": "g_low"
+    }
+  ],
+  "edges": [
+    {
+      "from": "host",
+      "to": "mux",
+      "label": "USB 3.2 / DP",
+      "kind": "data",
+      "bus": true,
+      "arrow": "both"
+    },
+    {
+      "from": "host",
+      "to": "pd",
+      "label": "CC1 / CC2",
+      "kind": "control",
+      "arrow": "both"
+    },
+    {
+      "from": "pd",
+      "to": "host",
+      "label": "100 W 供电",
+      "kind": "power"
+    },
+    {
+      "from": "pd",
+      "to": "mux",
+      "label": "通道切换",
+      "kind": "control"
+    },
+    {
+      "from": "mux",
+      "to": "dp2hdmi",
+      "label": "DP 1.4",
+      "kind": "data",
+      "bus": true
+    },
+    {
+      "from": "dp2hdmi",
+      "to": "hdmi",
+      "label": "TMDS",
+      "kind": "data"
+    },
+    {
+      "from": "mux",
+      "to": "hub1",
+      "label": "USB 3.2 Gen2",
+      "kind": "data",
+      "bus": true,
+      "arrow": "both"
+    },
+    {
+      "from": "hub1",
+      "to": "usba1",
+      "label": "USB 3.0",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "hub1",
+      "to": "usba2",
+      "label": "USB 3.0",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "hub1",
+      "to": "eth",
+      "label": "USB 3.0",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "hub1",
+      "to": "hub2",
+      "label": "USB 2.0",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "eth",
+      "to": "rj45",
+      "label": "MDI",
+      "kind": "data"
+    },
+    {
+      "from": "hub2",
+      "to": "sdcard",
+      "label": "USB 2.0",
+      "kind": "data"
+    },
+    {
+      "from": "hub2",
+      "to": "audio",
+      "label": "USB 2.0",
+      "kind": "data"
+    },
+    {
+      "from": "clk",
+      "to": "hub1",
+      "label": "25 MHz",
+      "kind": "clock"
+    }
+  ],
+  "style": {
+    "gap_x": 0.34,
+    "gap_y": 0.14,
+    "aspect": 1.5,
+    "node_w": 1.0,
+    "node_h": 0.44,
+    "group_pad": 0.08,
+    "group_title_h": 0.18
+  },
+  "fonts": {
+    "ascii": "Times New Roman",
+    "cjk": "SimSun"
+  }
+}

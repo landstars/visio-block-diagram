@@ -1,0 +1,36 @@
+{
+  "title": "USB Type-C 受电端电源路径框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "notes": [
+    "注：CC1 / CC2 由 PD 控制器检测并协商电压，VBUS 经保护与限流开关后供给系统母线。",
+    "3.3 V / 1.8 V 电源轨为板载逻辑与接口供电，功率器件均以功能块表示。"
+  ],
+  "nodes": [
+    {"id": "usbc", "text": "USB Type-C 插座", "sub": "16-pin · 5 A", "kind": "io", "col": 0, "row": 0, "w": 1.50, "h": 0.60},
+    {"id": "esd", "text": "VBUS 保护", "sub": "TVS + 过压保护", "kind": "analog", "col": 1, "row": 0, "w": 1.45, "h": 0.58},
+    {"id": "ilim", "text": "输入限流开关", "sub": "eFuse · 5 A", "kind": "power", "col": 2, "row": 0, "w": 1.45, "h": 0.58},
+    {"id": "vsys", "text": "系统母线 VSYS", "sub": "5 V / 3 A", "kind": "power", "col": 3, "row": 0, "w": 1.50, "h": 0.62},
+    {"id": "buck", "text": "降压稳压", "sub": "Buck · 3.3 V / 1.8 V", "kind": "power", "col": 4, "row": 0, "w": 1.55, "h": 0.62},
+    {"id": "rail33", "text": "3.3 V 电源轨", "sub": "板载逻辑供电", "kind": "power", "shape": "stadium", "col": 5, "row": 0, "w": 1.40, "h": 0.54},
+    {"id": "ldo", "text": "LDO 线性稳压", "sub": "1.8 V / 0.5 A", "kind": "power", "col": 4, "row": 1.4, "w": 1.45, "h": 0.56},
+    {"id": "rail18", "text": "1.8 V 电源轨", "sub": "接口电平供电", "kind": "power", "shape": "stadium", "col": 5, "row": 1.4, "w": 1.40, "h": 0.54},
+    {"id": "pd", "text": "PD 控制器", "sub": "USB PD 3.1 · Sink", "kind": "logic", "col": 2, "row": 2.4, "w": 1.60, "h": 0.64}
+  ],
+  "edges": [
+    {"from": "usbc", "to": "esd", "label": "VBUS", "kind": "power", "bus": true},
+    {"from": "esd", "to": "ilim", "label": "VBUS_IN", "kind": "power"},
+    {"from": "ilim", "to": "vsys", "label": "VSYS", "kind": "power", "bus": true},
+    {"from": "vsys", "to": "buck", "label": "5 V", "kind": "power", "bus": true},
+    {"from": "buck", "to": "rail33", "label": "3.3 V", "kind": "power"},
+    {"from": "vsys", "to": "ldo", "label": "5 V", "kind": "power"},
+    {"from": "ldo", "to": "rail18", "label": "1.8 V", "kind": "power"},
+    {"from": "usbc", "to": "pd", "label": "CC1 / CC2", "kind": "control", "exit": "bottom", "enter": "left", "arrow": "both"},
+    {"from": "pd", "to": "ilim", "label": "EN / 限流设置", "kind": "control", "exit": "top", "enter": "bottom"}
+  ],
+  "style": {"gap_x": 0.42, "gap_y": 0.20, "aspect": 1.50},
+  "fonts": {"ascii": "Times New Roman", "cjk": "SimSun"}
+}

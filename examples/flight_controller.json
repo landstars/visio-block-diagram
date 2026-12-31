@@ -1,0 +1,427 @@
+{
+  "title": "飞行控制器主板原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "notes": [
+    "注：飞控 MCU 经 SPI / I2C 读取双 IMU、气压计与磁罗盘，IO 协处理器专责遥控输入与 8 路电调输出；双 IMU 冗余互补滤波。供电单列（不逐路画电源轨），MCU 采集电池电压与电流。"
+  ],
+  "groups": [
+    {
+      "id": "g_sens",
+      "title": "传感器与链路",
+      "kind": "io"
+    },
+    {
+      "id": "g_core",
+      "title": "控制核心",
+      "kind": "core"
+    },
+    {
+      "id": "g_out",
+      "title": "执行与接口",
+      "kind": "io"
+    },
+    {
+      "id": "g_pwr",
+      "title": "供电",
+      "kind": "power",
+      "dashed": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "imu1",
+      "text": "IMU 主",
+      "sub": "SPI · 6 轴",
+      "kind": "analog",
+      "group": "g_sens",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "imu2",
+      "text": "IMU 备",
+      "sub": "SPI · 6 轴冗余",
+      "kind": "analog",
+      "group": "g_sens",
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "baro",
+      "text": "气压计",
+      "sub": "I2C · 高度",
+      "kind": "analog",
+      "group": "g_sens",
+      "col": 0,
+      "row": 2
+    },
+    {
+      "id": "mag",
+      "text": "磁罗盘",
+      "sub": "I2C · 航向",
+      "kind": "analog",
+      "group": "g_sens",
+      "col": 0,
+      "row": 3
+    },
+    {
+      "id": "gnss",
+      "text": "GNSS 模块",
+      "sub": "UART · 定位",
+      "kind": "io",
+      "group": "g_sens",
+      "col": 0,
+      "row": 4
+    },
+    {
+      "id": "telem",
+      "text": "数传电台",
+      "sub": "UART · 遥测",
+      "kind": "io",
+      "group": "g_sens",
+      "col": 0,
+      "row": 5
+    },
+    {
+      "id": "rc",
+      "text": "遥控接收机",
+      "sub": "SBUS",
+      "kind": "io",
+      "group": "g_sens",
+      "col": 0,
+      "row": 6
+    },
+    {
+      "id": "pwrm",
+      "text": "电源检测",
+      "sub": "电压 / 电流",
+      "kind": "analog",
+      "col": 1,
+      "row": 4
+    },
+    {
+      "id": "oled",
+      "text": "状态显示屏",
+      "sub": "OLED · I2C",
+      "kind": "io",
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "sbus",
+      "text": "传感器总线",
+      "sub": "SPI ×2 · I2C ×2",
+      "kind": "bus",
+      "group": "g_core",
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "safety",
+      "text": "安全开关 / 蜂鸣器",
+      "sub": "IO 控制",
+      "kind": "io",
+      "col": 1,
+      "row": 6
+    },
+    {
+      "id": "led",
+      "text": "RGB 状态灯",
+      "sub": "PWM 驱动",
+      "kind": "io",
+      "col": 2,
+      "row": 7
+    },
+    {
+      "id": "fmu",
+      "text": "飞行控制 MCU",
+      "sub": "Cortex-M7 · 480 MHz",
+      "kind": "core",
+      "group": "g_core",
+      "col": 2,
+      "row": 2,
+      "w": 1.45,
+      "h": 1.05
+    },
+    {
+      "id": "io",
+      "text": "I/O 协处理器",
+      "sub": "Cortex-M0 · PWM 管理",
+      "kind": "logic",
+      "group": "g_core",
+      "col": 2,
+      "row": 5,
+      "w": 1.4,
+      "h": 0.8
+    },
+    {
+      "id": "sdcard",
+      "text": "日志存储",
+      "sub": "microSD",
+      "kind": "memory",
+      "group": "g_out",
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "usb",
+      "text": "USB 调试口",
+      "sub": "Type-C",
+      "kind": "io",
+      "group": "g_out",
+      "col": 3,
+      "row": 1
+    },
+    {
+      "id": "gimbal",
+      "text": "云台 / 相机控制",
+      "sub": "CAN",
+      "kind": "io",
+      "group": "g_out",
+      "col": 3,
+      "row": 2
+    },
+    {
+      "id": "can",
+      "text": "CAN 收发器",
+      "sub": "1 Mbps",
+      "kind": "io",
+      "group": "g_out",
+      "col": 3,
+      "row": 3
+    },
+    {
+      "id": "esc1",
+      "text": "电调输出 1–2",
+      "sub": "PWM / DShot",
+      "kind": "io",
+      "group": "g_out",
+      "col": 3,
+      "row": 4
+    },
+    {
+      "id": "esc2",
+      "text": "电调输出 3–4",
+      "sub": "PWM / DShot",
+      "kind": "io",
+      "group": "g_out",
+      "col": 3,
+      "row": 5
+    },
+    {
+      "id": "esc3",
+      "text": "电调输出 5–6",
+      "sub": "PWM / DShot",
+      "kind": "io",
+      "group": "g_out",
+      "col": 3,
+      "row": 6
+    },
+    {
+      "id": "esc4",
+      "text": "电调输出 7–8",
+      "sub": "PWM / DShot",
+      "kind": "io",
+      "group": "g_out",
+      "col": 3,
+      "row": 7
+    },
+    {
+      "id": "pwr",
+      "text": "电源管理",
+      "sub": "5 V / 3.3 V 输出",
+      "kind": "power",
+      "group": "g_pwr",
+      "col": 4,
+      "row": 0
+    },
+    {
+      "id": "vbat",
+      "text": "电池输入",
+      "sub": "6S 锂电 22.2 V",
+      "kind": "power",
+      "group": "g_pwr",
+      "col": 4,
+      "row": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "imu1",
+      "to": "sbus",
+      "label": "SPI",
+      "kind": "data"
+    },
+    {
+      "from": "imu2",
+      "to": "sbus",
+      "label": "SPI",
+      "kind": "data"
+    },
+    {
+      "from": "baro",
+      "to": "sbus",
+      "label": "I2C",
+      "kind": "data"
+    },
+    {
+      "from": "mag",
+      "to": "sbus",
+      "label": "I2C",
+      "kind": "data"
+    },
+    {
+      "from": "sbus",
+      "to": "fmu",
+      "label": "SPI / I2C",
+      "kind": "data",
+      "bus": true,
+      "arrow": "both"
+    },
+    {
+      "from": "gnss",
+      "to": "fmu",
+      "label": "UART",
+      "kind": "data"
+    },
+    {
+      "from": "telem",
+      "to": "fmu",
+      "label": "UART",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "pwrm",
+      "to": "fmu",
+      "label": "电压 / 电流采样",
+      "kind": "analog"
+    },
+    {
+      "from": "rc",
+      "to": "io",
+      "label": "SBUS",
+      "kind": "data"
+    },
+    {
+      "from": "fmu",
+      "to": "io",
+      "label": "UART / 协议",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "fmu",
+      "to": "oled",
+      "label": "I2C",
+      "kind": "data",
+      "exit": "left",
+      "enter": "right"
+    },
+    {
+      "from": "fmu",
+      "to": "sdcard",
+      "label": "SDIO",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "fmu",
+      "to": "usb",
+      "label": "USB",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "fmu",
+      "to": "can",
+      "label": "CAN",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "can",
+      "to": "gimbal",
+      "label": "CAN",
+      "kind": "data",
+      "exit": "top",
+      "enter": "bottom",
+      "arrow": "both"
+    },
+    {
+      "from": "io",
+      "to": "esc1",
+      "label": "PWM",
+      "kind": "control"
+    },
+    {
+      "from": "io",
+      "to": "esc2",
+      "label": "PWM",
+      "kind": "control"
+    },
+    {
+      "from": "io",
+      "to": "esc3",
+      "label": "PWM",
+      "kind": "control"
+    },
+    {
+      "from": "io",
+      "to": "esc4",
+      "label": "PWM",
+      "kind": "control"
+    },
+    {
+      "from": "io",
+      "to": "safety",
+      "label": "开关 / 蜂鸣",
+      "kind": "control"
+    },
+    {
+      "from": "io",
+      "to": "led",
+      "label": "PWM",
+      "kind": "control"
+    },
+    {
+      "from": "vbat",
+      "to": "pwr",
+      "label": "22.2 V",
+      "kind": "power",
+      "bus": true
+    }
+  ],
+  "style": {
+    "gap_x": 0.3,
+    "gap_y": 0.09,
+    "group_pad": 0.06,
+    "group_title_h": 0.14,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.88,
+    "node_w_min": 0.72,
+    "node_w_max": 1.5,
+    "node_h": 0.32,
+    "aspect": 1.55,
+    "margin_x": 0.28,
+    "edge_size": 7.2,
+    "group_size": 7.6,
+    "bus_gap": 0.26,
+    "margin_top": 0.3,
+    "margin_bottom": 0.28,
+    "uniform_size": null
+  },
+  "fonts": {
+    "ascii": "Times New Roman",
+    "cjk": "SimSun"
+  },
+  "frame": {
+    "title": "飞行控制器主板",
+    "pad": 0.1
+  }
+}

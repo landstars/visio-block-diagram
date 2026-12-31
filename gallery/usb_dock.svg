@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="832" viewBox="0 0 1104 832">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="669.29" y="102.72" width="395.81" height="638.40" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="675.05" y="115.60" font-family="'SimSun', 'Times New Roman', serif" font-size="10.67" fill="#7E8A93" font-weight="bold">下行接口</text>
+<rect x="684.65" y="449.28" width="365.09" height="276.48" rx="5.76" fill="#FFFFFF" fill-opacity="1" stroke="#7E8A93" stroke-width="1.00" stroke-dasharray="4 3"/>
+<text x="690.41" y="462.16" font-family="'SimSun', 'Times New Roman', serif" font-size="10.67" fill="#7E8A93" font-weight="bold">低速外设</text>
+<polyline points="169.20,277.44 194.16,277.44 194.16,156.48 256.47,156.48" fill="none" stroke="#6C8494" stroke-width="2.00"/>
+<polygon points="256.47,156.48 244.47,161.52 244.47,151.44" fill="#6C8494"/>
+<polygon points="169.20,277.44 181.20,272.40 181.20,282.48" fill="#6C8494"/>
+<polyline points="169.20,295.68 224.34,295.68 224.34,619.68 256.47,619.68" fill="none" stroke="#8B969E" stroke-width="1.33"/>
+<polygon points="256.47,619.68 245.81,624.16 245.81,615.20" fill="#8B969E"/>
+<polygon points="169.20,295.68 179.87,291.20 179.87,300.16" fill="#8B969E"/>
+<polyline points="256.47,637.92 212.83,637.92 212.83,313.92 169.20,313.92" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="169.20,313.92 179.87,309.44 179.87,318.40" fill="#C98A3C"/>
+<polyline points="314.67,602.88 314.67,182.40" fill="none" stroke="#8B969E" stroke-width="1.33"/>
+<polygon points="314.67,182.40 319.15,193.07 310.19,193.07" fill="#8B969E"/>
+<polyline points="372.87,147.36 397.83,147.36 397.83,62.40 452.59,62.40" fill="none" stroke="#6C8494" stroke-width="2.00"/>
+<polygon points="452.59,62.40 440.59,67.44 440.59,57.36" fill="#6C8494"/>
+<polyline points="582.19,62.40 906.68,62.40" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="906.68,62.40 896.01,66.88 896.01,57.92" fill="#6C8494"/>
+<polyline points="372.87,165.60 412.73,165.60 412.73,295.68 452.59,295.68" fill="none" stroke="#6C8494" stroke-width="2.00"/>
+<polygon points="452.59,295.68 440.59,300.72 440.59,290.64" fill="#6C8494"/>
+<polygon points="372.87,165.60 384.87,160.56 384.87,170.64" fill="#6C8494"/>
+<polyline points="582.19,268.32 607.15,268.32 607.15,156.48 700.01,156.48" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="700.01,156.48 689.35,160.96 689.35,152.00" fill="#6C8494"/>
+<polygon points="582.19,268.32 592.86,263.84 592.86,272.80" fill="#6C8494"/>
+<polyline points="582.19,286.56 620.74,286.56 620.74,216.96 700.01,216.96" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="700.01,216.96 689.35,221.44 689.35,212.48" fill="#6C8494"/>
+<polygon points="582.19,286.56 592.86,282.08 592.86,291.04" fill="#6C8494"/>
+<polyline points="582.19,304.80 634.31,304.80 634.31,374.40 700.01,374.40" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="700.01,374.40 689.35,378.88 689.35,369.92" fill="#6C8494"/>
+<polygon points="582.19,304.80 592.86,300.32 592.86,309.28" fill="#6C8494"/>
+<polyline points="582.19,323.04 607.15,323.04 607.15,402.24 647.89,402.24 647.89,563.52 700.01,563.52" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="700.01,563.52 689.35,568.00 689.35,559.04" fill="#6C8494"/>
+<polygon points="582.19,323.04 592.86,318.56 592.86,327.52" fill="#6C8494"/>
+<polyline points="819.41,374.40 906.68,374.40" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="906.68,374.40 896.01,378.88 896.01,369.92" fill="#6C8494"/>
+<polyline points="819.41,554.40 856.82,554.40 856.82,503.04 906.68,503.04" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="906.68,503.04 896.01,507.52 896.01,498.56" fill="#6C8494"/>
+<polyline points="819.41,572.64 868.41,572.64 868.41,689.28 906.68,689.28" fill="none" stroke="#6C8494" stroke-width="1.33"/>
+<polygon points="906.68,689.28 896.01,693.76 896.01,684.80" fill="#6C8494"/>
+<polyline points="517.39,408.96 517.39,339.84" fill="none" stroke="#4A8CA6" stroke-width="1.33"/>
+<polygon points="517.39,339.84 521.87,350.51 512.91,350.51" fill="#4A8CA6"/>
+<text x="236.11" y="216.96" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">USB 3.2 / DP</text>
+<text x="261.04" y="457.68" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">CC1 / CC2</text>
+<text x="173.73" y="475.92" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">100 W 供电</text>
+<text x="349.07" y="392.64" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">通道切换</text>
+<text x="425.21" y="47.86" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">DP 1.4</text>
+<text x="745.40" y="47.86" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">TMDS</text>
+<text x="456.43" y="230.64" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">USB 3.2 Gen2</text>
+<text x="575.50" y="212.40" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">USB 3.0</text>
+<text x="577.57" y="235.57" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">USB 3.0</text>
+<text x="602.66" y="357.00" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">USB 3.0</text>
+<text x="575.50" y="382.44" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">USB 2.0</text>
+<text x="863.04" y="359.86" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">MDI</text>
+<text x="888.47" y="541.56" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">USB 2.0</text>
+<text x="900.06" y="630.96" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">USB 2.0</text>
+<text x="548.29" y="357.12" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">25 MHz</text>
+<rect x="38.40" y="260.64" width="130.80" height="70.08" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="103.80" y="289.78" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#1B2126">USB Type-C 上行口</text>
+<text x="103.80" y="302.76" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">USB 3.2 Gen2 · DP Alt</text>
+<rect x="256.47" y="130.56" width="116.40" height="51.84" rx="0.00" fill="#EEF2F5" stroke="#8A959D" stroke-width="1.00"/>
+<text x="314.67" y="150.58" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#1B2126">高速多路复用器</text>
+<text x="314.67" y="163.56" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">USB3 / DP 通道切换</text>
+<rect x="256.47" y="602.88" width="116.40" height="51.84" rx="0.00" fill="#EEF2F5" stroke="#8A959D" stroke-width="1.00"/>
+<text x="314.67" y="622.90" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#1B2126">PD 控制器</text>
+<text x="314.67" y="635.88" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">受电 / 供电管理</text>
+<rect x="452.59" y="32.64" width="129.60" height="59.52" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="517.39" y="56.50" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#1B2126">DP 转 HDMI 桥</text>
+<text x="517.39" y="69.48" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">4K 30 Hz</text>
+<rect x="452.59" y="251.52" width="129.60" height="88.32" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="517.39" y="289.78" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#1B2126">USB 3.2 Hub 主控</text>
+<text x="517.39" y="302.76" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">上行 1 口 · 下行 4 口</text>
+<rect x="452.59" y="408.96" width="129.60" height="59.52" rx="0.00" fill="#DCEBF2" stroke="#4A8CA6" stroke-width="1.00"/>
+<text x="517.39" y="432.82" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#16323D">25 MHz 晶振</text>
+<text x="517.39" y="445.80" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">Hub 参考时钟</text>
+<rect x="700.01" y="135.36" width="119.40" height="42.24" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="759.71" y="150.58" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#1B2126">USB 3.0 Type-A 1</text>
+<text x="759.71" y="163.56" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">下行主机口</text>
+<rect x="700.01" y="195.84" width="119.40" height="42.24" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="759.71" y="211.06" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#1B2126">USB 3.0 Type-A 2</text>
+<text x="759.71" y="224.04" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">下行主机口</text>
+<rect x="700.01" y="353.28" width="119.40" height="42.24" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="759.71" y="368.50" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#1B2126">USB 转千兆网桥</text>
+<text x="759.71" y="381.48" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">RGMII → MDI</text>
+<rect x="700.01" y="537.60" width="119.40" height="51.84" rx="0.00" fill="#EEF2F5" stroke="#8A959D" stroke-width="1.00"/>
+<text x="759.71" y="557.62" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#1B2126">USB 2.0 Hub</text>
+<text x="759.71" y="570.60" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">上行 1 口 · 下行 4 口</text>
+<rect x="906.68" y="41.28" width="127.70" height="42.24" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="970.53" y="56.50" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#1B2126">HDMI 输出座</text>
+<text x="970.53" y="69.48" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">Type-A</text>
+<rect x="906.68" y="353.28" width="127.70" height="42.24" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="970.53" y="368.50" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#1B2126">RJ45 千兆网口</text>
+<text x="970.53" y="381.48" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">10/100/1000</text>
+<rect x="906.68" y="481.92" width="127.70" height="42.24" rx="0.00" fill="#FCEFB4" stroke="#B99A3A" stroke-width="1.00"/>
+<text x="970.53" y="497.14" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#3A2E08">SD / TF 卡槽</text>
+<text x="970.53" y="510.12" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">UHS-I</text>
+<rect x="906.68" y="668.16" width="127.70" height="42.24" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="970.53" y="683.38" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="12.00" fill="#12301F">音频解码与插孔</text>
+<text x="970.53" y="696.36" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">3.5 mm · 耳机 / 麦克风</text>
+<text x="38.40" y="806.55" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">注：上行口接入主机 USB 3.2 Gen2 与 DP Alt Mode，由多路复用器分离高速数据与视频；PD 控制器协商供电并向主机回送 100 W，低速外设经 USB 2.0 Hub 级联。</text>
+<rect x="38.40" y="760.32" width="333.12" height="34.56" rx="2.88" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="0.67"/>
+<rect x="42.72" y="767.04" width="14.40" height="8.16" rx="1.92" fill="#D5EEDC" stroke="#4F9A72" stroke-width="0.67"/>
+<text x="60.48" y="773.97" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">模拟</text>
+<rect x="123.84" y="767.04" width="14.40" height="8.16" rx="1.92" fill="#DCEBF2" stroke="#4A8CA6" stroke-width="0.67"/>
+<text x="141.60" y="773.97" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">时钟</text>
+<rect x="204.96" y="767.04" width="14.40" height="8.16" rx="1.92" fill="#FCEFB4" stroke="#B99A3A" stroke-width="0.67"/>
+<text x="222.72" y="773.97" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">存储</text>
+<rect x="286.08" y="767.04" width="14.40" height="8.16" rx="1.92" fill="#E3E8EC" stroke="#7E8A93" stroke-width="0.67"/>
+<text x="303.84" y="773.97" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">接口/外设</text>
+<rect x="42.72" y="780.00" width="14.40" height="8.16" rx="1.92" fill="#EEF2F5" stroke="#8A959D" stroke-width="0.67"/>
+<text x="60.48" y="786.93" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">逻辑/其他</text>
+</svg>

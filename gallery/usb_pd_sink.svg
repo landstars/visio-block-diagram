@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="316" viewBox="0 0 1050 316">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<polyline points="165.12,59.67 207.21,59.67" fill="none" stroke="#C98A3C" stroke-width="2.00"/>
+<polygon points="207.21,59.67 195.21,64.71 195.21,54.63" fill="#C98A3C"/>
+<polyline points="329.70,59.67 385.42,59.67" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="385.42,59.67 374.75,64.15 374.75,55.19" fill="#C98A3C"/>
+<polyline points="520.59,59.67 561.70,59.67" fill="none" stroke="#C98A3C" stroke-width="2.00"/>
+<polygon points="561.70,59.67 549.70,64.71 549.70,54.63" fill="#C98A3C"/>
+<polyline points="688.43,50.42 723.91,50.42" fill="none" stroke="#C98A3C" stroke-width="2.00"/>
+<polygon points="723.91,50.42 711.91,55.46 711.91,45.38" fill="#C98A3C"/>
+<polyline points="854.85,50.42 892.97,50.42" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="892.97,50.42 882.31,54.90 882.31,45.94" fill="#C98A3C"/>
+<polyline points="688.43,68.93 702.02,68.93 702.02,129.79 723.91,129.79" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="723.91,129.79 713.24,134.27 713.24,125.31" fill="#C98A3C"/>
+<polyline points="854.85,129.79 892.97,129.79" fill="none" stroke="#C98A3C" stroke-width="1.33"/>
+<polygon points="892.97,129.79 882.31,134.27 882.31,125.31" fill="#C98A3C"/>
+<polyline points="101.76,85.02 101.76,199.91 385.42,199.91" fill="none" stroke="#8B969E" stroke-width="1.33"/>
+<polygon points="385.42,199.91 374.75,204.39 374.75,195.43" fill="#8B969E"/>
+<polygon points="101.76,85.02 106.24,95.68 97.28,95.68" fill="#8B969E"/>
+<polyline points="453.00,172.88 453.00,86.71" fill="none" stroke="#8B969E" stroke-width="1.33"/>
+<polygon points="453.00,86.71 457.48,97.37 448.52,97.37" fill="#8B969E"/>
+<text x="186.16" y="45.84" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">VBUS</text>
+<text x="357.56" y="45.84" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">VBUS_IN</text>
+<text x="541.14" y="45.84" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">VSYS</text>
+<text x="706.17" y="36.59" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">5 V</text>
+<text x="873.91" y="36.59" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">3.3 V</text>
+<text x="681.15" y="99.36" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">5 V</text>
+<text x="873.91" y="115.96" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">1.8 V</text>
+<text x="244.55" y="186.08" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">CC1 / CC2</text>
+<text x="494.29" y="129.79" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.80" fill="#4E555C">EN / 限流设置</text>
+<rect x="38.40" y="34.33" width="126.72" height="50.69" rx="0.00" fill="#E3E8EC" stroke="#7E8A93" stroke-width="1.00"/>
+<text x="101.76" y="54.62" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#1B2126">USB Type-C 插座</text>
+<text x="101.76" y="65.90" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">16-pin · 5 A</text>
+<rect x="207.20" y="35.17" width="122.50" height="49.00" rx="0.00" fill="#D5EEDC" stroke="#4F9A72" stroke-width="1.00"/>
+<text x="268.45" y="54.62" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#12301F">VBUS 保护</text>
+<text x="268.45" y="65.90" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">TVS + 过压保护</text>
+<rect x="385.42" y="32.64" width="135.17" height="54.07" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="453.00" y="54.62" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2408">输入限流开关</text>
+<text x="453.00" y="65.90" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">eFuse · 5 A</text>
+<rect x="561.70" y="33.48" width="126.72" height="52.38" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="625.06" y="54.62" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2408">系统母线 VSYS</text>
+<text x="625.06" y="65.90" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">5 V / 3 A</text>
+<rect x="723.90" y="24.23" width="130.94" height="52.38" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="789.37" y="45.37" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2408">降压稳压</text>
+<text x="789.37" y="56.65" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">Buck · 3.3 V / 1.8 V</text>
+<rect x="892.97" y="27.61" width="118.27" height="45.62" rx="22.81" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="952.10" y="45.37" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2408">3.3 V 电源轨</text>
+<text x="952.10" y="56.65" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">板载逻辑供电</text>
+<rect x="723.90" y="103.60" width="130.94" height="52.38" rx="0.00" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="789.37" y="124.74" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2408">LDO 线性稳压</text>
+<text x="789.37" y="136.02" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">1.8 V / 0.5 A</text>
+<rect x="892.97" y="106.98" width="118.27" height="45.62" rx="22.81" fill="#FBE7D0" stroke="#C98A3C" stroke-width="1.00"/>
+<text x="952.10" y="124.74" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#3A2408">1.8 V 电源轨</text>
+<text x="952.10" y="136.02" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">接口电平供电</text>
+<rect x="385.42" y="172.88" width="135.17" height="54.07" rx="0.00" fill="#EEF2F5" stroke="#8A959D" stroke-width="1.00"/>
+<text x="453.00" y="194.86" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="10.56" fill="#1B2126">PD 控制器</text>
+<text x="453.00" y="206.14" text-anchor="middle" dominant-baseline="central" font-family="'SimSun', 'Times New Roman', serif" font-size="8.56" fill="#4E555C">USB PD 3.1 · Sink</text>
+<text x="38.40" y="279.42" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">注：CC1 / CC2 由 PD 控制器检测并协商电压，VBUS 经保护与限流开关后供给系统母线。</text>
+<text x="38.40" y="291.22" font-family="'SimSun', 'Times New Roman', serif" font-size="10.00" fill="#4E555C">3.3 V / 1.8 V 电源轨为板载逻辑与接口供电，功率器件均以功能块表示。</text>
+<rect x="38.40" y="246.14" width="333.12" height="21.60" rx="2.88" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="0.67"/>
+<rect x="42.72" y="252.86" width="14.40" height="8.16" rx="1.92" fill="#D5EEDC" stroke="#4F9A72" stroke-width="0.67"/>
+<text x="60.48" y="259.80" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">模拟</text>
+<rect x="123.84" y="252.86" width="14.40" height="8.16" rx="1.92" fill="#FBE7D0" stroke="#C98A3C" stroke-width="0.67"/>
+<text x="141.60" y="259.80" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">电源</text>
+<rect x="204.96" y="252.86" width="14.40" height="8.16" rx="1.92" fill="#E3E8EC" stroke="#7E8A93" stroke-width="0.67"/>
+<text x="222.72" y="259.80" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">接口/外设</text>
+<rect x="286.08" y="252.86" width="14.40" height="8.16" rx="1.92" fill="#EEF2F5" stroke="#8A959D" stroke-width="0.67"/>
+<text x="303.84" y="259.80" font-family="'SimSun', 'Times New Roman', serif" font-size="8.67" fill="#4E555C">逻辑/其他</text>
+</svg>

@@ -1,0 +1,319 @@
+{
+  "title": "核心模块与载板接口框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "notes": [
+    "注：核心模块（SoM）经板对板连接器贴装于载板，电源与高速总线均经连接器引入。载板仅保留接口转换与扩展电路；M.2 Key E 模组为可选配置。"
+  ],
+  "groups": [
+    {
+      "id": "g_carrier",
+      "title": "载板（Carrier Board）",
+      "kind": "logic",
+      "span": {
+        "cols": [
+          0,
+          3
+        ],
+        "rows": [
+          0,
+          3.55
+        ]
+      }
+    },
+    {
+      "id": "g_som",
+      "title": "核心模块 SoM",
+      "kind": "core",
+      "parent": "g_carrier",
+      "span": {
+        "cols": [
+          2,
+          2
+        ],
+        "rows": [
+          0,
+          2.75
+        ]
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dc",
+      "text": "DC 电源座",
+      "sub": "12 V / 5 A",
+      "kind": "power",
+      "group": "g_carrier",
+      "col": 0,
+      "row": 0.15
+    },
+    {
+      "id": "rj45",
+      "text": "RJ45 千兆网口",
+      "sub": "10/100/1000",
+      "kind": "io",
+      "group": "g_carrier",
+      "col": 0,
+      "row": 0.95
+    },
+    {
+      "id": "typec",
+      "text": "USB Type-C 接口",
+      "sub": "USB 3.0 · DRP",
+      "kind": "io",
+      "group": "g_carrier",
+      "col": 0,
+      "row": 1.75
+    },
+    {
+      "id": "csi",
+      "text": "摄像头 FPC 座",
+      "sub": "MIPI CSI-2",
+      "kind": "io",
+      "group": "g_carrier",
+      "col": 0,
+      "row": 2.55
+    },
+    {
+      "id": "pwr",
+      "text": "电源输入保护",
+      "sub": "TVS + 过流保护",
+      "kind": "power",
+      "group": "g_carrier",
+      "col": 1,
+      "row": 0.15
+    },
+    {
+      "id": "phy",
+      "text": "千兆以太网 PHY",
+      "sub": "RGMII → MDI",
+      "kind": "io",
+      "group": "g_carrier",
+      "col": 1,
+      "row": 0.95
+    },
+    {
+      "id": "usbhub",
+      "text": "USB 3.0 Hub",
+      "sub": "上行 1 口 · 下行 4 口",
+      "kind": "io",
+      "group": "g_carrier",
+      "col": 1,
+      "row": 1.75
+    },
+    {
+      "id": "pmic",
+      "text": "电源管理 PMIC",
+      "sub": "多路 Buck / LDO",
+      "kind": "power",
+      "group": "g_som",
+      "col": 2,
+      "row": 0.15,
+      "w": 1.25
+    },
+    {
+      "id": "lpddr",
+      "text": "LPDDR4X 内存",
+      "sub": "4 GB · 32 bit",
+      "kind": "memory",
+      "group": "g_som",
+      "col": 2,
+      "row": 0.85,
+      "w": 0.95
+    },
+    {
+      "id": "soc",
+      "text": "应用处理器 SoC",
+      "sub": "4×Cortex-A55 · 1.5 GHz",
+      "kind": "core",
+      "group": "g_som",
+      "col": 2,
+      "row": 1.75,
+      "w": 1.3,
+      "h": 0.62
+    },
+    {
+      "id": "emmc",
+      "text": "eMMC 存储",
+      "sub": "32 GB · HS400",
+      "kind": "memory",
+      "group": "g_som",
+      "col": 2,
+      "row": 2.55,
+      "w": 0.95
+    },
+    {
+      "id": "hdmi",
+      "text": "HDMI 接口",
+      "sub": "1080p60 · Type-A",
+      "kind": "io",
+      "group": "g_carrier",
+      "col": 3,
+      "row": 0.15
+    },
+    {
+      "id": "usba",
+      "text": "USB 3.0 Type-A ×2",
+      "sub": "下行主机口",
+      "kind": "io",
+      "group": "g_carrier",
+      "col": 3,
+      "row": 0.95
+    },
+    {
+      "id": "m2m",
+      "text": "M.2 Key M 插槽",
+      "sub": "NVMe SSD · PCIe ×2",
+      "kind": "memory",
+      "group": "g_carrier",
+      "col": 3,
+      "row": 1.75
+    },
+    {
+      "id": "m2e",
+      "text": "M.2 Key E 模组",
+      "sub": "Wi-Fi / BT · 可选",
+      "kind": "rf",
+      "group": "g_carrier",
+      "col": 3,
+      "row": 2.55,
+      "dashed": true
+    },
+    {
+      "id": "exp",
+      "text": "40-pin 扩展排针",
+      "sub": "UART / I2C / SPI / GPIO",
+      "kind": "io",
+      "group": "g_carrier",
+      "col": 3,
+      "row": 3.35
+    }
+  ],
+  "edges": [
+    {
+      "from": "dc",
+      "to": "pwr",
+      "label": "12 V",
+      "kind": "power",
+      "bus": true
+    },
+    {
+      "from": "pwr",
+      "to": "pmic",
+      "label": "5 V",
+      "kind": "power",
+      "bus": true
+    },
+    {
+      "from": "rj45",
+      "to": "phy",
+      "label": "MDI",
+      "kind": "data"
+    },
+    {
+      "from": "phy",
+      "to": "soc",
+      "label": "RGMII",
+      "kind": "data",
+      "bus": true
+    },
+    {
+      "from": "typec",
+      "to": "usbhub",
+      "label": "USB 3.0",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "usbhub",
+      "to": "soc",
+      "label": "USB 3.0",
+      "kind": "data",
+      "bus": true,
+      "arrow": "both"
+    },
+    {
+      "from": "csi",
+      "to": "soc",
+      "label": "MIPI CSI-2",
+      "kind": "data"
+    },
+    {
+      "from": "soc",
+      "to": "hdmi",
+      "label": "HDMI 1.4",
+      "kind": "data"
+    },
+    {
+      "from": "soc",
+      "to": "usba",
+      "label": "USB 3.0",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "soc",
+      "to": "m2m",
+      "label": "PCIe ×2",
+      "kind": "data",
+      "bus": true
+    },
+    {
+      "from": "soc",
+      "to": "m2e",
+      "label": "PCIe / SDIO",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "soc",
+      "to": "exp",
+      "label": "UART / I2C / SPI",
+      "kind": "data",
+      "arrow": "both"
+    },
+    {
+      "from": "soc",
+      "to": "lpddr",
+      "label": "LPDDR4X",
+      "kind": "bus",
+      "bus": true,
+      "arrow": "both"
+    },
+    {
+      "from": "soc",
+      "to": "emmc",
+      "label": "eMMC 5.1",
+      "kind": "bus",
+      "arrow": "both"
+    },
+    {
+      "from": "soc",
+      "to": "pmic",
+      "label": "I2C / 复位",
+      "kind": "control",
+      "arrow": "both",
+      "exit": "top",
+      "enter": "bottom",
+      "exit_at": 0.05,
+      "enter_at": 0.032
+    }
+  ],
+  "style": {
+    "gap_x": 0.28,
+    "gap_y": 0.1,
+    "group_pad": 0.08,
+    "group_title_h": 0.18,
+    "aspect": 1.5,
+    "node_w": 1.0,
+    "node_h": 0.42
+  },
+  "fonts": {
+    "ascii": "Times New Roman",
+    "cjk": "SimSun"
+  }
+}
