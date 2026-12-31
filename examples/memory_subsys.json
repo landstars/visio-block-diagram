@@ -1,0 +1,258 @@
+{
+  "title": "高速存储子系统原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_ctrl",
+      "title": "存储控制器",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "g_m",
+      "title": "存储颗粒",
+      "kind": "memory",
+      "dashed": true,
+      "lane": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "g_bus",
+      "title": "系统总线",
+      "kind": "logic",
+      "dashed": true,
+      "lane": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "g_pwr",
+      "title": "存储供电",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        0,
+        2
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ecc",
+      "text": "ECC 校验",
+      "kind": "logic",
+      "col": 1,
+      "row": 0,
+      "group": "g_ctrl",
+      "w": 1.1
+    },
+    {
+      "id": "ddr3",
+      "text": "DDR3 控制器",
+      "kind": "memory",
+      "col": 2,
+      "row": 0,
+      "group": "g_ctrl",
+      "sub": "16 位"
+    },
+    {
+      "id": "phy",
+      "text": "DDR3 物理层 PHY",
+      "kind": "io",
+      "col": 3,
+      "row": 0,
+      "group": "g_ctrl",
+      "sub": "1.6 GT/s"
+    },
+    {
+      "id": "dimm0",
+      "text": "DDR3 颗粒 0",
+      "kind": "memory",
+      "col": 5,
+      "row": 0,
+      "group": "g_m",
+      "sub": "1 GB"
+    },
+    {
+      "id": "dimm1",
+      "text": "DDR3 颗粒 1",
+      "kind": "memory",
+      "col": 5,
+      "row": 1,
+      "group": "g_m",
+      "sub": "1 GB"
+    },
+    {
+      "id": "nand",
+      "text": "NAND Flash",
+      "kind": "memory",
+      "col": 5,
+      "row": 2,
+      "group": "g_m",
+      "sub": "8 GB"
+    },
+    {
+      "id": "nfc",
+      "text": "NAND 控制器",
+      "kind": "memory",
+      "col": 3,
+      "row": 3,
+      "group": "g_ctrl",
+      "sub": "ONFI"
+    },
+    {
+      "id": "ecc2",
+      "text": "LDPC/BCH 纠错",
+      "kind": "logic",
+      "col": 1,
+      "row": 3,
+      "group": "g_ctrl"
+    },
+    {
+      "id": "bus",
+      "text": "片内总线接口",
+      "kind": "bus",
+      "col": 1,
+      "row": 5,
+      "group": "g_bus",
+      "span": {
+        "cols": [
+          0,
+          3
+        ],
+        "rows": [
+          5,
+          5
+        ]
+      },
+      "h": 0.26
+    },
+    {
+      "id": "clk",
+      "text": "参考时钟",
+      "kind": "clock",
+      "col": 2,
+      "row": 4,
+      "group": "g_ctrl",
+      "shape": "stadium"
+    },
+    {
+      "id": "vtt",
+      "text": "VTT 端接电源",
+      "kind": "power",
+      "col": 4,
+      "row": 0,
+      "group": "g_pwr"
+    },
+    {
+      "id": "vs",
+      "text": "VCCIO 供电",
+      "kind": "power",
+      "col": 4,
+      "row": 2,
+      "group": "g_pwr"
+    }
+  ],
+  "edges": [
+    {
+      "from": "bus",
+      "to": "ddr3",
+      "kind": "bus",
+      "label": "控制",
+      "arrow": "both"
+    },
+    {
+      "from": "ddr3",
+      "to": "ecc",
+      "kind": "logic",
+      "label": "校验",
+      "arrow": "both"
+    },
+    {
+      "from": "ddr3",
+      "to": "phy",
+      "kind": "bus",
+      "label": "DQ/DQS",
+      "arrow": "both"
+    },
+    {
+      "from": "phy",
+      "to": "dimm0",
+      "kind": "bus",
+      "label": "DDR3",
+      "arrow": "both"
+    },
+    {
+      "from": "phy",
+      "to": "dimm1",
+      "kind": "bus",
+      "label": "DDR3",
+      "arrow": "both"
+    },
+    {
+      "from": "bus",
+      "to": "nfc",
+      "kind": "bus",
+      "label": "控制",
+      "arrow": "both"
+    },
+    {
+      "from": "nfc",
+      "to": "ecc2",
+      "kind": "logic",
+      "label": "纠错",
+      "arrow": "both"
+    },
+    {
+      "from": "nfc",
+      "to": "nand",
+      "kind": "bus",
+      "label": "ONFI",
+      "arrow": "both"
+    },
+    {
+      "from": "clk",
+      "to": "ddr3",
+      "kind": "clock",
+      "label": "时钟"
+    },
+    {
+      "from": "clk",
+      "to": "phy",
+      "kind": "clock",
+      "label": "时钟"
+    }
+  ],
+  "style": {
+    "gap_x": 0.3,
+    "gap_y": 0.14,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.5,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：DDR3 与 NAND 分别经控制器与 PHY 接入系统总线；供电独立分区。"
+  ]
+}

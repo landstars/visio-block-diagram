@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import math
 
 from . import style as S
 from .geom import (Box, bends, polyline_length, seg_h, seg_hits_box, seg_intersect,
@@ -30,6 +31,7 @@ WRONG_DIR_COST = 0.55  # 逆主方向走线
 OFFSET_COST = 0.06     # 偏离推荐通道（gap 中心）的惩罚系数
 JOG_COST = 0.45        # 入口/出口处「先横后竖」的小折（J 形）：工程图里不美观
 SHORT_STUB_COST = 3.2  # 首末直段过短（横向折线贴箭头）：视觉上箭头"顶"在折线上
+NEAR_PARALLEL_COST = 2.6   # 平行贴线（间距 <0.10in 且投影重叠）：视觉上糊成一根线/重影
 
 
 @dataclass
@@ -40,6 +42,7 @@ class Port:
     node: str
     edge_key: str
     idx: int = 0
+    bar: bool = False        # 总线横条（span 节点）上的"对齐落点"端口：不参与等间距/对称检查
 
 
 @dataclass
@@ -73,6 +76,18 @@ def _decide_sides(e: EdgeSpec, sb: Box, db: Box, lr: bool) -> tuple[str, str]:
         return e.exit, e.enter
     dx = db.cx - sb.cx
     dy = db.cy - sb.cy
+    # 上下对齐（水平投影大幅重叠，如"模块 → 横向总线横条"）时优先竖直接入：
+    # 源在目标上方且 x 区间重叠过半 → bottom→top，反之 top→bottom。
+    # 否则中心 x 稍有偏移就会错选 right→left，线被迫绕到侧面再折回来。
+    x_ov = min(sb.x + sb.w, db.x + db.w) - max(sb.x, db.x)
+    min_w = max(0.05, min(sb.w, db.w))
+    # 宽对齐：x 区间完全被包含（如 "模块 → 总线横条"：源是横条上的窄模块，目标是大横条）
+    covered = x_ov > 0.85 * min_w
+    if (x_ov > 0.5 * min_w and abs(dy) > 0.18 and abs(dx) <= max(sb.w, db.w) * 0.5 + 0.05) or \
+       (covered and abs(dy) > 0.18):
+        if e.exit and not e.enter:
+            return e.exit, ("bottom" if dy > 0 else "top")
+        return ("bottom", "top") if dy > 0 else ("top", "bottom")
     if lr:
         if abs(dx) > 0.18:
             return ("right", "left") if dx > 0 else ("left", "right")
@@ -98,19 +113,44 @@ def assign_ports(spec: Spec, nodes: dict[str, Box], lr: bool,
     nodes = dict(nodes)
     for g in (groups or []):
         nodes.setdefault(g["id"], g["box"])
-    # (node, side) -> [(edge_key, other_center, is_exit)]
+        # 组框 name 固定为 gid：assign_ports 输出的 Port.node 会被 route_edges 当作
+        # boxes_all 的键反查（exit_on/enter_on="group" 时端点就是组框），name 为空会查不到。
+        try:
+            g["box"].name = g["id"]
+        except Exception:
+            pass
+    # 端点落点：默认落在器件自身边框；exit_on/enter_on == "group" 时改为落在
+    # 「所属分组」的边框上（工程图惯例：对外接口线常从模块外框引出，线更短、少拐弯）。
+    _node_group = {nid: getattr(b, "group", None) for nid, b in nodes.items()}
+    _gbox = {g["id"]: g["box"] for g in (groups or [])}
+    _end_box: dict[str, Box] = {}     # "E:key" / "I:key" -> 落点框
+
+    def _end_key(nid: str, on: str | None) -> str:
+        if on == "group":
+            gid = _node_group.get(nid)
+            if gid and gid in _gbox:
+                return gid
+        return nid
+
+    def _end_box_of(nid: str, on: str | None) -> Box:
+        return nodes[_end_key(nid, on)]
+
+    # (端点id, side) -> [(edge_key, other_center, is_exit)]
     side_items: dict[tuple, list[tuple]] = {}
     for e in spec.edges:
         sb, db = nodes[e.src], nodes[e.dst]
-        ex, en = _decide_sides(e, sb, db, lr)
-        # 端口沿边排列：left/right 边是竖边 → 按对端中心的 y 排序；
-        # top/bottom 边是横边 → 按对端中心的 x 排序。顺序一致才能避免扇形交叉。
+        # 落点框：默认是器件自身框；exit_on/enter_on == "group" 时改用所属分组框
+        sb_eff = _end_box_of(e.src, getattr(e, "exit_on", None))
+        db_eff = _end_box_of(e.dst, getattr(e, "enter_on", None))
+        _end_box["E:" + e.key] = sb_eff
+        _end_box["I:" + e.key] = db_eff
+        ex, en = _decide_sides(e, sb_eff, db_eff, lr)
         ex_vert = ex in ("left", "right")
         en_vert = en in ("left", "right")
-        side_items.setdefault((e.src, ex), []).append(
-            (e.key, db.cy if ex_vert else db.cx, True))
-        side_items.setdefault((e.dst, en), []).append(
-            (e.key, sb.cy if en_vert else sb.cx, False))
+        side_items.setdefault((_end_key(e.src, getattr(e, "exit_on", None)), ex), []).append(
+            (e.key, db_eff.cy if ex_vert else db_eff.cx, True))
+        side_items.setdefault((_end_key(e.dst, getattr(e, "enter_on", None)), en), []).append(
+            (e.key, sb_eff.cy if en_vert else sb_eff.cx, False))
 
     ports: dict[str, Port] = {}
 
@@ -133,23 +173,48 @@ def assign_ports(spec: Spec, nodes: dict[str, Box], lr: bool,
                 auto_items.append(it)
         # 先按对端坐标排；同坐标时出线在前（出线更靠"外侧"端）
         auto_items = sorted(auto_items, key=lambda t: (round(t[1], 3), t[0]))
+        is_bar = bool(box.data.get("span")) and side in ("top", "bottom")
         n = len(auto_items)
-        if n > 0:
-            # 等间距、关于中心对称：间距取「期望 0.26in」与「不超出边长的上限」中的较小者
-            max_sp = max(0.10, (length - 0.16) / max(n, 1))
-            sp = min(0.26, max_sp)
-            center = (lo + hi) / 2.0
-            for i, (key, _c, is_exit) in enumerate(auto_items):
-                off = (i - (n - 1) / 2.0) * sp
-                pos = center + off
-                if side in ("left", "right"):
-                    p = Port(x=fixed, y=pos, side=side, node=node, edge_key=key, idx=i)
-                else:
-                    p = Port(x=pos, y=fixed, side=side, node=node, edge_key=key, idx=i)
+        if n > 0 and is_bar:
+            # 总线横条（span 节点）：上/下边每条连线对齐到对端中心 x（垂直直落 0 折）。
+            # 若两条边的对端中心几乎相同（例如同一列上下两个模块都挂在横条上），
+            # 直接对齐会让两条线共用一段竖线（E2 共线重叠）——此时按 MIN_BAR_GAP 左右错开。
+            raw = []
+            for i, (key, other_c, is_exit) in enumerate(auto_items):
+                raw.append([other_c, key, is_exit])
+            raw.sort(key=lambda t: (t[0], t[1]))
+            MIN_BAR_GAP = 0.13
+            for i in range(1, len(raw)):
+                if raw[i][0] - raw[i - 1][0] < MIN_BAR_GAP:
+                    raw[i][0] = raw[i - 1][0] + MIN_BAR_GAP
+            # 整体夹回横条范围；若被挤到越界则整体平移
+            overflow = raw[-1][0] - (hi - 0.05)
+            if overflow > 0:
+                for t in raw:
+                    t[0] -= overflow
+            for i, (pos_c, key, is_exit) in enumerate(raw):
+                pos = max(lo + 0.05, min(hi - 0.05, pos_c))
+                p = Port(x=pos, y=fixed, side=side, node=node, edge_key=key, idx=i, bar=True)
                 if is_exit:
                     ports["E:" + key] = p
                 else:
                     ports["I:" + key] = p
+        elif n > 0:
+                # 等间距、关于中心对称：间距取「期望 0.26in」与「不超出边长的上限」中的较小者
+                max_sp = max(0.10, (length - 0.16) / max(n, 1))
+                sp = min(0.26, max_sp)
+                center = (lo + hi) / 2.0
+                for i, (key, _c, is_exit) in enumerate(auto_items):
+                    off = (i - (n - 1) / 2.0) * sp
+                    pos = center + off
+                    if side in ("left", "right"):
+                        p = Port(x=fixed, y=pos, side=side, node=node, edge_key=key, idx=i)
+                    else:
+                        p = Port(x=pos, y=fixed, side=side, node=node, edge_key=key, idx=i)
+                    if is_exit:
+                        ports["E:" + key] = p
+                    else:
+                        ports["I:" + key] = p
         for key, at in explicit.items():
             if isinstance(at, str) and at.startswith("part"):
                 # 容器分区内定位："part0" / "part0:0.8"（第 0 个分区；frac 为分区内的纵向比例，默认 0.5）
@@ -210,10 +275,12 @@ def assign_ports(spec: Spec, nodes: dict[str, Box], lr: bool,
                     at = 0.5
             pos = lo + max(0.0, min(1.0, at)) * length
             is_exit = key in {t[0] for t in items if t[2]}
+            _fkey = ("E:" + key) if is_exit else ("I:" + key)
+            _fnode = _end_box[_fkey].name if _fkey in _end_box else node
             if side in ("left", "right"):
-                p = Port(x=fixed, y=pos, side=side, node=node, edge_key=key, idx=0)
+                p = Port(x=fixed, y=pos, side=side, node=_fnode, edge_key=key, idx=0)
             else:
-                p = Port(x=pos, y=fixed, side=side, node=node, edge_key=key, idx=0)
+                p = Port(x=pos, y=fixed, side=side, node=_fnode, edge_key=key, idx=0)
             if is_exit:
                 ports["E:" + key] = p
             else:
@@ -234,7 +301,7 @@ def _dir(side: str) -> tuple[float, float]:
 
 
 def _candidate_mids_x(p0, p1, ex, en, nodes, lr, corridors_x):
-    """H-V-H 的中间 x 候选。"""
+    """H-V-H 的中间 x 候选（在两端点之间取中线/等分点/框间通道）。"""
     xs = []
     a, b = sorted((p0[0], p1[0]))
     lo, hi = a + 0.02, b - 0.02
@@ -246,7 +313,6 @@ def _candidate_mids_x(p0, p1, ex, en, nodes, lr, corridors_x):
     for cx in corridors_x:
         if lo <= cx <= hi:
             xs.append(cx)
-    # 框间隙中心（对 p0/p1 区间内任意两个相邻框）
     xs.sort()
     out = []
     for x in xs:
@@ -332,8 +398,35 @@ def _gen_candidates(e: EdgeSpec, sb: Box, db: Box, pe: Port, pi: Port,
     add([p0, (p0[0], p1[1]), p1])
 
     # 3) H-V-H：中间竖线 x 候选（两端都为横向边时最自然）
-    for mx in _candidate_mids_x(E, I, ex, en, nodes, lr, corridors_x):
+    # 两个来源：
+    #   a) 经典：竖线落在两 stub 端点之间（E/I 区间中线、等分点、区间内通道）；
+    #   b) 同侧并行分离：竖线落在"出/入端口所在列间隙"的任一通道（含 stub 区间之外），
+    #      并允许不经过 stub 的直接 Z 形——同侧多根线（如 4 根右侧控制线都从右进 FPGA）
+    #      各占一条车道，才不会叠成一根竖线。
+    _mids = set(round(x, 4) for x in _candidate_mids_x(E, I, ex, en, nodes, lr, corridors_x))
+    # b) 出/入两边同向（都是 left/right 或都是 top/bottom）：整段框间隙通道都可作竖线候选
+    if ex in ("left", "right") and en in ("left", "right"):
+        _span_lo = min(E[0], I[0], p0[0], p1[0]) - 0.5
+        _span_hi = max(E[0], I[0], p0[0], p1[0]) + 0.5
+        for cx in corridors_x:
+            if _span_lo <= cx <= _span_hi:
+                _mids.add(round(cx, 4))
+    elif ex in ("top", "bottom") and en in ("top", "bottom"):
+        _span_lo = min(E[0], I[0], p0[0], p1[0]) - 0.5
+        _span_hi = max(E[0], I[0], p0[0], p1[0]) + 0.5
+        for cx in corridors_x:
+            if _span_lo <= cx <= _span_hi:
+                _mids.add(round(cx, 4))
+
+    _mids = sorted(_mids)
+    for mx in _mids:
+        # a) 经典路径：p0 → E → 竖线 → I → p1
         add([p0, E, (mx, E[1]), (mx, I[1]), I, p1])
+        # b) 直接 Z 形：p0 → (mx, p0.y) → (mx, p1.y) → p1（无 stub，竖线可落整间隙任何车道）
+        if ex in ("left", "right") and en in ("left", "right"):
+            add([p0, (mx, p0[1]), (mx, p1[1]), p1])
+        elif ex in ("top", "bottom") and en in ("top", "bottom"):
+            add([p0, (p0[0], mx), (p1[0], mx), p1])
     # 4) V-H-V：中间横线 y 候选（两端都为纵向边时最自然）
     for my in _candidate_mids_y(E, I, corridors_y):
         add([p0, E, (E[0], my), (I[0], my), I, p1])
@@ -378,17 +471,20 @@ def _path_cost(pts, sb: Box, db: Box, all_nodes: dict[str, Box], placed: list[li
             seg_len = abs(pts[i + 1][0] - pts[i][0]) + abs(pts[i + 1][1] - pts[i][1])
             if 0 < seg_len < 0.26:
                 cost += SHORT_STUB_COST * (0.26 - seg_len) / 0.26 + 0.6
-    # 折线中心对称：Z 形（3 段）时中间段应落在两端口正中，否则左右两段不等长、视觉偏心
+    # 折线中心对称：Z 形（3 段）时中间段应落在两端口正中，否则左右两段不等长、视觉偏心。
+    # 但本项封顶：居中只是"锦上添花"，偏心的 Z 形（2 折）仍远好过为居中而多绕 2 折的
+    # 阶梯线（4 折差 0.6）；封顶值取略小于 2 个拐点代价，保证"能 Z 就 Z"。
+    ZCENTER_CAP = 0.55
     if len(pts) == 4:
         a, b = pts[0], pts[-1]
         if seg_h(pts[0], pts[1]) and seg_v(pts[1], pts[2]) and seg_h(pts[2], pts[3]):
             mid_x = pts[1][0]
             want = (a[0] + b[0]) / 2.0
-            cost += abs(mid_x - want) * 2.6
+            cost += min(ZCENTER_CAP, abs(mid_x - want) * 2.6)
         elif seg_v(pts[0], pts[1]) and seg_h(pts[1], pts[2]) and seg_v(pts[2], pts[3]):
             mid_y = pts[1][1]
             want = (a[1] + b[1]) / 2.0
-            cost += abs(mid_y - want) * 2.6
+            cost += min(ZCENTER_CAP, abs(mid_y - want) * 2.6)
     # 4 折以上（含 U 形绕行）：要求"先到位再横走"，不允许出现"先横一点再竖走再横"的台阶
     if len(pts) >= 5:
         # 首段之后紧跟一小段横/竖（台阶）→ 视觉上像多了一个小拐弯
@@ -396,6 +492,25 @@ def _path_cost(pts, sb: Box, db: Box, all_nodes: dict[str, Box], placed: list[li
             L = abs(pts[i + 1][0] - pts[i][0]) + abs(pts[i + 1][1] - pts[i][1])
             if L < 0.30:
                 cost += 1.6
+    # 绕远惩罚：候选总长 > 1.6 × 端点曼哈顿距离 → 逐步加罚；横向越出端点区间（绕页面外侧）
+    # 额外重罚。ST 图里"先退到页面最左再折回来"这种大回环就是本项要治的病。
+    _xs = [p[0] for p in pts]
+    _ys = [p[1] for p in pts]
+    _dx = abs(pts[-1][0] - pts[0][0])
+    _dy = abs(pts[-1][1] - pts[0][1])
+    _man = _dx + _dy
+    _len = sum(abs(pts[i + 1][0] - pts[i][0]) + abs(pts[i + 1][1] - pts[i][1])
+               for i in range(len(pts) - 1))
+    if _man > 0.05 and _len > 1.6 * _man:
+        cost += min(8.0, (_len - 1.6 * _man) * 1.1)
+    _lo_x, _hi_x = min(pts[0][0], pts[-1][0]), max(pts[0][0], pts[-1][0])
+    _lo_y, _hi_y = min(pts[0][1], pts[-1][1]), max(pts[0][1], pts[-1][1])
+    for _p in pts:
+        if _p[0] < _lo_x - 0.55 or _p[0] > _hi_x + 0.55:
+            cost += 1.4
+        if _p[1] < _lo_y - 0.55 or _p[1] > _hi_y + 0.55:
+            cost += 1.4
+
     # 主方向逆行惩罚
     if lr:
         dx_total = pts[-1][0] - pts[0][0]
@@ -429,7 +544,7 @@ def _path_cost(pts, sb: Box, db: Box, all_nodes: dict[str, Box], placed: list[li
                 cost += 500.0
             elif seg_hits_box(a, b, box, pad=0.16):
                 cost += BOX_PENALTY * 0.05
-    # 与已布线的交叉 / 重叠
+    # 与已布线的交叉 / 重叠 / 近平行贴线
     for other in placed:
         for i in range(len(pts) - 1):
             for j in range(len(other) - 1):
@@ -439,6 +554,19 @@ def _path_cost(pts, sb: Box, db: Box, all_nodes: dict[str, Box], placed: list[li
                     cost += OVERLAP_COST
                 elif seg_intersect(a1, a2, b1, b2):
                     cost += CROSS_COST
+                else:
+                    # 近平行贴线：两条平行线间距 < 0.10in 且投影重叠显著 → 视觉上"重影成一根线"
+                    # （蓝圈处 4 根竖线挤在 0.02in 内就是被本项漏判导致）。
+                    if seg_h(a1, a2) and seg_h(b1, b2) and abs(a1[1] - b1[1]) < 0.10:
+                        lo1, hi1 = sorted((a1[0], a2[0]))
+                        lo2, hi2 = sorted((b1[0], b2[0]))
+                        if min(hi1, hi2) - max(lo1, lo2) > 0.06:
+                            cost += NEAR_PARALLEL_COST
+                    elif seg_v(a1, a2) and seg_v(b1, b2) and abs(a1[0] - b1[0]) < 0.10:
+                        lo1, hi1 = sorted((a1[1], a2[1]))
+                        lo2, hi2 = sorted((b1[1], b2[1]))
+                        if min(hi1, hi2) - max(lo1, lo2) > 0.06:
+                            cost += NEAR_PARALLEL_COST
     # 节点附近贴框惩罚（走线贴着别的框边）
     for name, box in all_nodes.items():
         if box is sb or box is db:
@@ -505,6 +633,21 @@ def route_edges(spec: Spec, nodes: dict[str, Box], groups: list[dict],
     for g in (groups or []):
         boxes_all[g["id"]] = g["box"]
     penalized: dict[str, Box] = dict(nodes)
+    # 端口落点：exit_on/enter_on == "group" 的边以所属分组框为端点，记下这些组框 id，
+    # 路由时它们不当"穿框障碍"（只当端点 sb/db），与 boxes_all 里分组端点的处理一致。
+    _end_groups: set[str] = set()
+    for e in spec.edges:
+        for _nid, _on in ((e.src, getattr(e, "exit_on", None)), (e.dst, getattr(e, "enter_on", None))):
+            if _on == "group":
+                _gid = getattr(nodes.get(_nid), "group", None)
+                if _gid and _gid in boxes_all:
+                    _end_groups.add(_gid)
+    # 分组框的 name 在 layout 里是 gid；确保 boxes_all 键一致。
+    for g in (groups or []):
+        try:
+            g["box"].name = g["id"]
+        except Exception:
+            pass
 
     # 保留区：分组标题文字 —— 走线不得压在上面。
     # 标题默认放组框内左上角；若该位置有竖线穿过（从组内节点顶部出线），
@@ -521,6 +664,22 @@ def route_edges(spec: Spec, nodes: dict[str, Box], groups: list[dict],
         # 竖线 x 集合：所有 top/bottom 端口的 x，以及穿过该 y 带的竖线（由端口推得）
         vx = sorted({round(p.x, 4) for p in ports.values()
                      if p.side in ("top", "bottom") and band_y0 - 0.01 <= p.y <= band_y1 + 0.30})
+        # 额外：同一条边两端端口上下"正对"（同 x，top↔bottom）时，这条线天然是 0 折竖直直线，
+        # 必然穿过该带——标题若压在上面就只能让连线绕 4 折（pv_inverter 的 mppt→boost 即此症）。
+        # 只对"同一条边"的端口对生效（不同边的端口偶然同 x 不一定是直线，避免标题被无谓推走）。
+        for _e in spec.edges:
+            _pe = ports.get("E:" + _e.key)
+            _pi = ports.get("I:" + _e.key)
+            if _pe is None or _pi is None:
+                continue
+            if _pe.side not in ("top", "bottom") or _pi.side not in ("top", "bottom"):
+                continue
+            if abs(_pe.x - _pi.x) > 1e-3:
+                continue
+            _lo, _hi = min(_pe.y, _pi.y), max(_pe.y, _pi.y)
+            if _lo <= band_y1 + 0.02 and _hi >= band_y0 - 0.02:
+                vx.append(round(_pe.x, 4))
+        vx = sorted(set(vx))
         # 额外：端点不在组内但竖线穿过该带的（用端口 x 近似即可）
         def blocked(x0, x1):
             return any(x0 - 0.03 <= x <= x1 + 0.03 for x in vx)
@@ -550,16 +709,26 @@ def route_edges(spec: Spec, nodes: dict[str, Box], groups: list[dict],
                 {round(b.x + b.w, 4) for b in nodes.values()})
     ys = sorted({round(b.y, 4) for b in nodes.values()} |
                 {round(b.y + b.h, 4) for b in nodes.values()})
+    # 车道间距：与 NEAR_PARALLEL 阈值（0.10）错开，留 0.14 以免相邻车道互相贴线
+    LANE_PITCH = 0.14
+    STUB_END = STUB          # 0.26：进框/出框的水平端头，短于它箭头会顶在竖线上
+
     corridors_x: list[float] = []
     for i in range(len(xs) - 1):
         gap = xs[i + 1] - xs[i]
         if gap > 0.10:
-            mid = (xs[i] + xs[i + 1]) / 2.0
-            corridors_x.append(mid)
-            # 间隙较宽时补充多条并行通道，避免多条线挤在同一条中线上重叠
-            if gap > 0.45:
-                for t in (-0.18, 0.18):
-                    corridors_x.append(mid + t * gap)
+            if gap >= 2 * STUB_END + LANE_PITCH:
+                # 宽缝：只在"两端各留出端头"的可用区间里铺车道，否则靠近边的车道会被
+                # 短端头惩罚、实际选不中（蓝圈 4 根线曾只能挤到同一 x）。
+                lo, hi = xs[i] + STUB_END, xs[i + 1] - STUB_END
+                # 车道数：可用长度 / 间距 + 1（四舍五入，保证 n 条车道真的塞得进 hi-lo）
+                n_lane = max(2, int(round((hi - lo) / LANE_PITCH)) + 1)
+                for k in range(n_lane):
+                    corridors_x.append(lo + (hi - lo) * k / max(1, n_lane - 1))
+            else:
+                n_lane = max(1, int(round(gap / 0.11)))
+                for k in range(n_lane):
+                    corridors_x.append(xs[i] + gap * (k + 0.5) / n_lane)
     corridors_y: list[float] = []
     for i in range(len(ys) - 1):
         gap = ys[i + 1] - ys[i]
@@ -580,13 +749,132 @@ def route_edges(spec: Spec, nodes: dict[str, Box], groups: list[dict],
         pe, pi = ports["E:" + e.key], ports["I:" + e.key]
         return abs(pe.x - pi.x) + abs(pe.y - pi.y)
 
+    # ---- 并行车道归属（ELK 分层端口顺序原则）----
+    # 同一个列间空隙里"跨缝并行"的多条线，竖向车道的 x 顺序必须与其端点 y 顺序一致：
+    # 否则贪心布线先占中车道，后到的线只能绕到外侧，必然产生交叉（蓝圈处 4 根右侧控制线
+    # 交叉 2 处即此症）。canon_x[edge_key] = 该边在此缝内应占的专属车道 x。
+    def _gap_idx(px: float) -> int | None:
+        """返回 px 所在的"真空隙"（xs 相邻两项之间、且没有任何节点覆盖的区间）的键。"""
+        for i in range(len(xs) - 1):
+            if xs[i] - 1e-6 <= px <= xs[i + 1] + 1e-6:
+                # 该区间若有节点横跨（xs[i]..xs[i+1] 在某个框内部），不算空隙
+                mid = (xs[i] + xs[i + 1]) / 2.0
+                for b in nodes.values():
+                    if b.x - 1e-6 <= mid <= b.x + b.w + 1e-6:
+                        return None
+                return i
+        return None
+
+    # 先把车道按"真空隙"归档（排除框体内部的 xs 区间）
+    _box_spans = [(b.x, b.x + b.w) for b in nodes.values()]
+    def _is_free(iv0: float, iv1: float) -> bool:
+        for a, e_ in _box_spans:
+            if min(iv1, e_) - max(iv0, a) > 0.01:
+                return False
+        return True
+    lanes_by_gap: dict[int, list[float]] = {}
+    for i in range(len(xs) - 1):
+        if xs[i + 1] - xs[i] > 0.10 and _is_free(xs[i], xs[i + 1]):
+            lanes_by_gap[i] = [c for c in corridors_x
+                               if xs[i] - 1e-6 <= c <= xs[i + 1] + 1e-6]
+    canon_x: dict[str, float] = {}
+    _span_ids = {nid for nid, b in nodes.items() if b.data.get("span")}
+    _groups: dict[tuple, list] = {}
+    for e in spec.edges:
+        if e.src in _span_ids or e.dst in _span_ids:
+            continue
+        pe, pi = ports["E:" + e.key], ports["I:" + e.key]
+        if pe.side not in ("left", "right") or pi.side not in ("left", "right"):
+            continue
+        if abs(pe.x - pi.x) < 0.05:      # 同一列（竖向直连）不占横向车道
+            continue
+        # 取"两者之间"的那个空隙
+        gx = (pe.x + pi.x) / 2.0
+        gi = _gap_idx(gx)
+        if gi is None or gi not in lanes_by_gap:
+            continue
+        _groups.setdefault((gi, pe.side, pi.side), []).append(e.key)
+    for (gi, eside, iside), keys in _groups.items():
+        # ≥2 条并行就指派专属车道（按端点 y 分车道 → 不抢位不交叉）。
+        # 但仅当"真的会挤"才生效：若这组里所有边都是同向直通且端 y 分得开（差异大），
+        # 各自 L 形本来就不会撞，强行指派反而把 L 形罚成绕路（iso->mcu 曾被逼 4.89）。
+        # 判据：2 条时只在"端点 y 太近（<0.30in）"或"同侧回折"时才启用 canon。
+        if len(keys) < 2:
+            continue
+        lanes = lanes_by_gap[gi]
+        if len(lanes) < len(keys):
+            continue
+        if len(keys) == 2 and eside != iside:
+            _ys = sorted(abs(ports["E:" + k].y - ports["I:" + k].y) for k in keys)
+            _close = min(abs(ports["E:" + keys[0]].y - ports["E:" + keys[1]].y),
+                         abs(ports["I:" + keys[0]].y - ports["I:" + keys[1]].y))
+            if _close > 0.30:
+                # 两条线端点离得开：不指派车道，让各自走最短 L
+                continue
+        # y 排序 → 车道排序：
+        #   出线侧在左（right 出、向右走）时，上方出线（y 小）走上车道、下方（y 大）走下车道；
+        #   同侧回折（ex == en）时：入线条目的 y 决定车道：y 小的在右（靠框）、y 大的在左。
+        if eside == "right" and iside == "left":
+            rows = sorted(keys, key=lambda k: ports["E:" + k].y)
+            for k, lane in zip(rows, lanes):
+                canon_x[k] = lane
+        elif eside == "left" and iside == "right":
+            rows = sorted(keys, key=lambda k: ports["E:" + k].y)
+            for k, lane in zip(rows, reversed(lanes)):
+                canon_x[k] = lane
+        elif eside == iside:
+            # 同侧回折：按"对端端口 y"排，y 最大（最下）→ 最靠框（外侧）车道
+            rows = sorted(keys, key=lambda k: ports["E:" + k].y)
+            for k, lane in zip(rows, lanes):
+                canon_x[k] = lane
+
+    # ---- 竖向扇出并行车道（top/bottom 同侧出线、≥3 条、目标 x 不同）----
+    # 典型：PLL 顶部 3 路出线 x=4.267/4.522/4.776，目标 x 都=4.522、y 各异。
+    # 这些边走 V-H-V：各自先竖直冲出，再横向，再竖直进目标。按"出线 x 排序"给每条边
+    # 指派一条"中段横线的 y 档位"（最左出线 → 最外/最远的 y 档，最右 → 最内），
+    # 这样各线学习到不交叉的先天顺序（否则贪心先选直下，后到的绕出外侧必交叉）。
+    _vgrp: dict[tuple, list] = {}
+    for e in spec.edges:
+        if e.src in _span_ids or e.dst in _span_ids:
+            continue
+        pe, pi = ports["E:" + e.key], ports["I:" + e.key]
+        if pe.side not in ("top", "bottom") or pi.side not in ("top", "bottom"):
+            continue
+        _vgrp.setdefault((pe.side, pi.side), []).append(e.key)
+    vcanon_y: dict[str, float] = {}
+    for (eside, iside), keys in _vgrp.items():
+        if len(keys) < 3:
+            continue
+        # 按出线 x 从外到内排（左出 → rank 0）；目标 y 越大（越远）→ 越外
+        rows = sorted(keys, key=lambda k: ports["E:" + k].x)
+        # 若目标 y 与出线 x 同序遍历（单调）→ 不需要额外排序；否则按"目标 y 从大到小"
+        # 依次配"出线 x 从小到大"，尽量避免交叉。
+        rows_by_y = sorted(keys, key=lambda k: -ports["I:" + k].y)
+        n = len(rows)
+        for i, k in enumerate(rows_by_y):
+            # 最远的目标（y 最大）对应最外档（最左/最高）：
+            # 每条边期望的中段横线 y = 出线 y + i*(间距) 小偏移，按分布给不同档
+            # （用稳定的 0.16in 档位间距，放在出线 y 与目标 y 之间的 1/4..3/4 区间）
+            pe, pi = ports["E:" + k], ports["I:" + k]
+            frac = 0.25 + 0.5 * (i / max(1, n - 1)) if n > 1 else 0.5
+            vcanon_y[k] = pe.y + (pi.y - pe.y) * frac
+
+    # 端点落点分组（exit_on/enter_on=group）：只作端点 sb/db，不做穿框障碍
+    for _gid in _end_groups:
+        penalized.pop(_gid, None)
+
     order = sorted(range(len(spec.edges)), key=lambda i: (est_len(spec.edges[i]), i))
 
     placed: list[list] = []
     results: dict[int, list] = {}
     for idx in order:
         e = spec.edges[idx]
-        sb, db = boxes_all[e.src], boxes_all[e.dst]
+        # 端点框：默认是器件自身框；exit_on/enter_on == "group" 时改用所属分组框
+        # （与 assign_ports 的落点一致：端口坐标落在组框边上，候选/穿框判定也必须以组框为准）
+        _sb_n = ports["E:" + e.key].node
+        _db_n = ports["I:" + e.key].node
+        sb = boxes_all.get(_sb_n, boxes_all[e.src])
+        db = boxes_all.get(_db_n, boxes_all[e.dst])
         pe, pi = ports["E:" + e.key], ports["I:" + e.key]
         best = None
         best_cost = float("inf")
@@ -596,6 +884,21 @@ def route_edges(spec: Spec, nodes: dict[str, Box], groups: list[dict],
                 if _path_hits_own_box(pts, sb, db):
                     continue
                 c = _path_cost(pts, sb, db, penalized, placed, lr, pe.side, pi.side, keepouts)
+                # 并行车道归属：该边被指派了专属车道时，竖线落在别的车道要加罚
+                # （让同一缝内的多条线按端点 y 顺序各就各位，不互相抢位导致交叉）
+                cx_want = canon_x.get(e.key)
+                if cx_want is not None and len(pts) >= 3:
+                    _vx = [pts[i][0] for i in range(len(pts) - 1)
+                           if abs(pts[i][0] - pts[i + 1][0]) < 1e-4]
+                    if _vx and all(abs(v - cx_want) > 0.06 for v in _vx):
+                        c += 2.0
+                # 竖向扇出车道 y 档位：中段横线偏离期望档位 → 加罚
+                ywant = vcanon_y.get(e.key)
+                if ywant is not None and len(pts) >= 3:
+                    _hy = [pts[i][1] for i in range(1, len(pts) - 1)
+                           if abs(pts[i][1] - pts[i + 1][1]) < 1e-4]
+                    if _hy and all(abs(v - ywant) > 0.12 for v in _hy):
+                        c += 1.6
                 if c < best_cost:
                     best_cost, best = c, pts
             # 已经找到很好的路径（无交叉、少折）就不再试更短 stub
@@ -678,6 +981,18 @@ def _place_labels(routes: list[Route], nodes: dict[str, Box], style: dict,
         x = a[0]
         return (hi > y0 - pad and lo < y1 + pad and x0 - pad < x < x1 + pad)
 
+    def edge_clear(rect):
+        """标签矩形与最近分组边框的最小间隙（<0.10 视为贴线/压线，返回真）。"""
+        for gb in g_boxes:
+            gx0, gy0, gx1, gy1 = gb
+            if rect[0] < gx1 + 0.10 and rect[2] > gx0 - 0.10 and \
+               rect[1] < gy1 + 0.10 and rect[3] > gy0 - 0.10:
+                inside = (rect[0] > gx0 + 0.06 and rect[2] < gx1 - 0.06 and
+                          rect[1] > gy0 + 0.06 and rect[3] < gy1 - 0.06)
+                if not inside:
+                    return True
+        return False
+
     def edge_crosses(rect):
         """标签矩形是否与任何分组边框相交（含 0.05in 净距带）。"""
         for gb in g_boxes:
@@ -699,6 +1014,8 @@ def _place_labels(routes: list[Route], nodes: dict[str, Box], style: dict,
             sc += 900.0 * overlap_area(rect, (a0, b0, a1, b1))
         if edge_crosses(rect):
             sc += 1200.0
+        elif edge_clear(rect):
+            sc += 300.0
         for (a, b, key) in all_segs:
             if rect_hits_seg(rect, a, b):
                 sc += 500.0
@@ -719,8 +1036,10 @@ def _place_labels(routes: list[Route], nodes: dict[str, Box], style: dict,
 
     for r in order:
         label = r.edge.label
-        w = text_width_in(label, size) + 0.04
-        h = lh + 0.02
+        # 与 render._draw_label 的绘制框同口径（+0.10 / +0.04）：之前避让用 +0.04/+0.02，
+        # 每边少 0.03in，判"干净"的位置实际画出来压到框线/方框。
+        w = text_width_in(label, size) + 0.10
+        h = lh + 0.04
         pts = r.points
         segs = [(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
         cands = []
@@ -806,6 +1125,52 @@ def _place_labels(routes: list[Route], nodes: dict[str, Box], style: dict,
                             sc = score_rect(rect, pts, "v", side)
                             if sc < best_score:
                                 best_score, best = sc, rect
+
+        # ---- 终极兜底：若最佳仍骑组框线/压节点（score 未清零），在路径附近做一次
+        # 粗网格搜索，找一个"不压节点、不骑组框线（整块在组内或整块在组外）"的干净位。
+        # 根因：候选只试"段旁 ±0.09~0.22in"，缝窄时全撞；网格可逃到段端外/组框外。
+        # 不做全图搜索，限定在路径包围盒外扩 0.55in，且优先离路径近的干净位。
+        def _clean_label(rect):
+            # 与节点/已放标签至少留 0.02in 净空（浮点边界贴边不算干净）
+            for (a0, b0, a1, b1) in placed_rects:
+                if rect[0] < a1 + 0.02 and rect[2] > a0 - 0.02 and rect[1] < b1 + 0.02 and rect[3] > b0 - 0.02:
+                    return False
+            for gb in g_boxes:
+                gx0, gy0, gx1, gy1 = gb
+                if rect[0] < gx1 + 0.02 and rect[2] > gx0 - 0.02 and rect[1] < gy1 + 0.02 and rect[3] > gy0 - 0.02:
+                    inside = (rect[0] > gx0 + 0.04 and rect[2] < gx1 - 0.04 and
+                              rect[1] > gy0 + 0.04 and rect[3] < gy1 - 0.04)
+                    outside = (rect[2] < gx0 - 0.02 or rect[0] > gx1 + 0.02 or
+                               rect[3] < gy0 - 0.02 or rect[1] > gy1 + 0.02)
+                    if not (inside or outside):
+                        return False
+            return True
+
+        if best is None or not _clean_label(best):
+            xs_ = [p[0] for p in pts]
+            ys_ = [p[1] for p in pts]
+            _x0, _x1 = min(xs_) - 0.85, max(xs_) + 0.85
+            _y0, _y1 = min(ys_) - 0.85, max(ys_) + 0.85
+            _cands = []
+            nx = int((_x1 - _x0) / 0.04) + 1
+            ny = int((_y1 - _y0) / 0.04) + 1
+            for i in range(nx):
+                gx = _x0 + (_x1 - _x0) * i / max(1, nx - 1)
+                for j in range(ny):
+                    gy = _y0 + (_y1 - _y0) * j / max(1, ny - 1)
+                    rc = (gx, gy, gx + w, gy + h)
+                    if not _clean_label(rc):
+                        continue
+                    # 与路径的最近距离（chebyshev 到路径点）
+                    dist = min(max(abs(gx + w / 2 - p[0]) - w / 2,
+                                   abs(gy + h / 2 - p[1]) - h / 2, 0.0) for p in pts)
+                    # 还要不压任何连线（含自身）
+                    hitline = any(rect_hits_seg(rc, aa, bb, pad=0.0) for (aa, bb, _k) in all_segs)
+                    _cands.append((hitline, dist, rc))
+            if _cands:
+                _cands.sort(key=lambda t: (t[0], t[1]))
+                if best is None or not _clean_label(best):
+                    best = _cands[0][2]
 
         if best is None:
             # 兜底：放在路径中点上方

@@ -52,13 +52,20 @@ def render_svg(spec, lay, routes: list[Route], out_path: str) -> str:
     for g in sorted(lay.groups, key=lambda x: x["depth"]):
         gb: Box = g["box"]
         tone = S.resolve_tone(palette, g["kind"] if g["kind"] in palette.tones else "sub")
-        fill = tone["fill"] if g["kind"] != "sub" else "#FFFFFF"
-        stroke = tone["stroke"]
+        white = str(getattr(palette, "group_fill", "") or "") == "white"
+        if white:
+            fill = "#FFFFFF"
+            stroke = palette.ink2 if g["kind"] in ("sub", "logic") else tone["stroke"]
+            fop = "1"
+        else:
+            fill = tone["fill"] if g["kind"] != "sub" else "#FFFFFF"
+            stroke = tone["stroke"]
+            fop = "0.45" if g["kind"] != "sub" else "0"
         dash = ' stroke-dasharray="4 3"' if g["dashed"] else ""
         out.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="%s" fill-opacity="%s" '
                    'stroke="%s" stroke-width="%.2f"%s/>'
                    % (PX(gb.x), PX(gb.y), PX(gb.w), PX(gb.h), PX(0.06), fill,
-                      "0.45" if g["kind"] != "sub" else "0", stroke, 0.75 * DPI / 72.0, dash))
+                      fop, stroke, 0.75 * DPI / 72.0, dash))
         if g["title"]:
             tx = PX(g.get("title_x", gb.x + 0.06) + 0.01) if g.get("title_x") is not None else PX(gb.x + 0.06)
             out.append('<text x="%.2f" y="%.2f" font-family="%s" font-size="%.2f" fill="%s" font-weight="bold">%s</text>'

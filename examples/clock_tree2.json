@@ -1,0 +1,268 @@
+{
+  "title": "多路时钟树原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_src",
+      "title": "时钟源",
+      "kind": "clock",
+      "dashed": true,
+      "lane": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "g_dist",
+      "title": "时钟分配",
+      "kind": "clock",
+      "dashed": true,
+      "lane": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "g_dst",
+      "title": "时钟负载",
+      "kind": "clock",
+      "dashed": true,
+      "lane": [
+        0,
+        4
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "xtal",
+      "text": "主晶振 25 MHz",
+      "kind": "clock",
+      "col": 0,
+      "row": 1.5,
+      "group": "g_src",
+      "shape": "stadium"
+    },
+    {
+      "id": "pll0",
+      "text": "PLL0 主时钟",
+      "kind": "clock",
+      "col": 1,
+      "row": 0.5,
+      "group": "g_src"
+    },
+    {
+      "id": "pll1",
+      "text": "PLL1 音频",
+      "kind": "clock",
+      "col": 1,
+      "row": 2.5,
+      "group": "g_src"
+    },
+    {
+      "id": "buf0",
+      "text": "时钟缓冲 0",
+      "kind": "clock",
+      "col": 3,
+      "row": 0,
+      "group": "g_dist"
+    },
+    {
+      "id": "buf1",
+      "text": "时钟缓冲 1",
+      "kind": "clock",
+      "col": 3,
+      "row": 1,
+      "group": "g_dist"
+    },
+    {
+      "id": "buf2",
+      "text": "时钟缓冲 2",
+      "kind": "clock",
+      "col": 3,
+      "row": 2,
+      "group": "g_dist"
+    },
+    {
+      "id": "buf3",
+      "text": "时钟缓冲 3",
+      "kind": "clock",
+      "col": 3,
+      "row": 3,
+      "group": "g_dist"
+    },
+    {
+      "id": "cpu",
+      "text": "CPU 核时钟",
+      "kind": "clock",
+      "col": 5,
+      "row": 0,
+      "group": "g_dst"
+    },
+    {
+      "id": "ddr",
+      "text": "DDR 控制器时钟",
+      "kind": "clock",
+      "col": 5,
+      "row": 1,
+      "group": "g_dst"
+    },
+    {
+      "id": "pcie",
+      "text": "PCIe 参考时钟",
+      "kind": "clock",
+      "col": 5,
+      "row": 2,
+      "group": "g_dst"
+    },
+    {
+      "id": "i2s",
+      "text": "音频 I2S 时钟",
+      "kind": "clock",
+      "col": 5,
+      "row": 3,
+      "group": "g_dst"
+    },
+    {
+      "id": "usb",
+      "text": "USB 参考时钟",
+      "kind": "clock",
+      "col": 5,
+      "row": 4,
+      "group": "g_dst"
+    },
+    {
+      "id": "por",
+      "text": "上电复位",
+      "kind": "power",
+      "col": 1,
+      "row": 4,
+      "group": "g_src"
+    },
+    {
+      "id": "mux",
+      "text": "时钟多路选择",
+      "kind": "clock",
+      "col": 2,
+      "row": 1.5,
+      "group": "g_src"
+    }
+  ],
+  "edges": [
+    {
+      "from": "xtal",
+      "to": "pll0",
+      "kind": "clock",
+      "label": "25 MHz"
+    },
+    {
+      "from": "xtal",
+      "to": "pll1",
+      "kind": "clock",
+      "label": "25 MHz"
+    },
+    {
+      "from": "pll0",
+      "to": "mux",
+      "kind": "clock",
+      "label": "倍频"
+    },
+    {
+      "from": "pll1",
+      "to": "mux",
+      "kind": "clock",
+      "label": "倍频"
+    },
+    {
+      "from": "mux",
+      "to": "buf0",
+      "kind": "clock",
+      "label": "主时钟"
+    },
+    {
+      "from": "mux",
+      "to": "buf1",
+      "kind": "clock",
+      "label": "主时钟"
+    },
+    {
+      "from": "mux",
+      "to": "buf2",
+      "kind": "clock",
+      "label": "主时钟"
+    },
+    {
+      "from": "mux",
+      "to": "buf3",
+      "kind": "clock",
+      "label": "主时钟"
+    },
+    {
+      "from": "buf0",
+      "to": "cpu",
+      "kind": "clock",
+      "label": "核时钟"
+    },
+    {
+      "from": "buf1",
+      "to": "ddr",
+      "kind": "clock",
+      "label": "DDR"
+    },
+    {
+      "from": "buf2",
+      "to": "pcie",
+      "kind": "clock",
+      "label": "100 MHz"
+    },
+    {
+      "from": "buf2",
+      "to": "usb",
+      "kind": "clock",
+      "label": "48 MHz"
+    },
+    {
+      "from": "buf3",
+      "to": "i2s",
+      "kind": "clock",
+      "label": "音频"
+    },
+    {
+      "from": "por",
+      "to": "pll0",
+      "kind": "control",
+      "label": "复位"
+    },
+    {
+      "from": "por",
+      "to": "pll1",
+      "kind": "control",
+      "label": "复位"
+    }
+  ],
+  "style": {
+    "gap_x": 0.3,
+    "gap_y": 0.13,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.5,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：主晶振驱动两路 PLL，经多路选择与缓冲分配到各负载时钟域。"
+  ]
+}

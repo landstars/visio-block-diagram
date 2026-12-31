@@ -1,0 +1,285 @@
+{
+  "title": "双核安全 MCU 架构框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_core",
+      "title": "处理器核",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "g_bus",
+      "title": "总线",
+      "kind": "io",
+      "dashed": true,
+      "lane": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "g_mem",
+      "title": "存储与安全",
+      "kind": "memory",
+      "dashed": true,
+      "lane": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "g_per",
+      "title": "外设",
+      "kind": "io",
+      "dashed": true,
+      "lane": [
+        4,
+        4
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cm0",
+      "text": "Cortex-M0 安全核",
+      "kind": "core",
+      "col": 0,
+      "row": 0,
+      "group": "g_core",
+      "sub": "64 MHz"
+    },
+    {
+      "id": "cm7",
+      "text": "Cortex-M7 应用核",
+      "kind": "core",
+      "col": 2,
+      "row": 0,
+      "group": "g_core",
+      "sub": "480 MHz",
+      "w": 1.4
+    },
+    {
+      "id": "flash",
+      "text": "双 Bank Flash",
+      "kind": "memory",
+      "col": 1,
+      "row": 1,
+      "group": "g_mem",
+      "sub": "2 MB"
+    },
+    {
+      "id": "sram",
+      "text": "SRAM",
+      "kind": "memory",
+      "col": 3,
+      "row": 1,
+      "group": "g_mem",
+      "sub": "1 MB"
+    },
+    {
+      "id": "ahb",
+      "text": "AHB 总线矩阵",
+      "kind": "bus",
+      "col": 0,
+      "row": 2,
+      "group": "g_bus",
+      "span": {
+        "cols": [
+          0,
+          4
+        ],
+        "rows": [
+          2,
+          2
+        ]
+      },
+      "h": 0.26
+    },
+    {
+      "id": "apb",
+      "text": "APB 外设总线",
+      "kind": "bus",
+      "col": 0,
+      "row": 3,
+      "group": "g_bus",
+      "span": {
+        "cols": [
+          0,
+          4
+        ],
+        "rows": [
+          3,
+          3
+        ]
+      },
+      "h": 0.26
+    },
+    {
+      "id": "cryp",
+      "text": "硬件加密 AES/SHA",
+      "kind": "logic",
+      "col": 4,
+      "row": 1,
+      "group": "g_mem"
+    },
+    {
+      "id": "hsm",
+      "text": "安全存储 OTP",
+      "kind": "memory",
+      "col": 5,
+      "row": 0,
+      "group": "g_mem",
+      "sub": "密钥"
+    },
+    {
+      "id": "uart",
+      "text": "UART ×4",
+      "kind": "io",
+      "col": 0,
+      "row": 4,
+      "group": "g_per"
+    },
+    {
+      "id": "spi",
+      "text": "SPI ×2",
+      "kind": "io",
+      "col": 1,
+      "row": 4,
+      "group": "g_per"
+    },
+    {
+      "id": "i2c",
+      "text": "I2C ×2",
+      "kind": "io",
+      "col": 2,
+      "row": 4,
+      "group": "g_per"
+    },
+    {
+      "id": "adc",
+      "text": "16 位 ADC",
+      "kind": "analog",
+      "col": 3,
+      "row": 4,
+      "group": "g_per"
+    },
+    {
+      "id": "can",
+      "text": "CAN FD",
+      "kind": "io",
+      "col": 4,
+      "row": 4,
+      "group": "g_per"
+    },
+    {
+      "id": "trng",
+      "text": "真随机数 TRNG",
+      "kind": "logic",
+      "col": 5,
+      "row": 2,
+      "group": "g_mem"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cm0",
+      "to": "ahb",
+      "kind": "bus",
+      "label": "主口"
+    },
+    {
+      "from": "cm7",
+      "to": "ahb",
+      "kind": "bus",
+      "label": "主口"
+    },
+    {
+      "from": "ahb",
+      "to": "flash",
+      "kind": "bus",
+      "label": "取指"
+    },
+    {
+      "from": "ahb",
+      "to": "sram",
+      "kind": "bus",
+      "label": "数据"
+    },
+    {
+      "from": "ahb",
+      "to": "cryp",
+      "kind": "bus",
+      "label": "加解密",
+      "arrow": "both"
+    },
+    {
+      "from": "cryp",
+      "to": "hsm",
+      "kind": "bus",
+      "label": "密钥",
+      "arrow": "both"
+    },
+    {
+      "from": "ahb",
+      "to": "apb",
+      "kind": "bus",
+      "label": "桥接"
+    },
+    {
+      "from": "apb",
+      "to": "uart",
+      "kind": "data"
+    },
+    {
+      "from": "apb",
+      "to": "spi",
+      "kind": "data"
+    },
+    {
+      "from": "apb",
+      "to": "i2c",
+      "kind": "data"
+    },
+    {
+      "from": "apb",
+      "to": "adc",
+      "kind": "analog",
+      "label": "通道"
+    },
+    {
+      "from": "apb",
+      "to": "can",
+      "kind": "data"
+    }
+  ],
+  "style": {
+    "gap_x": 0.28,
+    "gap_y": 0.13,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.5,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：安全核与应用核经 AHB 总线矩阵隔离访问；加解密与密钥存储组成安全域。"
+  ]
+}

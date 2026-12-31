@@ -1,0 +1,267 @@
+{
+  "title": "自动驾驶域控制器硬件框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_s",
+      "title": "传感器输入",
+      "kind": "io",
+      "dashed": true,
+      "lane": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "g_c",
+      "title": "计算单元",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "g_m",
+      "title": "存储与车载网络",
+      "kind": "memory",
+      "dashed": true,
+      "lane": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "g_p",
+      "title": "供电与监控",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        4,
+        4
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cam",
+      "text": "摄像头 ×8",
+      "kind": "io",
+      "col": 0,
+      "row": 0,
+      "group": "g_s",
+      "sub": "GMSL2",
+      "shape": "stadium"
+    },
+    {
+      "id": "lidar",
+      "text": "激光雷达 ×2",
+      "kind": "io",
+      "col": 0,
+      "row": 1,
+      "group": "g_s",
+      "sub": "以太网",
+      "shape": "stadium"
+    },
+    {
+      "id": "radar",
+      "text": "毫米波雷达 ×5",
+      "kind": "io",
+      "col": 0,
+      "row": 2,
+      "group": "g_s",
+      "sub": "CAN FD",
+      "shape": "stadium"
+    },
+    {
+      "id": "imu",
+      "text": "IMU / GNSS",
+      "kind": "io",
+      "col": 0,
+      "row": 3,
+      "group": "g_s",
+      "shape": "stadium"
+    },
+    {
+      "id": "des",
+      "text": "解串与同步",
+      "kind": "io",
+      "col": 1,
+      "row": 0.5,
+      "group": "g_s"
+    },
+    {
+      "id": "soc",
+      "text": "主 SoC",
+      "kind": "core",
+      "col": 3,
+      "row": 1,
+      "group": "g_c",
+      "sub": "AI 算力",
+      "w": 1.6,
+      "h": 1.1
+    },
+    {
+      "id": "mcu",
+      "text": "安全 MCU",
+      "kind": "core",
+      "col": 3,
+      "row": 3,
+      "group": "g_c",
+      "sub": "Cortex-R5",
+      "w": 1.3,
+      "h": 0.62
+    },
+    {
+      "id": "ddr",
+      "text": "LPDDR 内存",
+      "kind": "memory",
+      "col": 5,
+      "row": 0,
+      "group": "g_m",
+      "sub": "LPDDR5"
+    },
+    {
+      "id": "stor",
+      "text": "UFS 存储",
+      "kind": "memory",
+      "col": 5,
+      "row": 1,
+      "group": "g_m",
+      "sub": "64 GB"
+    },
+    {
+      "id": "eth",
+      "text": "车载以太网",
+      "kind": "io",
+      "col": 5,
+      "row": 2,
+      "group": "g_m",
+      "sub": "1000BASE-T1"
+    },
+    {
+      "id": "can",
+      "text": "CAN FD ×4",
+      "kind": "io",
+      "col": 5,
+      "row": 3,
+      "group": "g_m"
+    },
+    {
+      "id": "pwr",
+      "text": "电源与监控",
+      "kind": "power",
+      "col": 2,
+      "row": 4,
+      "group": "g_p",
+      "sub": "12 V → 多路"
+    },
+    {
+      "id": "wdt",
+      "text": "看门狗",
+      "kind": "logic",
+      "col": 4,
+      "row": 4,
+      "group": "g_p"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cam",
+      "to": "des",
+      "kind": "bus",
+      "label": "视频"
+    },
+    {
+      "from": "lidar",
+      "to": "des",
+      "kind": "bus",
+      "label": "点云"
+    },
+    {
+      "from": "des",
+      "to": "soc",
+      "kind": "bus",
+      "label": "MIPI / PCIe"
+    },
+    {
+      "from": "radar",
+      "to": "mcu",
+      "kind": "bus",
+      "label": "目标"
+    },
+    {
+      "from": "imu",
+      "to": "soc",
+      "kind": "data",
+      "label": "位姿"
+    },
+    {
+      "from": "soc",
+      "to": "mcu",
+      "kind": "data",
+      "label": "决策",
+      "arrow": "both"
+    },
+    {
+      "from": "soc",
+      "to": "ddr",
+      "kind": "bus",
+      "label": "LPDDR5",
+      "arrow": "both"
+    },
+    {
+      "from": "soc",
+      "to": "stor",
+      "kind": "bus",
+      "label": "UFS",
+      "arrow": "both"
+    },
+    {
+      "from": "soc",
+      "to": "eth",
+      "kind": "bus",
+      "label": "以太网",
+      "arrow": "both"
+    },
+    {
+      "from": "mcu",
+      "to": "can",
+      "kind": "bus",
+      "label": "CAN",
+      "arrow": "both"
+    },
+    {
+      "from": "wdt",
+      "to": "mcu",
+      "kind": "control",
+      "label": "监控"
+    }
+  ],
+  "style": {
+    "gap_x": 0.28,
+    "gap_y": 0.14,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.55,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：多传感器汇聚到主 SoC 与控制 MCU；安全 MCU 独立监控决策链路。"
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "title": "多相机视觉处理板原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_in",
+      "title": "相机输入",
+      "kind": "io",
+      "dashed": true,
+      "lane": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "g_proc",
+      "title": "视觉处理",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "g_mem",
+      "title": "存储与主机接口",
+      "kind": "memory",
+      "dashed": true,
+      "lane": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "g_pwr",
+      "title": "供电",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        4,
+        5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cam0",
+      "text": "相机 0",
+      "kind": "io",
+      "col": 0,
+      "row": 0,
+      "group": "g_in",
+      "shape": "stadium"
+    },
+    {
+      "id": "cam1",
+      "text": "相机 1",
+      "kind": "io",
+      "col": 0,
+      "row": 1,
+      "group": "g_in",
+      "shape": "stadium"
+    },
+    {
+      "id": "cam2",
+      "text": "相机 2",
+      "kind": "io",
+      "col": 0,
+      "row": 2,
+      "group": "g_in",
+      "shape": "stadium"
+    },
+    {
+      "id": "cam3",
+      "text": "相机 3",
+      "kind": "io",
+      "col": 0,
+      "row": 3,
+      "group": "g_in",
+      "shape": "stadium"
+    },
+    {
+      "id": "des0",
+      "text": "解串器 0",
+      "kind": "io",
+      "col": 1,
+      "row": 0,
+      "group": "g_in",
+      "sub": "GMSL2"
+    },
+    {
+      "id": "des1",
+      "text": "解串器 1",
+      "kind": "io",
+      "col": 1,
+      "row": 1,
+      "group": "g_in",
+      "sub": "GMSL2"
+    },
+    {
+      "id": "des2",
+      "text": "解串器 2",
+      "kind": "io",
+      "col": 1,
+      "row": 2,
+      "group": "g_in",
+      "sub": "GMSL2"
+    },
+    {
+      "id": "des3",
+      "text": "解串器 3",
+      "kind": "io",
+      "col": 1,
+      "row": 3,
+      "group": "g_in",
+      "sub": "GMSL2"
+    },
+    {
+      "id": "fpga",
+      "text": "视觉处理 FPGA",
+      "kind": "core",
+      "col": 3,
+      "row": 1.5,
+      "group": "g_proc",
+      "sub": "MIPI ×4",
+      "w": 1.6,
+      "h": 1.3
+    },
+    {
+      "id": "ddr",
+      "text": "DDR4 缓存",
+      "kind": "memory",
+      "col": 5,
+      "row": 0,
+      "group": "g_mem",
+      "sub": "2 × 8 GB"
+    },
+    {
+      "id": "pll",
+      "text": "时钟发生器",
+      "kind": "clock",
+      "col": 5,
+      "row": 1,
+      "group": "g_mem",
+      "sub": "多路同源"
+    },
+    {
+      "id": "trig",
+      "text": "触发发生",
+      "kind": "io",
+      "col": 5,
+      "row": 2,
+      "group": "g_mem",
+      "shape": "stadium"
+    },
+    {
+      "id": "host",
+      "text": "主机接口 PCIe",
+      "kind": "io",
+      "col": 5,
+      "row": 3,
+      "group": "g_mem",
+      "sub": "Gen3 ×4"
+    },
+    {
+      "id": "pwr",
+      "text": "电源模块",
+      "kind": "power",
+      "col": 2,
+      "row": 5,
+      "group": "g_pwr",
+      "sub": "12 V → 多路"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cam0",
+      "to": "des0",
+      "kind": "data",
+      "label": "同轴"
+    },
+    {
+      "from": "cam1",
+      "to": "des1",
+      "kind": "data",
+      "label": "同轴"
+    },
+    {
+      "from": "cam2",
+      "to": "des2",
+      "kind": "data",
+      "label": "同轴"
+    },
+    {
+      "from": "cam3",
+      "to": "des3",
+      "kind": "data",
+      "label": "同轴"
+    },
+    {
+      "from": "des0",
+      "to": "fpga",
+      "kind": "bus",
+      "label": "MIPI"
+    },
+    {
+      "from": "des1",
+      "to": "fpga",
+      "kind": "bus",
+      "label": "MIPI"
+    },
+    {
+      "from": "des2",
+      "to": "fpga",
+      "kind": "bus",
+      "label": "MIPI"
+    },
+    {
+      "from": "des3",
+      "to": "fpga",
+      "kind": "bus",
+      "label": "MIPI"
+    },
+    {
+      "from": "pll",
+      "to": "fpga",
+      "kind": "clock",
+      "label": "参考时钟"
+    },
+    {
+      "from": "trig",
+      "to": "fpga",
+      "kind": "control",
+      "label": "触发"
+    },
+    {
+      "from": "fpga",
+      "to": "ddr",
+      "kind": "bus",
+      "label": "DDR4",
+      "arrow": "both"
+    },
+    {
+      "from": "fpga",
+      "to": "host",
+      "kind": "bus",
+      "label": "PCIe ×4",
+      "arrow": "both"
+    }
+  ],
+  "style": {
+    "gap_x": 0.3,
+    "gap_y": 0.14,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.45,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：四路相机经 GMSL2 解串为 MIPI 进入 FPGA；触发与时钟同源。"
+  ]
+}

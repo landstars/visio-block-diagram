@@ -1,0 +1,249 @@
+{
+  "title": "精密温控系统原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_in",
+      "title": "控制链路",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "g_th",
+      "title": "热循环",
+      "kind": "power",
+      "dashed": false,
+      "lane": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "g_sense",
+      "title": "温度采样",
+      "kind": "analog",
+      "dashed": true,
+      "lane": [
+        2.5,
+        3
+      ]
+    },
+    {
+      "id": "g_aux",
+      "title": "辅助与保护",
+      "kind": "io",
+      "dashed": true,
+      "lane": [
+        3.5,
+        3.5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "set",
+      "text": "设定值接口",
+      "kind": "io",
+      "col": 0,
+      "row": 1,
+      "group": "g_in",
+      "shape": "stadium"
+    },
+    {
+      "id": "pid",
+      "text": "PID 控制器",
+      "kind": "core",
+      "col": 1,
+      "row": 1,
+      "group": "g_in",
+      "sub": "数字补偿"
+    },
+    {
+      "id": "pwm",
+      "text": "PWM 驱动",
+      "kind": "core",
+      "col": 2,
+      "row": 1,
+      "group": "g_in"
+    },
+    {
+      "id": "tec",
+      "text": "半导体制冷片 TEC",
+      "kind": "power",
+      "col": 3,
+      "row": 1,
+      "group": "g_th",
+      "sub": "帕尔贴"
+    },
+    {
+      "id": "hx",
+      "text": "热交换腔",
+      "kind": "analog",
+      "col": 4,
+      "row": 1,
+      "group": "g_th"
+    },
+    {
+      "id": "obj",
+      "text": "被控对象",
+      "kind": "analog",
+      "col": 5,
+      "row": 1,
+      "group": "g_th",
+      "shape": "stadium"
+    },
+    {
+      "id": "ntc",
+      "text": "热敏电阻 NTC",
+      "kind": "analog",
+      "col": 5,
+      "row": 2.5,
+      "group": "g_sense"
+    },
+    {
+      "id": "adc",
+      "text": "24 位 ADC",
+      "kind": "analog",
+      "col": 4,
+      "row": 2.5,
+      "group": "g_sense",
+      "sub": "差分输入"
+    },
+    {
+      "id": "ref",
+      "text": "基准电压源",
+      "kind": "power",
+      "col": 3,
+      "row": 3,
+      "group": "g_sense"
+    },
+    {
+      "id": "fan",
+      "text": "散热风扇",
+      "kind": "io",
+      "col": 3,
+      "row": 3.5,
+      "group": "g_aux"
+    },
+    {
+      "id": "alarm",
+      "text": "超温报警",
+      "kind": "io",
+      "col": 1,
+      "row": 3.5,
+      "group": "g_aux"
+    },
+    {
+      "id": "mcu",
+      "text": "看门狗监控",
+      "kind": "io",
+      "col": 2,
+      "row": 3.5,
+      "group": "g_aux"
+    }
+  ],
+  "edges": [
+    {
+      "from": "set",
+      "to": "pid",
+      "kind": "data",
+      "label": "目标温度"
+    },
+    {
+      "from": "pid",
+      "to": "pwm",
+      "kind": "logic",
+      "label": "控制量"
+    },
+    {
+      "from": "pwm",
+      "to": "tec",
+      "kind": "power",
+      "label": "双向电流",
+      "arrow": "both"
+    },
+    {
+      "from": "tec",
+      "to": "hx",
+      "kind": "power",
+      "label": "制冷/加热"
+    },
+    {
+      "from": "hx",
+      "to": "obj",
+      "kind": "power",
+      "label": "热流"
+    },
+    {
+      "from": "obj",
+      "to": "ntc",
+      "kind": "analog",
+      "label": "温度"
+    },
+    {
+      "from": "ntc",
+      "to": "adc",
+      "kind": "analog",
+      "label": "mV"
+    },
+    {
+      "from": "adc",
+      "to": "pid",
+      "kind": "analog",
+      "label": "温度反馈"
+    },
+    {
+      "from": "ref",
+      "to": "adc",
+      "kind": "power",
+      "label": "基准"
+    },
+    {
+      "from": "pwm",
+      "to": "fan",
+      "kind": "logic",
+      "label": "风扇控制"
+    },
+    {
+      "from": "pid",
+      "to": "alarm",
+      "kind": "logic",
+      "label": "超温"
+    },
+    {
+      "from": "mcu",
+      "to": "pid",
+      "kind": "logic",
+      "label": "复位/监控"
+    }
+  ],
+  "style": {
+    "gap_x": 0.26,
+    "gap_y": 0.14,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.6,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：TEC 由 PWM 双向驱动，温度经 24 位 ADC 回读构成闭环。"
+  ]
+}

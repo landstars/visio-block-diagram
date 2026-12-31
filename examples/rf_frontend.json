@@ -1,0 +1,314 @@
+{
+  "title": "超外差射频收发前端原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_rx",
+      "title": "接收链路（下变频）",
+      "kind": "rf",
+      "dashed": true,
+      "lane": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "g_tx",
+      "title": "发射链路（上变频）",
+      "kind": "rf",
+      "dashed": true,
+      "lane": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "g_lo",
+      "title": "频率源与控制",
+      "kind": "clock",
+      "dashed": true,
+      "lane": [
+        4,
+        4
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ant",
+      "text": "天线",
+      "kind": "rf",
+      "col": 0,
+      "row": 1,
+      "group": "g_rx",
+      "shape": "stadium"
+    },
+    {
+      "id": "bpfa",
+      "text": "带通滤波",
+      "kind": "rf",
+      "col": 1,
+      "row": 1,
+      "group": "g_rx"
+    },
+    {
+      "id": "lna",
+      "text": "低噪放大 LNA",
+      "kind": "rf",
+      "col": 2,
+      "row": 1,
+      "group": "g_rx"
+    },
+    {
+      "id": "mix1",
+      "text": "混频器",
+      "kind": "rf",
+      "col": 3,
+      "row": 1,
+      "group": "g_rx"
+    },
+    {
+      "id": "if1",
+      "text": "中频滤波",
+      "kind": "rf",
+      "col": 4,
+      "row": 1,
+      "group": "g_rx"
+    },
+    {
+      "id": "ifamp",
+      "text": "中频放大",
+      "kind": "analog",
+      "col": 5,
+      "row": 1,
+      "group": "g_rx"
+    },
+    {
+      "id": "adc",
+      "text": "中频采样 ADC",
+      "kind": "analog",
+      "col": 6,
+      "row": 1,
+      "group": "g_rx",
+      "sub": "14 bit / 125 MSPS"
+    },
+    {
+      "id": "dac",
+      "text": "基带 DAC",
+      "kind": "analog",
+      "col": 6,
+      "row": 3,
+      "group": "g_tx",
+      "sub": "16 bit"
+    },
+    {
+      "id": "lpft",
+      "text": "低通滤波",
+      "kind": "analog",
+      "col": 5,
+      "row": 3,
+      "group": "g_tx"
+    },
+    {
+      "id": "mix2",
+      "text": "上变频混频",
+      "kind": "rf",
+      "col": 4,
+      "row": 3,
+      "group": "g_tx"
+    },
+    {
+      "id": "bpf2",
+      "text": "带通滤波",
+      "kind": "rf",
+      "col": 3,
+      "row": 3,
+      "group": "g_tx"
+    },
+    {
+      "id": "pa",
+      "text": "功率放大 PA",
+      "kind": "rf",
+      "col": 2,
+      "row": 3,
+      "group": "g_tx"
+    },
+    {
+      "id": "att",
+      "text": "衰减器",
+      "kind": "rf",
+      "col": 1,
+      "row": 3,
+      "group": "g_tx"
+    },
+    {
+      "id": "ant2",
+      "text": "天线接口",
+      "kind": "rf",
+      "col": 0,
+      "row": 3,
+      "group": "g_tx",
+      "shape": "stadium"
+    },
+    {
+      "id": "lo1",
+      "text": "本振 LO1",
+      "kind": "clock",
+      "col": 3,
+      "row": 4,
+      "group": "g_lo",
+      "sub": "PLL + VCO"
+    },
+    {
+      "id": "lo2",
+      "text": "本振 LO2",
+      "kind": "clock",
+      "col": 5,
+      "row": 4,
+      "group": "g_lo",
+      "sub": "PLL + VCO"
+    },
+    {
+      "id": "ref",
+      "text": "参考晶振",
+      "kind": "clock",
+      "col": 2,
+      "row": 4,
+      "group": "g_lo",
+      "sub": "10 MHz",
+      "shape": "stadium"
+    },
+    {
+      "id": "ctrl",
+      "text": "控制与寄存器",
+      "kind": "io",
+      "col": 6,
+      "row": 4,
+      "group": "g_lo"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ant",
+      "to": "bpfa",
+      "kind": "rf",
+      "label": "射频"
+    },
+    {
+      "from": "bpfa",
+      "to": "lna",
+      "kind": "rf"
+    },
+    {
+      "from": "lna",
+      "to": "mix1",
+      "kind": "rf"
+    },
+    {
+      "from": "mix1",
+      "to": "if1",
+      "kind": "rf",
+      "label": "中频"
+    },
+    {
+      "from": "if1",
+      "to": "ifamp",
+      "kind": "rf"
+    },
+    {
+      "from": "ifamp",
+      "to": "adc",
+      "kind": "analog",
+      "label": "IF"
+    },
+    {
+      "from": "dac",
+      "to": "lpft",
+      "kind": "analog",
+      "label": "I/Q"
+    },
+    {
+      "from": "lpft",
+      "to": "mix2",
+      "kind": "analog"
+    },
+    {
+      "from": "mix2",
+      "to": "bpf2",
+      "kind": "rf",
+      "label": "射频"
+    },
+    {
+      "from": "bpf2",
+      "to": "pa",
+      "kind": "rf"
+    },
+    {
+      "from": "pa",
+      "to": "att",
+      "kind": "rf"
+    },
+    {
+      "from": "att",
+      "to": "ant2",
+      "kind": "rf",
+      "label": "射频"
+    },
+    {
+      "from": "ref",
+      "to": "lo1",
+      "kind": "clock",
+      "label": "10 MHz"
+    },
+    {
+      "from": "ref",
+      "to": "lo2",
+      "kind": "clock",
+      "label": "10 MHz"
+    },
+    {
+      "from": "lo1",
+      "to": "mix1",
+      "kind": "clock",
+      "label": "本振"
+    },
+    {
+      "from": "lo2",
+      "to": "mix2",
+      "kind": "clock",
+      "label": "本振"
+    },
+    {
+      "from": "ctrl",
+      "to": "adc",
+      "kind": "control",
+      "label": "配置",
+      "arrow": "both"
+    }
+  ],
+  "style": {
+    "gap_x": 0.26,
+    "gap_y": 0.16,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.75,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：收发共用 10 MHz 参考晶振；本振由独立 PLL 合成。"
+  ]
+}

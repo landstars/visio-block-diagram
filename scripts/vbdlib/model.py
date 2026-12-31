@@ -6,7 +6,7 @@ spec 顶层字段：
   "title": "图题",                  # 可选，页面顶部居中
   "caption": "图 1  系统原理框图",     # 可选，页面底部居中
   "page": "A4L" | "A3L" | {"width": 11.69, "height": 8.27},
-  "palette": "apple-flat" | "mono" | "telecom",
+  "palette": "st-framework" | "apple-flat" | "mono" | "telecom",
   "direction": "LR" | "TB",         # 主方向，默认 LR
   "style": {"node_w": 1.55, "node_h": 0.62, "font": 9, ...},   # 可选覆盖
   "groups": [{"id": "ps", "title": "处理系统", "kind": "sub", "dashed": false}],
@@ -82,6 +82,11 @@ class EdgeSpec:
     label_side: str | None = None  # 标签方位约束：above | below（水平段上/下方）；不写=自动
     exit_at: float | str | None = None   # 显式出线端口：0~1 比例，或 "align"（对齐对端中心，使连线拉直）
     enter_at: float | str | None = None  # 显式入线端口：同上
+    # 端点落点（"node" 默认=器件边框；"group"=所属分组边框）：
+    # 工程图里"对外接口"类连线（如 SPI 隔离 → 主控 MCU）常从模块/分组的外框引出，
+    # 不必绕到器件小框边上——线更短、少拐弯、不穿越组内其他模块。
+    exit_on: str | None = None           # None/node | group
+    enter_on: str | None = None
     arrow_size: int | None = None  # 箭头大小（Visio 0~6，默认 2）
     data: dict = field(default_factory=dict)
 
@@ -100,6 +105,7 @@ class GroupSpec:
     layer: str = "group"
     col_span: tuple | None = None   # 预留
     span: dict | None = None        # 显式分组包围盒：{"cols":[c0,c1], "rows":[r0,r1]}（让分组与外框等宽/等高）
+    lane: tuple | None = None       # 分组行带：独占的行区间 (r0, r1)，成员的行只能落在其中（防分组框交叠）
     data: dict = field(default_factory=dict)
 
 
@@ -112,7 +118,7 @@ class Spec:
     auto_page: bool = True
     target_page: tuple | None = None      # (宽, 高) 英寸：定尺页面 + 内容等比适配
     fonts: dict = field(default_factory=dict)  # {"ascii": "...", "cjk": "..."}
-    palette: str = "apple-flat"
+    palette: str = "st-framework"
     direction: str = "LR"
     groups: list[GroupSpec] = field(default_factory=list)
     nodes: list[NodeSpec] = field(default_factory=list)
@@ -168,7 +174,7 @@ def parse_spec(data: dict) -> Spec:
         page_w=w, page_h=h, auto_page=auto,
         target_page=tp,
         fonts=dict(data.get("fonts", {}) or {}),
-        palette=str(data.get("palette", "apple-flat")),
+        palette=str(data.get("palette", "st-framework")),
         direction=str(data.get("direction", "LR")).upper(),
         notes=[str(x) for x in data.get("notes", []) or []],
         style=dict(data.get("style", {}) or {}),
@@ -184,11 +190,19 @@ def parse_spec(data: dict) -> Spec:
         if gid in ids:
             raise ValueError("group id 重复：%s" % gid)
         ids.add(gid)
+        _ln = g.get("lane")
+        if isinstance(_ln, (list, tuple)) and len(_ln) == 2:
+            _ln = (float(_ln[0]), float(_ln[1]))
+            if _ln[0] > _ln[1]:
+                raise ValueError("group %s 的 lane 需要 [r0,r1] 且 r0 ≤ r1：%s" % (gid, _ln))
+        else:
+            _ln = None
         sp.groups.append(GroupSpec(
             id=gid, title=str(g.get("title", "") or ""), kind=str(g.get("kind", "sub")),
             dashed=bool(g.get("dashed", False)), parent=g.get("parent"),
             layer=str(g.get("layer", "group")),
             span=(dict(g["span"]) if isinstance(g.get("span"), dict) else None),
+            lane=_ln,
             data=dict(g),
         ))
     gids = {g.id for g in sp.groups}
@@ -257,6 +271,7 @@ def parse_spec(data: dict) -> Spec:
             enter_at=((e["enter_at"] if isinstance(e["enter_at"], str) else float(e["enter_at"]))
                       if e.get("enter_at") is not None else None),
             arrow_size=int(e["arrow_size"]) if e.get("arrow_size") is not None else None,
+            exit_on=e.get("exit_on"), enter_on=e.get("enter_on"),
             data=dict(e),
         ))
     return sp

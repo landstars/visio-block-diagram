@@ -1,0 +1,360 @@
+{
+  "title": "多协议工业网关硬件框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_intf",
+      "title": "现场接口",
+      "kind": "rf",
+      "dashed": true,
+      "lane": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "g_core",
+      "title": "主控核心",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "g_mem",
+      "title": "存储与时钟",
+      "kind": "memory",
+      "dashed": true,
+      "lane": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "g_io",
+      "title": "本地 I/O",
+      "kind": "io",
+      "dashed": true,
+      "lane": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "g_pwr",
+      "title": "供电",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        0,
+        3
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "wifi",
+      "text": "Wi-Fi 模块",
+      "kind": "rf",
+      "col": 0,
+      "row": 0,
+      "group": "g_intf"
+    },
+    {
+      "id": "prot_eth",
+      "text": "防雷浪涌保护",
+      "kind": "power",
+      "col": 0,
+      "row": 1.0,
+      "group": "g_intf"
+    },
+    {
+      "id": "eth",
+      "text": "以太网 PHY",
+      "kind": "io",
+      "col": 1,
+      "row": 1.0,
+      "group": "g_intf"
+    },
+    {
+      "id": "rs485",
+      "text": "RS-485 接口",
+      "kind": "io",
+      "col": 0,
+      "row": 2,
+      "group": "g_intf"
+    },
+    {
+      "id": "can",
+      "text": "CAN 收发器",
+      "kind": "io",
+      "col": 0,
+      "row": 3,
+      "group": "g_intf"
+    },
+    {
+      "id": "lora",
+      "text": "LoRa 模块",
+      "kind": "rf",
+      "col": 0,
+      "row": 4,
+      "group": "g_intf"
+    },
+    {
+      "id": "usb",
+      "text": "USB Host",
+      "kind": "io",
+      "col": 0,
+      "row": 5,
+      "group": "g_intf"
+    },
+    {
+      "id": "rs232",
+      "text": "RS-232 接口",
+      "kind": "io",
+      "col": 0,
+      "row": 6,
+      "group": "g_intf"
+    },
+    {
+      "id": "mcu",
+      "text": "主控 MCU",
+      "kind": "core",
+      "col": 2,
+      "row": 2.5,
+      "group": "g_core",
+      "sub": "Cortex-M7",
+      "w": 1.35,
+      "h": 2.2
+    },
+    {
+      "id": "sram",
+      "text": "外部 SRAM",
+      "kind": "memory",
+      "col": 4,
+      "row": 0,
+      "group": "g_mem"
+    },
+    {
+      "id": "flash",
+      "text": "QSPI Flash",
+      "kind": "memory",
+      "col": 4,
+      "row": 1,
+      "group": "g_mem"
+    },
+    {
+      "id": "rtc",
+      "text": "RTC 时钟",
+      "kind": "clock",
+      "col": 4,
+      "row": 2,
+      "group": "g_mem",
+      "shape": "stadium"
+    },
+    {
+      "id": "eeprom",
+      "text": "参数 EEPROM",
+      "kind": "memory",
+      "col": 4,
+      "row": 3,
+      "group": "g_mem"
+    },
+    {
+      "id": "led",
+      "text": "状态指示",
+      "kind": "io",
+      "col": 4,
+      "row": 4,
+      "group": "g_io",
+      "shape": "stadium"
+    },
+    {
+      "id": "btn",
+      "text": "按键输入",
+      "kind": "io",
+      "col": 4,
+      "row": 5,
+      "group": "g_io"
+    },
+    {
+      "id": "pwr",
+      "text": "DC 24 V 输入",
+      "kind": "power",
+      "col": 6,
+      "row": 0,
+      "group": "g_pwr",
+      "shape": "stadium"
+    },
+    {
+      "id": "dcdc",
+      "text": "DC-DC 降压",
+      "kind": "power",
+      "col": 6,
+      "row": 1,
+      "group": "g_pwr",
+      "sub": "24 V → 3.3 / 5"
+    },
+    {
+      "id": "ldo",
+      "text": "LDO 稳压",
+      "kind": "power",
+      "col": 6,
+      "row": 2,
+      "group": "g_pwr",
+      "sub": "3.3 → 1.8"
+    },
+    {
+      "id": "watch",
+      "text": "看门狗复位",
+      "kind": "logic",
+      "col": 6,
+      "row": 3,
+      "group": "g_pwr"
+    }
+  ],
+  "edges": [
+    {
+      "from": "wifi",
+      "to": "mcu",
+      "kind": "bus",
+      "label": "SDIO",
+      "arrow": "both"
+    },
+    {
+      "from": "eth",
+      "to": "mcu",
+      "kind": "bus",
+      "label": "RMII",
+      "arrow": "both"
+    },
+    {
+      "from": "rs485",
+      "to": "mcu",
+      "kind": "data",
+      "label": "UART",
+      "arrow": "both"
+    },
+    {
+      "from": "can",
+      "to": "mcu",
+      "kind": "data",
+      "label": "CAN FD",
+      "arrow": "both"
+    },
+    {
+      "from": "lora",
+      "to": "mcu",
+      "kind": "bus",
+      "label": "SPI",
+      "arrow": "both"
+    },
+    {
+      "from": "usb",
+      "to": "mcu",
+      "kind": "bus",
+      "label": "USB-OTG",
+      "arrow": "both"
+    },
+    {
+      "from": "rs232",
+      "to": "mcu",
+      "kind": "data",
+      "label": "UART",
+      "arrow": "both"
+    },
+    {
+      "from": "mcu",
+      "to": "sram",
+      "kind": "bus",
+      "label": "FSMC",
+      "arrow": "both"
+    },
+    {
+      "from": "mcu",
+      "to": "flash",
+      "kind": "bus",
+      "label": "QSPI",
+      "arrow": "both"
+    },
+    {
+      "from": "mcu",
+      "to": "rtc",
+      "kind": "data",
+      "label": "I2C",
+      "arrow": "both"
+    },
+    {
+      "from": "mcu",
+      "to": "eeprom",
+      "kind": "data",
+      "label": "I2C",
+      "arrow": "both"
+    },
+    {
+      "from": "mcu",
+      "to": "led",
+      "kind": "control",
+      "label": "GPIO"
+    },
+    {
+      "from": "mcu",
+      "to": "btn",
+      "kind": "control",
+      "label": "GPIO"
+    },
+    {
+      "from": "pwr",
+      "to": "dcdc",
+      "kind": "power",
+      "label": "24 V"
+    },
+    {
+      "from": "dcdc",
+      "to": "ldo",
+      "kind": "power",
+      "label": "3.3 V"
+    },
+    {
+      "from": "prot_eth",
+      "to": "eth",
+      "kind": "power",
+      "label": "防护"
+    },
+    {
+      "from": "watch",
+      "to": "mcu",
+      "kind": "control",
+      "label": "复位",
+      "exit": "left",
+      "enter": "right"
+    }
+  ],
+  "style": {
+    "gap_x": 0.26,
+    "gap_y": 0.12,
+    "group_pad": 0.07,
+    "group_title_h": 0.15,
+    "pad_x": 0.11,
+    "pad_y": 0.04,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.55,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：现场接口经独立收发器与浪涌保护接入主控；供电为 24 V → 5/3.3/1.8 V 多级变换。"
+  ]
+}

@@ -14,7 +14,7 @@
 草稿格式（Markdown，三张表 + 可选头信息）：
 
     ---
-    title: 采集回放卡系统组成框图
+    title: 数据处理卡系统组成框图
     target_page: A4L
     ---
 
@@ -33,7 +33,7 @@
     ## 分组
     | id | 标题 | 类型 | 虚线 | 父分组 | 包含 | 备注 |
     |---|---|---|---|---|---|---|
-    | g_card | 采集回放卡 X1 | logic | 否 | | 全部 | |
+    | g_card | 数据处理卡 X1 | logic | 否 | | 全部 | |
     | g_rx | 射频接收（下变频） | rf | 是 | g_card | | |
 
     ## 注释
@@ -44,7 +44,7 @@
 字段说明：
   * 方框 `类型`：语义色 `core/analog/rf/power/clock/memory/io/logic/accent/sub/bus/ground`，
     可加形态后缀 `:stadium|circle|diamond|hexagon|cylinder|rounded|container|block_arrow`；
-    `container` 在 `备注` 里写 `分区: 采集数据组帧 | 回放数据获取分发`；
+    `container` 在 `备注` 里写 `分区: 数据组帧 | 数据读取分发`；
     `block_arrow` 在 `备注` 里写 `连接: g_card<->g_srv`（竖向宽连接线，自动落在两框之间）。
   * 连线 `方向`：`->` 单向（默认）、`<->` 双向、`--` 无箭头；
     `备注` 可写 `主线`(bus:true)、`出:right`、`入:left`、`对齐`(align)、`下`/`上`(标签方位)、
@@ -232,7 +232,7 @@ def draft_to_spec(text: str) -> tuple[dict, list[dict]]:
         "title": meta.get("title", ""),
         "page": "auto",
         "target_page": meta.get("target_page", "A4L"),
-        "palette": meta.get("palette", "apple-flat"),
+        "palette": meta.get("palette", "st-framework"),
         "direction": meta.get("direction", "LR"),
         "legend": meta.get("legend", "true").lower() not in ("false", "0", "no", "否"),
         "notes": [n.get("文本", "") for n in notes if n.get("文本")],
@@ -266,6 +266,9 @@ def draft_to_spec(text: str) -> tuple[dict, list[dict]]:
             gs.setdefault("span", {})["cols"] = [int(m.group(1)), int(m.group(2))]
         for m in re.finditer(r"跨行\s*[:：]\s*([0-9.]+)\s*-\s*([0-9.]+)", remg):
             gs.setdefault("span", {})["rows"] = [float(m.group(1)), float(m.group(2))]
+        # 行带（lane）：分组独占的行区间，用来防止多分组竖直方向互相侵占（E11）
+        for m in re.finditer(r"行带\s*[:：]\s*([0-9.]+)\s*-\s*([0-9.]+)", remg):
+            gs["lane"] = [float(m.group(1)), float(m.group(2))]
         inc = (g.get("包含") or g.get("children") or "").strip()
         if inc:
             if inc in ("全部", "all", "*"):

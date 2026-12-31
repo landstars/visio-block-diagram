@@ -23,6 +23,7 @@ git clone https://github.com/landstars/visio-block-diagram.git <宿主 skills �
 python scripts/blockdiagram.py --check
 
 # 推荐流程：先写 MD 草稿（结构层）→ 草稿体检 → 渲染
+python scripts/complexity.py examples/capture_card.json                  # 复杂度评估（低/中/高）
 python scripts/draft_check.py examples/drafts/capture_card.md              # D1–D9 结构体检
 python scripts/draft_check.py examples/drafts/capture_card.md --render out/capture_card --preview --svg
 
@@ -39,13 +40,15 @@ python scripts/check_vsdx.py out/soc_board.vsdx
 
 ```
 SKILL.md                    技能说明（触发条件、流程、硬规则、体检表）
+references/complexity-workflow.md  复杂度评估与低/中/高三档标准流程
 references/draft-format.md  MD 草稿格式（方框/连线/分组/包含关系 + D1–D9 草稿体检）
 references/spec-schema.md   spec JSON 全字段
 references/style-guide.md   配图风格调研结论（ADI/TI/Xilinx/ST/华为 + 工程制图惯例）
 references/design-patterns.md  整机/板卡/模块三类框图设计范式
-examples/                   可直接运行的示例（9 个：板卡/整机/电源树/信号链/相机板/伺服/电池/时钟树/采集回放卡）
+examples/                   可直接运行的示例（30 个：整机/板卡/模块三级 + 电源树/时钟树/信号链 + 高复杂度综合图）
 examples/drafts/            MD 草稿示例（capture_card.md 覆盖容器分区/宽箭头/包含关系/端口备注）
-templates/                  与 examples 同构的空白模板
+templates/                  与 examples 同构的空白模板（9 个基础图型）
+scripts/complexity.py       复杂度评估（低/中/高 → 对应标准流程与令牌档位）
 scripts/draft_check.py      MD 草稿检查器（元素/连线/包含关系统计 + 结构体检 + 导出 spec / 渲染）
 scripts/blockdiagram.py     命令行入口（--doc 读 Word 页面字体 / --embed png|ole 插入 / --insert）
 scripts/docx_profile.py     读 Word 文档的页面尺寸、横竖版与中英文字体
@@ -63,6 +66,16 @@ scripts/vbdlib/             引擎（style/text/geom/model/layout/route/vsdx/svg
 | 宋体 + Times New Roman（可用 spec.fonts 覆盖）、文字居中 | `vbdlib/style.py`（每次 layout 复位）；`vbdlib/vsdx.py`（Font/AsianFont、HorzAlign=1、VerticalAlign=1） |
 | 扁平化配色 | `vbdlib/style.py`：白底 + 浅填充 + 中饱和描边，无渐变无阴影 |
 | 每条连线一次成型（单一多段线） | `vbdlib/vsdx.py::polyline`（单 Shape，MoveTo/LineTo 多行） |
+| 供电模块在原理框图中作为孤立对象（不画供电线） | 写 spec 时不画「power 节点 → 非 power 节点」的 `kind:power` 边；电源分配由电源树框图表达 |
+| 核心处理器枢纽放大、同缝并行线分车道 | `vbdlib/layout.py`（core 度≥4 保底 0.95×1.35in、列缝按并行线数加宽）、`vbdlib/route.py`（多车道 + `canon_x`/`vcanon_y` 车道指派） |
+| 可从模块（分组）边框引出连线 | 边写 `exit_on:"group"` / `enter_on:"group"`（配 `exit_at:"align"` 对齐对端端口）；`style.col_gap` 给隔离带留缝宽 |
+
+## 版本
+
+- `1.2.0`（2026-12-31）：多车道并行布线 + 车道指派（`canon_x`/`vcanon_y`）、列缝按并行线数加宽、
+  核心处理器枢纽保底放大、微调三重边界约束、分组标题带/标签带几何修复、标签网格兜底、
+  供电模块孤立（不画供电线）、`exit_on/enter_on:"group"` 从分组边框出线、`col_gap` 隔离带、
+  分组标题避让正对竖线；示例扩到 30 个（`out/` 可随时重渲染，不入库）。
 
 ## 已知限制
 

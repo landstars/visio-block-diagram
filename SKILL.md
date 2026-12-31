@@ -1,7 +1,7 @@
 ---
 name: visio-block-diagram
 description: "工程框图绘制：把整机/设备、板卡、电路模块的连接关系画成 Visio .vsdx 原生框图。适用于整机系统原理框图、设备内模块连接图、板卡内电路模块连接图、电源树、时钟树、信号链框图。当用户说「画一张系统框图」「画板卡原理框图」「画整机框图」「画模块连接关系图」「用 Visio 画框图」「出 .vsdx 框图」「画电源树/时钟树」时触发。输出扁平化、宋体+Times New Roman、连线横平竖直不交叉的工程图风格（参考 ADI/TI/Xilinx/ST/华为 datasheet 与 IEEE/IEC 工程制图惯例）。支持先写 MD 草稿做元素/连线/包含关系统计与布线评估再转 Visio。不用于流程图、时序图、网络拓扑、思维导图。"
-version: 1.1.0
+version: 1.2.0
 display_name: 工程框图绘制（Visio）
 display_name_en: Engineering Block Diagram (Visio)
 license: MIT
@@ -50,6 +50,18 @@ python scripts/blockdiagram.py --check
 
    一句话版：「**PNG 是拍张照片贴进去**——稳、快、到处都长一样，但改不了；
    **OLE 是把 Visio 源文件塞进去**——双击能改，但文件大、换台没 Visio 的电脑只能看。」
+2.5. **先评估复杂度，选标准流程**（`scripts/complexity.py`，详见 `references/complexity-workflow.md`）：
+   ```bash
+   python scripts/complexity.py examples/xxx.json           # 详细：score + 档位 + 推荐流程
+   python scripts/complexity.py examples/xxx.json --brief   # 一行结论
+   ```
+   - **低**（<21）：直出，默认令牌，交叉 ≤1 可接受，不需要 lane。
+   - **中**（21~32）：显式 `col/row` + 紧凑令牌 + **每个并行分组给 `lane:[r0,r1]` 独占行带**；交叉 ≤2。
+   - **高**（≥32）：先判是否拆图 → 全部分组给 lane + `span` 汇流条 + `exit/enter/align` +
+     极紧令牌 + 看图 2 轮；交叉 ≤3 且可区分，**E2 共线重叠 / E11 分组交叠 必须 0**。
+   - **交叉口径**：不是「绝对不能交叉」，是「尽量不交叉且可区分」——ST 框图本身就有交叉；
+     红线是**共线重叠（E2）、分组交叠（E11）、方框重叠（E5）**，这三项必须 0。
+
 3. **先写 MD 草稿（结构层，零几何成本）——结构问题在这里清零**：
    在 `examples/drafts/<名>.md` 写三张表（**方框 / 连线 / 分组**）+ 注释。草稿只写"有哪些框、
    谁连谁、谁包含谁"，不写坐标样式。用 `draft_check.py` 检查（**元素统计 + 连接线统计 + 布局线索 + 包含关系**）：
@@ -107,7 +119,7 @@ python scripts/blockdiagram.py --check
 |---|---|
 | 1 三类框图 | 节点/分组/连线模型通用；整机、板卡、模块级只是粒度不同，见 `references/design-patterns.md` |
 | 2 布局从左到右、从上到下、从小到大 | 列 = 阶段（左→右），行 = 通道（上→下）；列宽由列内最宽节点决定；同列冲突自动顺排；未指定时拓扑分层 + 重心法降交叉 |
-| 3 扁平化配色 | `apple-flat` 调色板：白底 + 低饱和浅填充 + 中饱和描边，无渐变无立体；语义色区分 处理器/模拟/射频/电源/时钟/存储/接口 |
+| 3 扁平化配色 | `apple-flat` 调色板（默认）：白底 + 低饱和浅填充 + 中饱和描边，无渐变无立体；另备 `st-framework`（ST datasheet 风格：浅蓝灰处理器 + 浅绿模拟/射频 + 灰蓝总线矩阵 + 暖黄存储 + 灰蓝连线 + 组框纯白底）、`telecom`、`mono`；语义色区分 处理器/模拟/射频/电源/时钟/存储/接口 |
 | 3 连线横平竖直、不交叉、不绕远、一次成型 | 候选路径：0 折直线 → L 形 → Z 形 → 绕行；代价 = 长度 + 拐点惩罚 + 交叉惩罚 + 共线重叠惩罚 + 逆主方向惩罚 + 穿框硬罚；**每条边一个 Polyline 形状**（不是多条线拼接） |
 | 4 方向与信号名 | 每条边有 `arrow`（end/both/none）与 `label`；标签是**纯文字（无边框无底色）**，自动选不压框、不叠字、不压连线/箭头/折点的位置 |
 | 5 从边框中心出线、等间距、对称 | 端口分配：单端口居中于边；多端口按对端中心排序、**等间距、关于边框中心对称**（体检 E8/E9 复核） |
@@ -134,6 +146,21 @@ python scripts/blockdiagram.py --check
 | 插入页面可读性 | spec 加 `"target_page":"A4L"`（或 `"A4P"`/`"A3L"`/`{"width":..,"height":..}`）：**不改图的实际尺寸**，只按该页版心算等比缩放后的有效字号；`<6.5pt` 告警。`page` 仍是 `"auto"` 自适应尺寸 |
 | Word 文档傻瓜化 | `--doc 他的文档.docx`：自动读该文档的页面（A4L/A4P/自定义）与中英文字体（含中文名归一：宋体→SimSun）；`scripts/docx_profile.py` 可单独跑 |
 | 插 Word 两种方式 | `--embed png`（300dpi 位图贴文末，默认；`scripts/docx_insert.py` 用 python-docx）/ `--embed ole`（Word COM 把 .vsdx 作为 `Visio.Drawing.15` 对象嵌入，带缩略图、双击可编辑）；配 `--insert 报告.docx` 一步插到位 |
+
+### 3.1.1 布线质量与可读性硬约束（2026-12-31 修订 18）
+
+| 约束 | 引擎实现 |
+|---|---|
+| 供电模块在原理框图中作为孤立对象 | 原理框图**不画「供电」线**（`kind=power` 的电源节点 → 非电源节点的边直接不画，电源分配由专门的**电源树**框图表达）；电源节点之间的电源链、控制/信号线、基准/防护/热流/驱动输出照常画。生成 spec 时即按此口径写边，不要事后删线 |
+| 核心处理器（FPGA/MCU/DSP）枢纽保底放大 | `kind:"core"` 且**度 ≥ 4**（枢纽）时，框高保底 `0.95in`、宽保底 `1.35in`（只放大不缩小，显式 `w/h` 也抬到下限）；度 1~3 的小块不放大，避免撑散整图。连线主要汇向核心，放大后端口不挤 |
+| 同一列缝多根并行线各占车道 | 列缝按「同缝并行折返线数」自动加宽（`≥3` 根时 `min(0.95, 2*0.26+(cnt-1)*0.14)/0.88`）；宽缝里按 0.14in 铺多条竖向车道；同缝并行线按**对端 y 顺序**指派车道（`canon_x`，偏道 +2.0 罚）；top/bottom 同侧扇出 ≥3 条按目标 y 排序给中段横线档位（`vcanon_y`） |
+| 能 Z 就 Z、不绕远 | Z 形中心对称惩罚封顶 `ZCENTER_CAP=0.55`（略小于 2×拐点代价），避免 4 折绕行胜过 2 折 Z |
+| 标签不骑组框线、不压节点 | 标签框口径与渲染一致（`w=文字宽+0.10`、`h=行高+0.04`）；`group_pad` 下限按 `edge_size` 推出并封顶 `0.16`；候选全撞时在路径包围盒 ±0.85in 内按 0.04in 网格兜底找干净位 |
+| 文字/框/线互不重叠 | 微调护栏：上移不得越出分组框、不得压到组标题文字；成员框与组框线/标题带/兄弟节点保持净空 |
+| 从模块（分组）边框引出连线 | 边可写 `exit_on:"group"` / `enter_on:"group"`：端点落在**所属分组边框**上（工程图惯例：对外接口线常从模块外框引出，线更短、少拐弯、不穿组内其他模块）；常配 `exit_at:"align"` 让组框出线对齐对端端口成 0 折直线 |
+| 分组标题让开正对竖线 | 同一条边两端端口同 x、top↔bottom 且跨组标题带时，该 x 计入标题占位（`vx`），标题自动移到不压线的位置（否则线只能绕 4 折） |
+| 隔离带留呼吸空间 | `style.col_gap: {"2": 0.72}` 按列缝下标给最小缝宽（夹在两组之间的隔离器件/双向箭头 + 标签不挤） |
+| 分组标题带几何 | 标题高 `max(0.15, size/72*1.55)`、顶距 `gb.y+0.025`；`_apply_scale` 同步缩放 `pad_x/pad_y/group_pad/group_title_h` |
 
 ### 3.2 插入 A4 的可读性：紧凑令牌档位
 
@@ -187,11 +214,11 @@ python scripts/blockdiagram.py --check
 ```
 
 完整字段（含 `shape`、`dashed`、`exit/enter`、`style`、`notes`）见 `references/spec-schema.md`。
-可直接复制的图型模板在 `examples/`（9 个，覆盖 4 类板卡 + 4 类整机/树形 + 1 个综合系统图）：
+可直接复制的图型模板在 `examples/`（**30 个**，覆盖整机/板卡/模块三级 + 电源树/时钟树/信号链 + 5 张高复杂度综合图；`templates/` 里是与其中 9 个同构的空白骨架）：
 
 | 文件 | 类型 | 看点 |
 |---|---|---|
-| `soc_board.json` | 数据采集处理板卡 | 整板大边框 + 3 分组 + 电源/时钟竖直接入 |
+| `soc_board.json` | 数据处理板卡 | 整板大边框 + 3 分组 + 电源/时钟竖直接入 |
 | `system_block.json` | 通信终端整机 | 射频/基带/供电三域 + 整机边框 |
 | `power_tree.json` | 电源树 | 1→4 分支等间距出线 |
 | `signal_chain.json` | AFE 信号链（模块级） | 标签无边框、反馈回路、基准/时钟下接 |
@@ -199,7 +226,18 @@ python scripts/blockdiagram.py --check
 | `servo_drive.json` | 伺服驱动器整机 | 整流—母线—逆变功率链 + 控制单元分组 + 多路反馈 |
 | `bms_board.json` | BMS 电池管理板 | 电芯采样/均衡模拟域 + SPI 隔离 + CAN |
 | `clock_tree.json` | FPGA 时钟树 | 1→4 时钟分配 + 可选备份晶振（虚线） |
-| `capture_card.json` | 采集回放卡 + 服务器（综合） | `container` 双分区、`block_arrow` 竖向宽连接线、分组等宽、`exit_at/enter_at` 对齐、`label_side` 方位 |
+| `capture_card.json` | 数据处理卡 + 服务器（综合） | `container` 双分区、`block_arrow` 竖向宽连接线、分组等宽、`exit_at/enter_at` 对齐、`label_side` 方位 |
+
+其余 21 个示例按复杂度分档（`complexity.py` 实测；新 20 张按 5:10:5 选型，另 `st_datacard` 为高复杂度大卡）：
+- **高**：`mcu_bus_matrix`（总线矩阵）、`iot_gateway`（工业网关）、`fpga_transceiver`（FPGA 收发器板）、`soc_media`（SoC 媒体板）、`servo_drive_unit`（伺服驱动器整机）、`st_datacard`（大卡+服务器）
+- **中**：`data_converter_card`、`power_tree2`、`radio_unit`、`eth_switch`、`memory_subsys`、`clock_tree2`、`auto_domain`、`sat_transceiver`、`data_acq_card`、`rf_frontend`
+- **低**：`bms_board2`、`vision_board`、`secure_mcu`、`thermal_control`、`pv_inverter`
+
+**新增/修改示例时的自查顺序**（本轮复盘沉淀）：
+1. `python scripts/complexity.py examples/x.json --brief` 定档；
+2. `python scripts/draft_check.py`（若写 MD 草稿）或直接 `blockdiagram.py`；
+3. 看体检：`errors=0`；`E1` 交叉可接受但要能区分；`E2/E5/E11` 必须 0；
+4. 看图：①文字/框/线互不重叠 ②0~2 折为主、无多余拐弯 ③核心处理器框够大不挤 ④供电线不画 ⑤标签不骑组框线。
 
 MD 草稿示例在 `examples/drafts/`（`capture_card.md` 覆盖全部草稿语法：容器分区、宽箭头、包含关系、端口备注），可直接当草稿模板复制。
 

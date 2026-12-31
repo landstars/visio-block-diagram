@@ -1,0 +1,288 @@
+{
+  "title": "四通道数据采集卡原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_in",
+      "title": "模拟输入前端",
+      "kind": "analog",
+      "dashed": true,
+      "lane": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "g_conv",
+      "title": "转换核心",
+      "kind": "analog",
+      "dashed": false,
+      "lane": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "g_dig",
+      "title": "数字接口",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        1,
+        3.5
+      ]
+    },
+    {
+      "id": "g_clk",
+      "title": "时钟",
+      "kind": "clock",
+      "dashed": true,
+      "lane": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "g_pwr",
+      "title": "电源",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        4,
+        4
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ch0",
+      "text": "通道 0 输入",
+      "kind": "analog",
+      "col": 0,
+      "row": 0,
+      "group": "g_in",
+      "shape": "stadium"
+    },
+    {
+      "id": "ch1",
+      "text": "通道 1 输入",
+      "kind": "analog",
+      "col": 0,
+      "row": 1,
+      "group": "g_in",
+      "shape": "stadium"
+    },
+    {
+      "id": "ch2",
+      "text": "通道 2 输入",
+      "kind": "analog",
+      "col": 0,
+      "row": 2,
+      "group": "g_in",
+      "shape": "stadium"
+    },
+    {
+      "id": "ch3",
+      "text": "通道 3 输入",
+      "kind": "analog",
+      "col": 0,
+      "row": 3,
+      "group": "g_in",
+      "shape": "stadium"
+    },
+    {
+      "id": "af0",
+      "text": "模拟前端 0",
+      "kind": "analog",
+      "col": 1,
+      "row": 0,
+      "group": "g_in"
+    },
+    {
+      "id": "af1",
+      "text": "模拟前端 1",
+      "kind": "analog",
+      "col": 1,
+      "row": 1,
+      "group": "g_in"
+    },
+    {
+      "id": "af2",
+      "text": "模拟前端 2",
+      "kind": "analog",
+      "col": 1,
+      "row": 2,
+      "group": "g_in"
+    },
+    {
+      "id": "af3",
+      "text": "模拟前端 3",
+      "kind": "analog",
+      "col": 1,
+      "row": 3,
+      "group": "g_in"
+    },
+    {
+      "id": "adc",
+      "text": "Σ-Δ ADC 阵列",
+      "kind": "analog",
+      "col": 3,
+      "row": 1.5,
+      "group": "g_conv",
+      "sub": "4 × 24 bit",
+      "w": 1.4,
+      "h": 1.0
+    },
+    {
+      "id": "mcu",
+      "text": "数据接口 MCU",
+      "kind": "core",
+      "col": 5,
+      "row": 1.5,
+      "group": "g_dig",
+      "sub": "SPI / USB",
+      "w": 1.35,
+      "h": 0.7
+    },
+    {
+      "id": "ref",
+      "text": "基准源",
+      "kind": "power",
+      "col": 3,
+      "row": 3,
+      "group": "g_conv"
+    },
+    {
+      "id": "clk",
+      "text": "时钟源",
+      "kind": "clock",
+      "col": 3,
+      "row": 4,
+      "group": "g_clk"
+    },
+    {
+      "id": "gpio",
+      "text": "数字 I/O 控制",
+      "kind": "io",
+      "col": 5,
+      "row": 3.5,
+      "group": "g_dig"
+    },
+    {
+      "id": "pwr",
+      "text": "电源滤波",
+      "kind": "power",
+      "col": 1,
+      "row": 4,
+      "group": "g_pwr"
+    },
+    {
+      "id": "iso",
+      "text": "数字隔离",
+      "kind": "logic",
+      "col": 5,
+      "row": 4,
+      "group": "g_dig"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ch0",
+      "to": "af0",
+      "kind": "analog",
+      "label": "AIN0"
+    },
+    {
+      "from": "ch1",
+      "to": "af1",
+      "kind": "analog",
+      "label": "AIN1"
+    },
+    {
+      "from": "ch2",
+      "to": "af2",
+      "kind": "analog",
+      "label": "AIN2"
+    },
+    {
+      "from": "ch3",
+      "to": "af3",
+      "kind": "analog",
+      "label": "AIN3"
+    },
+    {
+      "from": "af0",
+      "to": "adc",
+      "kind": "analog",
+      "label": "差分"
+    },
+    {
+      "from": "af1",
+      "to": "adc",
+      "kind": "analog",
+      "label": "差分"
+    },
+    {
+      "from": "af2",
+      "to": "adc",
+      "kind": "analog",
+      "label": "差分"
+    },
+    {
+      "from": "af3",
+      "to": "adc",
+      "kind": "analog",
+      "label": "差分"
+    },
+    {
+      "from": "adc",
+      "to": "mcu",
+      "kind": "bus",
+      "label": "SPI",
+      "arrow": "both"
+    },
+    {
+      "from": "ref",
+      "to": "adc",
+      "kind": "power",
+      "label": "基准"
+    },
+    {
+      "from": "clk",
+      "to": "adc",
+      "kind": "clock",
+      "label": "时钟"
+    },
+    {
+      "from": "mcu",
+      "to": "gpio",
+      "kind": "logic",
+      "label": "控制"
+    }
+  ],
+  "style": {
+    "gap_x": 0.28,
+    "gap_y": 0.13,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.5,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：四路差分输入经模拟前端进入 Σ-Δ ADC 阵列，由 MCU 经 SPI 汇总输出。"
+  ]
+}

@@ -2,7 +2,7 @@
   "title": "某型通信终端整机系统原理框图",
   "caption": "图 1  整机系统原理框图（系统级）",
   "page": "auto",
-  "palette": "apple-flat",
+  "palette": "st-framework",
   "direction": "LR",
   "legend": true,
   "notes": [
@@ -178,14 +178,6 @@
       "to": "trx",
       "label": "参考时钟",
       "kind": "clock",
-      "exit": "top",
-      "enter": "bottom"
-    },
-    {
-      "from": "pwr",
-      "to": "fpga",
-      "label": "多路电源",
-      "kind": "power",
       "exit": "top",
       "enter": "bottom"
     }

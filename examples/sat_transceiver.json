@@ -1,0 +1,291 @@
+{
+  "title": "卫星通信收发信机原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_rf",
+      "title": "接收链路",
+      "kind": "rf",
+      "dashed": true,
+      "lane": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "g_tx",
+      "title": "发射链路",
+      "kind": "rf",
+      "dashed": true,
+      "lane": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "g_bb",
+      "title": "基带处理",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "g_clk",
+      "title": "频率源",
+      "kind": "clock",
+      "dashed": true,
+      "lane": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "g_io",
+      "title": "对外接口与供电",
+      "kind": "io",
+      "dashed": true,
+      "lane": [
+        5,
+        5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ant",
+      "text": "天线",
+      "kind": "rf",
+      "col": 0,
+      "row": 1,
+      "group": "g_rf",
+      "shape": "stadium"
+    },
+    {
+      "id": "dip",
+      "text": "双工器",
+      "kind": "rf",
+      "col": 1,
+      "row": 1,
+      "group": "g_rf"
+    },
+    {
+      "id": "lna",
+      "text": "低噪放大器",
+      "kind": "rf",
+      "col": 2,
+      "row": 1,
+      "group": "g_rf"
+    },
+    {
+      "id": "dnc",
+      "text": "下变频",
+      "kind": "rf",
+      "col": 3,
+      "row": 1,
+      "group": "g_rf"
+    },
+    {
+      "id": "adc",
+      "text": "中频 ADC",
+      "kind": "analog",
+      "col": 4,
+      "row": 1,
+      "group": "g_rf",
+      "sub": "14 bit"
+    },
+    {
+      "id": "mod",
+      "text": "调制解调",
+      "kind": "core",
+      "col": 5,
+      "row": 1,
+      "group": "g_bb",
+      "sub": "FPGA"
+    },
+    {
+      "id": "dac",
+      "text": "中频 DAC",
+      "kind": "analog",
+      "col": 4,
+      "row": 3,
+      "group": "g_tx",
+      "sub": "16 bit"
+    },
+    {
+      "id": "upc",
+      "text": "上变频",
+      "kind": "rf",
+      "col": 3,
+      "row": 3,
+      "group": "g_tx"
+    },
+    {
+      "id": "hpa",
+      "text": "高功放 HPA",
+      "kind": "rf",
+      "col": 2,
+      "row": 3,
+      "group": "g_tx"
+    },
+    {
+      "id": "bpf",
+      "text": "带通滤波",
+      "kind": "rf",
+      "col": 1,
+      "row": 3,
+      "group": "g_tx"
+    },
+    {
+      "id": "lo",
+      "text": "频率综合器",
+      "kind": "clock",
+      "col": 3,
+      "row": 4,
+      "group": "g_clk",
+      "sub": "PLL + VCO"
+    },
+    {
+      "id": "ref",
+      "text": "参考源",
+      "kind": "clock",
+      "col": 2,
+      "row": 4,
+      "group": "g_clk",
+      "sub": "10 MHz",
+      "shape": "stadium"
+    },
+    {
+      "id": "net",
+      "text": "网口 / 串口",
+      "kind": "io",
+      "col": 5,
+      "row": 4,
+      "group": "g_io"
+    },
+    {
+      "id": "pwr",
+      "text": "二次电源",
+      "kind": "power",
+      "col": 1,
+      "row": 4,
+      "group": "g_io",
+      "sub": "28 V → 多路"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ant",
+      "to": "dip",
+      "kind": "rf",
+      "label": "Ku 波段",
+      "arrow": "both"
+    },
+    {
+      "from": "dip",
+      "to": "lna",
+      "kind": "rf",
+      "label": "接收"
+    },
+    {
+      "from": "lna",
+      "to": "dnc",
+      "kind": "rf",
+      "label": "射频"
+    },
+    {
+      "from": "dnc",
+      "to": "adc",
+      "kind": "analog",
+      "label": "中频"
+    },
+    {
+      "from": "adc",
+      "to": "mod",
+      "kind": "bus",
+      "label": "数字中频"
+    },
+    {
+      "from": "mod",
+      "to": "dac",
+      "kind": "bus",
+      "label": "数字基带"
+    },
+    {
+      "from": "dac",
+      "to": "upc",
+      "kind": "analog",
+      "label": "中频"
+    },
+    {
+      "from": "upc",
+      "to": "hpa",
+      "kind": "rf",
+      "label": "射频"
+    },
+    {
+      "from": "hpa",
+      "to": "bpf",
+      "kind": "rf",
+      "label": "射频"
+    },
+    {
+      "from": "bpf",
+      "to": "dip",
+      "kind": "rf",
+      "label": "发射"
+    },
+    {
+      "from": "ref",
+      "to": "lo",
+      "kind": "clock",
+      "label": "10 MHz"
+    },
+    {
+      "from": "lo",
+      "to": "dnc",
+      "kind": "clock",
+      "label": "本振"
+    },
+    {
+      "from": "lo",
+      "to": "upc",
+      "kind": "clock",
+      "label": "本振"
+    },
+    {
+      "from": "net",
+      "to": "mod",
+      "kind": "data",
+      "label": "业务数据",
+      "arrow": "both"
+    }
+  ],
+  "style": {
+    "gap_x": 0.26,
+    "gap_y": 0.14,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.75,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：收发共用双工器与频率综合器；基带由 FPGA 完成调制解调。"
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "title": "多通道电源树原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_in",
+      "title": "输入",
+      "kind": "power",
+      "dashed": false,
+      "lane": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "g_s1",
+      "title": "第一级：5 V / 3.3 V",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "g_s2",
+      "title": "第二级：低压数字与模拟",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "g_s3",
+      "title": "第三级：核电压",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "g_ctl",
+      "title": "时序与监控",
+      "kind": "logic",
+      "dashed": true,
+      "lane": [
+        4,
+        4
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "in",
+      "text": "输入 24 V",
+      "kind": "power",
+      "col": 0,
+      "row": 2,
+      "group": "g_in",
+      "shape": "stadium"
+    },
+    {
+      "id": "prot",
+      "text": "输入保护",
+      "kind": "power",
+      "col": 1,
+      "row": 2,
+      "group": "g_in"
+    },
+    {
+      "id": "buck1",
+      "text": "Buck 5 V",
+      "kind": "power",
+      "col": 3,
+      "row": 0,
+      "group": "g_s1",
+      "sub": "5 A"
+    },
+    {
+      "id": "ldo1",
+      "text": "LDO 3.3 V",
+      "kind": "power",
+      "col": 4,
+      "row": 0,
+      "group": "g_s1",
+      "sub": "1 A"
+    },
+    {
+      "id": "core",
+      "text": "核电压 0.9 V",
+      "kind": "power",
+      "col": 4,
+      "row": 1,
+      "group": "g_s2",
+      "sub": "20 A"
+    },
+    {
+      "id": "buck2",
+      "text": "Buck 1.8 V",
+      "kind": "power",
+      "col": 3,
+      "row": 2,
+      "group": "g_s2",
+      "sub": "3 A"
+    },
+    {
+      "id": "buck3",
+      "text": "Buck 1.2 V",
+      "kind": "power",
+      "col": 3,
+      "row": 3,
+      "group": "g_s3",
+      "sub": "4 A"
+    },
+    {
+      "id": "ldo2",
+      "text": "LDO 2.5 V",
+      "kind": "power",
+      "col": 5,
+      "row": 2,
+      "group": "g_s2",
+      "sub": "0.5 A"
+    },
+    {
+      "id": "avdd",
+      "text": "模拟 3.3 V",
+      "kind": "power",
+      "col": 5,
+      "row": 0,
+      "group": "g_s1",
+      "sub": "低噪声"
+    },
+    {
+      "id": "io",
+      "text": "I/O 电压 3.3 V",
+      "kind": "power",
+      "col": 5,
+      "row": 1,
+      "group": "g_s2",
+      "sub": "2 A"
+    },
+    {
+      "id": "seq",
+      "text": "上电时序控制",
+      "kind": "logic",
+      "col": 2,
+      "row": 4,
+      "group": "g_ctl"
+    },
+    {
+      "id": "mon",
+      "text": "电压监控",
+      "kind": "logic",
+      "col": 4,
+      "row": 4,
+      "group": "g_ctl"
+    },
+    {
+      "id": "pg",
+      "text": "PGOOD 汇总",
+      "kind": "logic",
+      "col": 1,
+      "row": 4,
+      "group": "g_ctl",
+      "shape": "stadium"
+    },
+    {
+      "id": "en",
+      "text": "使能信号",
+      "kind": "logic",
+      "col": 0,
+      "row": 4,
+      "group": "g_ctl",
+      "shape": "stadium"
+    }
+  ],
+  "edges": [
+    {
+      "from": "in",
+      "to": "prot",
+      "kind": "power",
+      "label": "24 V"
+    },
+    {
+      "from": "prot",
+      "to": "buck1",
+      "kind": "power",
+      "label": "24 V"
+    },
+    {
+      "from": "prot",
+      "to": "buck2",
+      "kind": "power",
+      "label": "24 V"
+    },
+    {
+      "from": "prot",
+      "to": "buck3",
+      "kind": "power",
+      "label": "24 V"
+    },
+    {
+      "from": "buck1",
+      "to": "ldo1",
+      "kind": "power",
+      "label": "5 V"
+    },
+    {
+      "from": "buck1",
+      "to": "avdd",
+      "kind": "power",
+      "label": "5 V"
+    },
+    {
+      "from": "buck1",
+      "to": "io",
+      "kind": "power",
+      "label": "5 V"
+    },
+    {
+      "from": "buck2",
+      "to": "ldo2",
+      "kind": "power",
+      "label": "1.8 V"
+    },
+    {
+      "from": "buck3",
+      "to": "core",
+      "kind": "power",
+      "label": "1.2 V"
+    },
+    {
+      "from": "ldo1",
+      "to": "avdd",
+      "kind": "power",
+      "label": "3.3 V"
+    },
+    {
+      "from": "seq",
+      "to": "buck1",
+      "kind": "logic",
+      "label": "EN"
+    },
+    {
+      "from": "seq",
+      "to": "buck2",
+      "kind": "logic",
+      "label": "EN"
+    },
+    {
+      "from": "seq",
+      "to": "buck3",
+      "kind": "logic",
+      "label": "EN"
+    },
+    {
+      "from": "mon",
+      "to": "seq",
+      "kind": "logic",
+      "label": "PGOOD"
+    },
+    {
+      "from": "pg",
+      "to": "seq",
+      "kind": "logic",
+      "label": "状态"
+    },
+    {
+      "from": "en",
+      "to": "seq",
+      "kind": "logic",
+      "label": "使能"
+    }
+  ],
+  "style": {
+    "gap_x": 0.26,
+    "gap_y": 0.13,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.6,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：24 V 输入经保护后分三路 Buck；上电时序由上电时序控制模块统一管理。"
+  ]
+}

@@ -1,0 +1,379 @@
+{
+  "title": "高速数据转换子卡原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_in",
+      "title": "模拟输入前端",
+      "kind": "analog",
+      "dashed": true,
+      "lane": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "g_out",
+      "title": "模拟输出后端",
+      "kind": "analog",
+      "dashed": true,
+      "lane": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "g_dig",
+      "title": "数字接口",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "g_clk",
+      "title": "时钟",
+      "kind": "clock",
+      "dashed": true,
+      "lane": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "g_pwr",
+      "title": "电源",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        4,
+        4
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "in0",
+      "text": "模拟输入 0",
+      "kind": "analog",
+      "col": 0,
+      "row": 0,
+      "group": "g_in",
+      "shape": "stadium"
+    },
+    {
+      "id": "in1",
+      "text": "模拟输入 1",
+      "kind": "analog",
+      "col": 0,
+      "row": 1,
+      "group": "g_in",
+      "shape": "stadium"
+    },
+    {
+      "id": "bal0",
+      "text": "巴伦匹配 0",
+      "kind": "analog",
+      "col": 1,
+      "row": 0,
+      "group": "g_in"
+    },
+    {
+      "id": "bal1",
+      "text": "巴伦匹配 1",
+      "kind": "analog",
+      "col": 1,
+      "row": 1,
+      "group": "g_in"
+    },
+    {
+      "id": "adc0",
+      "text": "模数转换 ADC0",
+      "kind": "analog",
+      "col": 2,
+      "row": 0,
+      "group": "g_in",
+      "sub": "12 bit / 1 GSPS"
+    },
+    {
+      "id": "adc1",
+      "text": "模数转换 ADC1",
+      "kind": "analog",
+      "col": 2,
+      "row": 1,
+      "group": "g_in",
+      "sub": "12 bit / 1 GSPS"
+    },
+    {
+      "id": "fpga",
+      "text": "接口 FPGA",
+      "kind": "core",
+      "col": 4,
+      "row": 0.5,
+      "group": "g_dig",
+      "sub": "JESD204B",
+      "w": 1.45,
+      "h": 0.9
+    },
+    {
+      "id": "out0",
+      "text": "模拟输出 0",
+      "kind": "analog",
+      "col": 0,
+      "row": 3,
+      "group": "g_out",
+      "shape": "stadium"
+    },
+    {
+      "id": "bal2",
+      "text": "重建滤波",
+      "kind": "analog",
+      "col": 1,
+      "row": 3,
+      "group": "g_out"
+    },
+    {
+      "id": "dac",
+      "text": "数模转换 DAC",
+      "kind": "analog",
+      "col": 2,
+      "row": 3,
+      "group": "g_out",
+      "sub": "16 bit"
+    },
+    {
+      "id": "xtal",
+      "text": "参考晶振",
+      "kind": "clock",
+      "col": 0,
+      "row": 4,
+      "group": "g_clk",
+      "sub": "122.88 MHz",
+      "shape": "stadium"
+    },
+    {
+      "id": "clkgen",
+      "text": "时钟发生器 PLL",
+      "kind": "clock",
+      "col": 2,
+      "row": 4,
+      "group": "g_clk",
+      "sub": "低抖动"
+    },
+    {
+      "id": "trig",
+      "text": "触发输入/输出",
+      "kind": "io",
+      "col": 4,
+      "row": 2,
+      "group": "g_dig",
+      "shape": "stadium"
+    },
+    {
+      "id": "gpio",
+      "text": "控制接口 SPI",
+      "kind": "io",
+      "col": 4,
+      "row": 3,
+      "group": "g_dig"
+    },
+    {
+      "id": "pwr",
+      "text": "电源滤波",
+      "kind": "power",
+      "col": 5,
+      "row": 4,
+      "group": "g_pwr",
+      "sub": "1.8 / 3.3 / 5 V"
+    },
+    {
+      "id": "osc",
+      "text": "振荡器 100 MHz",
+      "kind": "clock",
+      "col": 3,
+      "row": 5,
+      "group": "g_clk"
+    },
+    {
+      "id": "pwr2",
+      "text": "LDO 低噪稳压",
+      "kind": "power",
+      "col": 4,
+      "row": 5,
+      "group": "g_pwr"
+    },
+    {
+      "id": "cfgif",
+      "text": "配置接口 SPI",
+      "kind": "io",
+      "col": 5,
+      "row": 2,
+      "group": "g_dig"
+    },
+    {
+      "id": "ref2",
+      "text": "备份参考 10 MHz",
+      "kind": "clock",
+      "col": 1,
+      "row": 5,
+      "group": "g_clk"
+    },
+    {
+      "id": "filt",
+      "text": "电源磁珠滤波",
+      "kind": "power",
+      "col": 5,
+      "row": 5,
+      "group": "g_pwr"
+    },
+    {
+      "id": "gpio2",
+      "text": "GPIO 扩展",
+      "kind": "io",
+      "col": 5,
+      "row": 1,
+      "group": "g_dig"
+    }
+  ],
+  "edges": [
+    {
+      "from": "in0",
+      "to": "bal0",
+      "kind": "analog",
+      "label": "AIN0±"
+    },
+    {
+      "from": "in1",
+      "to": "bal1",
+      "kind": "analog",
+      "label": "AIN1±"
+    },
+    {
+      "from": "bal0",
+      "to": "adc0",
+      "kind": "analog",
+      "label": "差分"
+    },
+    {
+      "from": "bal1",
+      "to": "adc1",
+      "kind": "analog",
+      "label": "差分"
+    },
+    {
+      "from": "adc0",
+      "to": "fpga",
+      "kind": "bus",
+      "label": "SERDES"
+    },
+    {
+      "from": "adc1",
+      "to": "fpga",
+      "kind": "bus",
+      "label": "SERDES"
+    },
+    {
+      "from": "fpga",
+      "to": "dac",
+      "kind": "bus",
+      "label": "SERDES"
+    },
+    {
+      "from": "dac",
+      "to": "bal2",
+      "kind": "analog",
+      "label": "差分"
+    },
+    {
+      "from": "bal2",
+      "to": "out0",
+      "kind": "analog",
+      "label": "AOUT0"
+    },
+    {
+      "from": "xtal",
+      "to": "clkgen",
+      "kind": "clock",
+      "label": "参考"
+    },
+    {
+      "from": "clkgen",
+      "to": "adc0",
+      "kind": "clock",
+      "label": "采样时钟"
+    },
+    {
+      "from": "clkgen",
+      "to": "adc1",
+      "kind": "clock",
+      "label": "采样时钟"
+    },
+    {
+      "from": "clkgen",
+      "to": "dac",
+      "kind": "clock",
+      "label": "采样时钟"
+    },
+    {
+      "from": "trig",
+      "to": "fpga",
+      "kind": "control",
+      "label": "触发",
+      "arrow": "both"
+    },
+    {
+      "from": "gpio",
+      "to": "fpga",
+      "kind": "control",
+      "label": "SPI",
+      "arrow": "both"
+    },
+    {
+      "from": "cfgif",
+      "to": "fpga",
+      "kind": "control"
+    },
+    {
+      "from": "ref2",
+      "to": "clkgen",
+      "kind": "clock"
+    },
+    {
+      "from": "filt",
+      "to": "fpga",
+      "kind": "control"
+    },
+    {
+      "from": "gpio2",
+      "to": "fpga",
+      "kind": "control"
+    }
+  ],
+  "style": {
+    "gap_x": 0.3,
+    "gap_y": 0.14,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.5,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：采样时钟由同一 PLL 分配给两路 ADC 与 DAC；触发与控制由接口 FPGA 管理。"
+  ]
+}

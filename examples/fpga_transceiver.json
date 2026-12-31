@@ -1,0 +1,407 @@
+{
+  "title": "FPGA 高速收发器板卡原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_lane",
+      "title": "收发通道",
+      "kind": "io",
+      "dashed": true,
+      "lane": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "g_clk",
+      "title": "时钟分配",
+      "kind": "clock",
+      "dashed": true,
+      "lane": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "g_fpga",
+      "title": "主处理区",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "g_mem",
+      "title": "存储与主机接口",
+      "kind": "memory",
+      "dashed": true,
+      "lane": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "g_cfg",
+      "title": "配置与调试",
+      "kind": "logic",
+      "dashed": true,
+      "lane": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "g_pwr",
+      "title": "供电",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        5,
+        5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "lane0",
+      "text": "收发通道 0",
+      "kind": "io",
+      "col": 0,
+      "row": 0,
+      "group": "g_lane",
+      "sub": "SFP0"
+    },
+    {
+      "id": "lane1",
+      "text": "收发通道 1",
+      "kind": "io",
+      "col": 0,
+      "row": 1,
+      "group": "g_lane",
+      "sub": "SFP1"
+    },
+    {
+      "id": "lane2",
+      "text": "收发通道 2",
+      "kind": "io",
+      "col": 0,
+      "row": 2,
+      "group": "g_lane",
+      "sub": "SFP2"
+    },
+    {
+      "id": "lane3",
+      "text": "收发通道 3",
+      "kind": "io",
+      "col": 0,
+      "row": 3,
+      "group": "g_lane",
+      "sub": "SFP3"
+    },
+    {
+      "id": "lane4",
+      "text": "收发通道 4",
+      "kind": "io",
+      "col": 0,
+      "row": 4,
+      "group": "g_lane",
+      "sub": "QSFP"
+    },
+    {
+      "id": "ck0",
+      "text": "时钟缓冲 0",
+      "kind": "clock",
+      "col": 1,
+      "row": 0,
+      "group": "g_clk"
+    },
+    {
+      "id": "ck1",
+      "text": "时钟缓冲 1",
+      "kind": "clock",
+      "col": 1,
+      "row": 1,
+      "group": "g_clk"
+    },
+    {
+      "id": "ck2",
+      "text": "时钟缓冲 2",
+      "kind": "clock",
+      "col": 1,
+      "row": 2,
+      "group": "g_clk"
+    },
+    {
+      "id": "ck3",
+      "text": "时钟缓冲 3",
+      "kind": "clock",
+      "col": 1,
+      "row": 3,
+      "group": "g_clk"
+    },
+    {
+      "id": "ck4",
+      "text": "时钟缓冲 4",
+      "kind": "clock",
+      "col": 1,
+      "row": 4,
+      "group": "g_clk"
+    },
+    {
+      "id": "gtclk",
+      "text": "参考时钟 156 MHz",
+      "kind": "clock",
+      "col": 1,
+      "row": 5,
+      "group": "g_clk",
+      "shape": "stadium"
+    },
+    {
+      "id": "fpga",
+      "text": "主处理 FPGA",
+      "kind": "core",
+      "col": 3,
+      "row": 1.5,
+      "group": "g_fpga",
+      "sub": "5 × GTY",
+      "w": 1.5,
+      "h": 1.2
+    },
+    {
+      "id": "ddr0",
+      "text": "DDR4 通道 0",
+      "kind": "memory",
+      "col": 5,
+      "row": 0,
+      "group": "g_mem",
+      "sub": "8 GB"
+    },
+    {
+      "id": "ddr1",
+      "text": "DDR4 通道 1",
+      "kind": "memory",
+      "col": 5,
+      "row": 1,
+      "group": "g_mem",
+      "sub": "8 GB"
+    },
+    {
+      "id": "pcie",
+      "text": "PCIe 上行接口",
+      "kind": "io",
+      "col": 5,
+      "row": 2,
+      "group": "g_mem",
+      "sub": "Gen3 ×8"
+    },
+    {
+      "id": "jtag",
+      "text": "调试 JTAG",
+      "kind": "io",
+      "col": 3,
+      "row": 3,
+      "group": "g_cfg"
+    },
+    {
+      "id": "qspi",
+      "text": "配置 Flash",
+      "kind": "memory",
+      "col": 4,
+      "row": 3,
+      "group": "g_cfg"
+    },
+    {
+      "id": "eeprom",
+      "text": "板卡 EEPROM",
+      "kind": "memory",
+      "col": 5,
+      "row": 3,
+      "group": "g_cfg"
+    },
+    {
+      "id": "vin",
+      "text": "输入 12 V",
+      "kind": "power",
+      "col": 2,
+      "row": 5,
+      "group": "g_pwr",
+      "shape": "stadium"
+    },
+    {
+      "id": "dcdc",
+      "text": "电源模块 DC-DC",
+      "kind": "power",
+      "col": 3,
+      "row": 5,
+      "group": "g_pwr",
+      "sub": "12 V → 0.9/1.2/1.8/3.3"
+    },
+    {
+      "id": "mon",
+      "text": "电压监控与复位",
+      "kind": "power",
+      "col": 4,
+      "row": 5,
+      "group": "g_pwr"
+    },
+    {
+      "id": "leds",
+      "text": "状态指示灯",
+      "kind": "io",
+      "col": 5,
+      "row": 5,
+      "group": "g_pwr",
+      "shape": "stadium"
+    }
+  ],
+  "edges": [
+    {
+      "from": "lane0",
+      "to": "fpga",
+      "kind": "bus",
+      "label": "TX/RX 25G"
+    },
+    {
+      "from": "lane1",
+      "to": "fpga",
+      "kind": "bus",
+      "label": "TX/RX 25G"
+    },
+    {
+      "from": "lane2",
+      "to": "fpga",
+      "kind": "bus",
+      "label": "TX/RX 25G"
+    },
+    {
+      "from": "lane3",
+      "to": "fpga",
+      "kind": "bus",
+      "label": "TX/RX 25G"
+    },
+    {
+      "from": "lane4",
+      "to": "fpga",
+      "kind": "bus",
+      "label": "TX/RX 100G"
+    },
+    {
+      "from": "ck0",
+      "to": "lane0",
+      "kind": "clock",
+      "label": "参考"
+    },
+    {
+      "from": "ck1",
+      "to": "lane1",
+      "kind": "clock",
+      "label": "参考"
+    },
+    {
+      "from": "ck2",
+      "to": "lane2",
+      "kind": "clock",
+      "label": "参考"
+    },
+    {
+      "from": "ck3",
+      "to": "lane3",
+      "kind": "clock",
+      "label": "参考"
+    },
+    {
+      "from": "ck4",
+      "to": "lane4",
+      "kind": "clock",
+      "label": "参考"
+    },
+    {
+      "from": "gtclk",
+      "to": "fpga",
+      "kind": "clock",
+      "label": "156 MHz"
+    },
+    {
+      "from": "jtag",
+      "to": "fpga",
+      "kind": "control",
+      "label": "配置"
+    },
+    {
+      "from": "fpga",
+      "to": "qspi",
+      "kind": "control",
+      "label": "配置"
+    },
+    {
+      "from": "fpga",
+      "to": "eeprom",
+      "kind": "control",
+      "label": "板信息",
+      "arrow": "both"
+    },
+    {
+      "from": "fpga",
+      "to": "ddr0",
+      "kind": "bus",
+      "label": "DDR4"
+    },
+    {
+      "from": "fpga",
+      "to": "ddr1",
+      "kind": "bus",
+      "label": "DDR4"
+    },
+    {
+      "from": "fpga",
+      "to": "pcie",
+      "kind": "bus",
+      "label": "PCIe ×8",
+      "arrow": "both"
+    },
+    {
+      "from": "vin",
+      "to": "dcdc",
+      "kind": "power",
+      "label": "12 V"
+    },
+    {
+      "from": "dcdc",
+      "to": "mon",
+      "kind": "power",
+      "label": "各路电压"
+    },
+    {
+      "from": "mon",
+      "to": "dcdc",
+      "kind": "control"
+    }
+  ],
+  "style": {
+    "gap_x": 0.3,
+    "gap_y": 0.13,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.55,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：每路收发通道经独立时钟缓冲；电源由 12 V 输入经 DC-DC 转换。"
+  ]
+}

@@ -1,17 +1,17 @@
 {
-  "title": "采集回放卡系统组成框图",
+  "title": "数据处理卡系统组成框图",
   "page": "auto",
   "target_page": "A4L",
-  "palette": "apple-flat",
+  "palette": "st-framework",
   "direction": "LR",
   "legend": true,
   "notes": [
-    "注：双向箭头为双向数据/控制通路；PCIe X8 为采集回放卡与服务器之间的高速接口。"
+    "注：双向箭头为双向数据/控制通路；PCIe X8 为板卡与服务器之间的高速接口。"
   ],
   "groups": [
     {
       "id": "g_card",
-      "title": "采集回放卡 X1",
+      "title": "数据处理卡 X1",
       "kind": "logic",
       "dashed": false,
       "span": {
@@ -27,7 +27,7 @@
     },
     {
       "id": "g_rx",
-      "title": "射频接收（下变频）",
+      "title": "接收前端（下变频）",
       "kind": "rf",
       "dashed": true,
       "parent": "g_card"
@@ -41,7 +41,7 @@
     },
     {
       "id": "g_tx",
-      "title": "射频发射（上变频）",
+      "title": "发射前端（上变频）",
       "kind": "rf",
       "dashed": true,
       "parent": "g_card"
@@ -74,7 +74,7 @@
   "nodes": [
     {
       "id": "rx_in",
-      "text": "射频输入",
+      "text": "信号输入",
       "kind": "io",
       "shape": "stadium",
       "col": 0,
@@ -134,7 +134,7 @@
     },
     {
       "id": "wddc",
-      "text": "宽带DDC",
+      "text": "宽带下变频",
       "kind": "core",
       "group": "g_dig",
       "col": 5,
@@ -144,7 +144,7 @@
     },
     {
       "id": "nddc",
-      "text": "窄带DDC",
+      "text": "窄带下变频",
       "kind": "core",
       "group": "g_dig",
       "col": 5,
@@ -154,7 +154,7 @@
     },
     {
       "id": "fft",
-      "text": "FFT变换",
+      "text": "频域变换",
       "kind": "core",
       "group": "g_dig",
       "col": 6,
@@ -164,7 +164,7 @@
     },
     {
       "id": "spec_avg",
-      "text": "频谱平均",
+      "text": "频域平均",
       "kind": "core",
       "group": "g_dig",
       "col": 7,
@@ -174,7 +174,7 @@
     },
     {
       "id": "spec_det",
-      "text": "频谱检测",
+      "text": "频域检测",
       "kind": "core",
       "group": "g_dig",
       "col": 7,
@@ -184,7 +184,7 @@
     },
     {
       "id": "disc",
-      "text": "出联检测",
+      "text": "信号检测",
       "kind": "core",
       "group": "g_dig",
       "col": 6,
@@ -194,7 +194,7 @@
     },
     {
       "id": "freq_corr",
-      "text": "频偏校正",
+      "text": "频率校正",
       "kind": "core",
       "group": "g_dig",
       "col": 7,
@@ -204,7 +204,7 @@
     },
     {
       "id": "feat",
-      "text": "特征值\n提取",
+      "text": "特征\n提取",
       "kind": "core",
       "group": "g_dig",
       "col": 8,
@@ -232,12 +232,12 @@
       "split": 0.62,
       "parts": [
         {
-          "text": "采集\n数据\n组帧",
+          "text": "\n数据\n组帧",
           "weight": 0.62,
           "size": 9.0
         },
         {
-          "text": "回放\n数据\n获取\n分发",
+          "text": "\n数据\n获取\n分发",
           "weight": 0.38,
           "size": 8.0
         }
@@ -295,7 +295,7 @@
     },
     {
       "id": "tx_out",
-      "text": "射频输出",
+      "text": "信号输出",
       "kind": "io",
       "shape": "stadium",
       "col": 0,
@@ -385,7 +385,7 @@
     },
     {
       "id": "ui_wf",
-      "text": "瀑布图/频谱\n余晖",
+      "text": "轨迹图/曲线余量",
       "kind": "io",
       "group": "g_srv",
       "col": 5,
@@ -395,7 +395,7 @@
     },
     {
       "id": "ui_spec",
-      "text": "频谱图/星座\n图/眼图",
+      "text": "频域图/相位图/眼图",
       "kind": "io",
       "group": "g_srv",
       "col": 6,
@@ -405,7 +405,7 @@
     },
     {
       "id": "ui_time",
-      "text": "时域图/加窗",
+      "text": "波形图/加窗",
       "kind": "io",
       "group": "g_srv",
       "col": 7,
@@ -415,7 +415,7 @@
     },
     {
       "id": "cfg",
-      "text": "采集回放\n参数配置",
+      "text": "工作参数\n配置",
       "kind": "io",
       "group": "g_srv",
       "col": 5,
@@ -526,7 +526,7 @@
     {
       "from": "spec_avg",
       "to": "fpga_pack",
-      "label": "宽带FFT",
+      "label": "宽带变换",
       "kind": "data",
       "exit": "right",
       "enter": "left",
@@ -571,7 +571,7 @@
     {
       "from": "nddc",
       "to": "fpga_pack",
-      "label": "窄带DDC",
+      "label": "窄带下变频",
       "kind": "data",
       "exit": "bottom",
       "enter": "left",
@@ -663,7 +663,7 @@
     "gap_x": 0.14,
     "gap_y": 0.09,
     "group_pad": 0.05,
-    "group_title_h": 0.13,
+    "group_title_h": 0.16,
     "pad_x": 0.07,
     "pad_y": 0.04,
     "node_w": 0.58,

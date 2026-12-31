@@ -1,0 +1,305 @@
+{
+  "title": "BMS 电池管理板原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_cell",
+      "title": "电芯组",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "g_afe",
+      "title": "模拟前端",
+      "kind": "analog",
+      "dashed": true,
+      "lane": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "g_ctrl",
+      "title": "隔离与主控",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "g_bal",
+      "title": "均衡与温度",
+      "kind": "analog",
+      "dashed": true,
+      "lane": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "g_io",
+      "title": "对外接口",
+      "kind": "io",
+      "dashed": true,
+      "lane": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "g_pwr",
+      "title": "供电",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        3,
+        3
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cell0",
+      "text": "电芯组 0",
+      "kind": "power",
+      "col": 0,
+      "row": 0,
+      "group": "g_cell",
+      "shape": "stadium",
+      "sub": "16S"
+    },
+    {
+      "id": "cell1",
+      "text": "电芯组 1",
+      "kind": "power",
+      "col": 0,
+      "row": 1,
+      "group": "g_cell",
+      "shape": "stadium",
+      "sub": "16S"
+    },
+    {
+      "id": "cell2",
+      "text": "电芯组 2",
+      "kind": "power",
+      "col": 0,
+      "row": 2,
+      "group": "g_cell",
+      "shape": "stadium",
+      "sub": "16S"
+    },
+    {
+      "id": "afe0",
+      "text": "模拟前端 AFE0",
+      "kind": "analog",
+      "col": 1,
+      "row": 0,
+      "group": "g_afe",
+      "sub": "16 通道"
+    },
+    {
+      "id": "afe1",
+      "text": "模拟前端 AFE1",
+      "kind": "analog",
+      "col": 1,
+      "row": 1,
+      "group": "g_afe",
+      "sub": "16 通道"
+    },
+    {
+      "id": "afe2",
+      "text": "模拟前端 AFE2",
+      "kind": "analog",
+      "col": 1,
+      "row": 2,
+      "group": "g_afe",
+      "sub": "16 通道"
+    },
+    {
+      "id": "iso",
+      "text": "隔离通信",
+      "kind": "io",
+      "col": 2,
+      "row": 1,
+      "group": "g_ctrl"
+    },
+    {
+      "id": "mcu",
+      "text": "主控 MCU",
+      "kind": "core",
+      "col": 3,
+      "row": 1,
+      "group": "g_ctrl",
+      "sub": "Cortex-M4",
+      "w": 1.3,
+      "h": 0.7
+    },
+    {
+      "id": "bal",
+      "text": "被动均衡控制",
+      "kind": "analog",
+      "col": 2,
+      "row": 3,
+      "group": "g_bal"
+    },
+    {
+      "id": "temp",
+      "text": "温度采样",
+      "kind": "analog",
+      "col": 1,
+      "row": 3,
+      "group": "g_bal"
+    },
+    {
+      "id": "can",
+      "text": "CAN 总线",
+      "kind": "io",
+      "col": 4,
+      "row": 0,
+      "group": "g_io",
+      "shape": "stadium"
+    },
+    {
+      "id": "rs",
+      "text": "RS-485 / 上位机",
+      "kind": "io",
+      "col": 4,
+      "row": 1,
+      "group": "g_io",
+      "shape": "stadium"
+    },
+    {
+      "id": "led",
+      "text": "SOC 指示",
+      "kind": "io",
+      "col": 4,
+      "row": 2,
+      "group": "g_io",
+      "shape": "stadium"
+    },
+    {
+      "id": "pwr",
+      "text": "供电 DC-DC",
+      "kind": "power",
+      "col": 3,
+      "row": 3,
+      "group": "g_pwr"
+    },
+    {
+      "id": "bal2",
+      "text": "均衡电阻",
+      "kind": "analog",
+      "col": 2,
+      "row": 4,
+      "group": "g_bal"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cell0",
+      "to": "afe0",
+      "kind": "analog",
+      "label": "采样"
+    },
+    {
+      "from": "cell1",
+      "to": "afe1",
+      "kind": "analog",
+      "label": "采样"
+    },
+    {
+      "from": "cell2",
+      "to": "afe2",
+      "kind": "analog",
+      "label": "采样"
+    },
+    {
+      "from": "afe0",
+      "to": "iso",
+      "kind": "bus",
+      "label": "SPI"
+    },
+    {
+      "from": "afe1",
+      "to": "iso",
+      "kind": "bus",
+      "label": "SPI"
+    },
+    {
+      "from": "afe2",
+      "to": "iso",
+      "kind": "bus",
+      "label": "SPI"
+    },
+    {
+      "from": "iso",
+      "to": "mcu",
+      "kind": "bus",
+      "label": "隔离 SPI",
+      "arrow": "both"
+    },
+    {
+      "from": "bal",
+      "to": "mcu",
+      "kind": "control",
+      "label": "均衡控制"
+    },
+    {
+      "from": "temp",
+      "to": "bal",
+      "kind": "analog",
+      "label": "温度"
+    },
+    {
+      "from": "mcu",
+      "to": "can",
+      "kind": "data",
+      "label": "CAN",
+      "arrow": "both"
+    },
+    {
+      "from": "mcu",
+      "to": "rs",
+      "kind": "data",
+      "label": "串口",
+      "arrow": "both"
+    },
+    {
+      "from": "mcu",
+      "to": "led",
+      "kind": "control",
+      "label": "状态"
+    }
+  ],
+  "style": {
+    "gap_x": 0.3,
+    "gap_y": 0.14,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.5,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：三级 AFE 经隔离 SPI 汇总到主控；均衡与温度采样从主控侧闭环控制。"
+  ]
+}

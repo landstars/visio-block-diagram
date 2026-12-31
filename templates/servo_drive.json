@@ -2,7 +2,7 @@
   "title": "交流伺服驱动器整机原理框图",
   "caption": "图 2  交流伺服驱动器整机原理框图",
   "page": "auto",
-  "palette": "apple-flat",
+  "palette": "st-framework",
   "direction": "LR",
   "legend": true,
   "notes": [
@@ -211,14 +211,6 @@
       "exit": "right",
       "enter": "left",
       "arrow": "both"
-    },
-    {
-      "from": "aux",
-      "to": "mcu",
-      "label": "5 V / 3.3 V",
-      "kind": "power",
-      "exit": "right",
-      "enter": "top"
     },
     {
       "from": "aux",

@@ -52,13 +52,19 @@ def lint_all(spec, lay, routes, palette, lr: bool) -> dict:
         if nb > 2:
             add("E4", "连线 %s 有 %d 个拐点（>2）：%s" % (r.edge.key, nb,
                                                      " → ".join("(%.2f,%.2f)" % p for p in pts)), "info")
-        # 穿框
+        # 穿框：首末段对「落点框」（器件或分组）豁免；其余节点（含落点分组的成员）
+        # 一律不允许被穿过——exit_on/enter_on="group" 的线从组框出/入，落点是组框，
+        # 但组内成员仍须绕开。
+        _grp_ids = {g["id"] for g in (getattr(lay, "groups", None) or [])}
         for i in range(len(pts) - 1):
             a, b = pts[i], pts[i + 1]
             for nid, box in nodes.items():
                 if nid in (r.edge.src, r.edge.dst):
                     # 只检查非首末段
                     if (i == 0 and nid == r.edge.src) or (i == len(pts) - 2 and nid == r.edge.dst):
+                        continue
+                    # 分组端点（整卡↔服务器这类以分组轮廓为端点的边）：整条线都不做穿框罚
+                    if nid in _grp_ids:
                         continue
                 if seg_hits_box(a, b, box, pad=-0.001):
                     add("E3", "连线 %s 穿过方框 %s" % (r.edge.key, nid), "error")
@@ -142,6 +148,8 @@ def lint_all(spec, lay, routes, palette, lr: bool) -> dict:
             continue
         groups[(p.node, p.side)].append(p)
     for (node, side), ps in groups.items():
+        if any(getattr(p, "bar", False) for p in ps):
+            continue      # 总线横条的对齐落点：位置由对端决定，不做等间距/对称检查
         box = _boxes.get(node)
         if box is None:
             continue

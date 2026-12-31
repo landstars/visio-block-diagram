@@ -1,0 +1,435 @@
+{
+  "title": "通用微控制器系统框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_top",
+      "title": "主控与总线",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "g_clk",
+      "title": "时钟源",
+      "kind": "clock",
+      "dashed": true,
+      "parent": "g_top",
+      "lane": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "g_mid",
+      "title": "存储与总线桥",
+      "kind": "memory",
+      "dashed": true,
+      "lane": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "g_p1",
+      "title": "APB1 外设",
+      "kind": "io",
+      "dashed": true,
+      "lane": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "g_p2",
+      "title": "APB2 外设",
+      "kind": "rf",
+      "dashed": true,
+      "lane": [
+        4,
+        4
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cpu",
+      "text": "Cortex-M4F",
+      "kind": "core",
+      "col": 1,
+      "row": 0,
+      "group": "g_top",
+      "sub": "168 MHz",
+      "w": 1.35,
+      "h": 0.52
+    },
+    {
+      "id": "dma1",
+      "text": "DMA1",
+      "kind": "core",
+      "col": 2,
+      "row": 0,
+      "group": "g_top"
+    },
+    {
+      "id": "dma2",
+      "text": "DMA2",
+      "kind": "core",
+      "col": 3,
+      "row": 0,
+      "group": "g_top"
+    },
+    {
+      "id": "eth",
+      "text": "以太网 MAC",
+      "kind": "io",
+      "col": 4,
+      "row": 0,
+      "group": "g_top"
+    },
+    {
+      "id": "usb",
+      "text": "USB OTG",
+      "kind": "io",
+      "col": 5,
+      "row": 0,
+      "group": "g_top"
+    },
+    {
+      "id": "lcd",
+      "text": "显示控制器",
+      "kind": "io",
+      "col": 6,
+      "row": 0,
+      "group": "g_top"
+    },
+    {
+      "id": "hse",
+      "text": "外部晶振 HSE",
+      "kind": "clock",
+      "col": 0,
+      "row": 1,
+      "group": "g_clk"
+    },
+    {
+      "id": "pll",
+      "text": "PLL 锁相环",
+      "kind": "clock",
+      "col": 1,
+      "row": 1,
+      "group": "g_clk"
+    },
+    {
+      "id": "lse",
+      "text": "低速晶振 LSE",
+      "kind": "clock",
+      "col": 2,
+      "row": 1,
+      "group": "g_clk"
+    },
+    {
+      "id": "ahb",
+      "text": "AHB 总线矩阵",
+      "kind": "bus",
+      "col": 0,
+      "row": 2,
+      "group": "g_top",
+      "span": {
+        "cols": [
+          0,
+          6
+        ],
+        "rows": [
+          2,
+          2
+        ]
+      },
+      "h": 0.26
+    },
+    {
+      "id": "apb1",
+      "text": "APB1 桥",
+      "kind": "bus",
+      "col": 0,
+      "row": 3,
+      "group": "g_mid"
+    },
+    {
+      "id": "flash",
+      "text": "程序 Flash",
+      "kind": "memory",
+      "col": 1,
+      "row": 3,
+      "group": "g_mid",
+      "sub": "2 MB"
+    },
+    {
+      "id": "sram1",
+      "text": "SRAM1",
+      "kind": "memory",
+      "col": 2,
+      "row": 3,
+      "group": "g_mid",
+      "sub": "192 KB"
+    },
+    {
+      "id": "sram2",
+      "text": "SRAM2",
+      "kind": "memory",
+      "col": 3,
+      "row": 3,
+      "group": "g_mid",
+      "sub": "64 KB"
+    },
+    {
+      "id": "bkpsram",
+      "text": "备份 SRAM",
+      "kind": "memory",
+      "col": 4,
+      "row": 3,
+      "group": "g_mid",
+      "sub": "4 KB"
+    },
+    {
+      "id": "apb2",
+      "text": "APB2 桥",
+      "kind": "bus",
+      "col": 5,
+      "row": 3,
+      "group": "g_mid"
+    },
+    {
+      "id": "dma_ctrl",
+      "text": "DMA 仲裁",
+      "kind": "logic",
+      "col": 6,
+      "row": 3,
+      "group": "g_mid"
+    },
+    {
+      "id": "uart1",
+      "text": "UART1",
+      "kind": "io",
+      "col": 0,
+      "row": 4,
+      "group": "g_p1"
+    },
+    {
+      "id": "spi1",
+      "text": "SPI1",
+      "kind": "io",
+      "col": 1,
+      "row": 4,
+      "group": "g_p1"
+    },
+    {
+      "id": "i2c1",
+      "text": "I2C1",
+      "kind": "io",
+      "col": 2,
+      "row": 4,
+      "group": "g_p1"
+    },
+    {
+      "id": "can1",
+      "text": "CAN1",
+      "kind": "io",
+      "col": 3,
+      "row": 4,
+      "group": "g_p1"
+    },
+    {
+      "id": "tim1",
+      "text": "TIM1 定时器",
+      "kind": "io",
+      "col": 4,
+      "row": 4,
+      "group": "g_p2",
+      "w": 1.05
+    },
+    {
+      "id": "adc",
+      "text": "ADC 模拟输入",
+      "kind": "analog",
+      "col": 5,
+      "row": 4,
+      "group": "g_p2"
+    },
+    {
+      "id": "dac",
+      "text": "DAC 模拟输出",
+      "kind": "analog",
+      "col": 6,
+      "row": 4,
+      "group": "g_p2"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cpu",
+      "to": "ahb",
+      "kind": "bus",
+      "label": ""
+    },
+    {
+      "from": "dma1",
+      "to": "ahb",
+      "kind": "bus",
+      "label": "主口"
+    },
+    {
+      "from": "dma2",
+      "to": "ahb",
+      "kind": "bus",
+      "label": "主口"
+    },
+    {
+      "from": "eth",
+      "to": "ahb",
+      "kind": "bus",
+      "label": "MII"
+    },
+    {
+      "from": "usb",
+      "to": "ahb",
+      "kind": "bus",
+      "label": "OTG"
+    },
+    {
+      "from": "lcd",
+      "to": "ahb",
+      "kind": "bus",
+      "label": "RGB"
+    },
+    {
+      "from": "hse",
+      "to": "pll",
+      "kind": "clock",
+      "label": "8 MHz"
+    },
+    {
+      "from": "lse",
+      "to": "pll",
+      "kind": "clock",
+      "label": "32 kHz"
+    },
+    {
+      "from": "pll",
+      "to": "ahb",
+      "kind": "clock",
+      "label": ""
+    },
+    {
+      "from": "ahb",
+      "to": "apb1",
+      "kind": "bus",
+      "label": "桥接"
+    },
+    {
+      "from": "ahb",
+      "to": "flash",
+      "kind": "bus",
+      "label": "取指"
+    },
+    {
+      "from": "ahb",
+      "to": "sram1",
+      "kind": "bus",
+      "label": "数据"
+    },
+    {
+      "from": "ahb",
+      "to": "sram2",
+      "kind": "bus",
+      "label": "数据"
+    },
+    {
+      "from": "ahb",
+      "to": "bkpsram",
+      "kind": "bus",
+      "label": "备份"
+    },
+    {
+      "from": "ahb",
+      "to": "apb2",
+      "kind": "bus",
+      "label": "桥接"
+    },
+    {
+      "from": "ahb",
+      "to": "dma_ctrl",
+      "kind": "bus",
+      "label": "仲裁",
+      "arrow": "both"
+    },
+    {
+      "from": "apb1",
+      "to": "uart1",
+      "kind": "data"
+    },
+    {
+      "from": "apb1",
+      "to": "spi1",
+      "kind": "data"
+    },
+    {
+      "from": "apb1",
+      "to": "i2c1",
+      "kind": "data",
+      "exit": "bottom",
+      "enter": "top"
+    },
+    {
+      "from": "apb1",
+      "to": "can1",
+      "kind": "data",
+      "exit": "bottom",
+      "enter": "top"
+    },
+    {
+      "from": "apb2",
+      "to": "tim1",
+      "kind": "data"
+    },
+    {
+      "from": "apb2",
+      "to": "adc",
+      "kind": "analog",
+      "label": "通道"
+    },
+    {
+      "from": "apb2",
+      "to": "dac",
+      "kind": "analog",
+      "label": "通道"
+    }
+  ],
+  "style": {
+    "gap_x": 0.24,
+    "gap_y": 0.12,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.55,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：横条为片内总线矩阵，外设经 AHB/APB 桥挂接。"
+  ]
+}

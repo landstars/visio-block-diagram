@@ -2,7 +2,7 @@
   "title": "电池管理系统（BMS）板卡原理框图",
   "caption": "图 3  电池管理系统（BMS）板卡原理框图",
   "page": "auto",
-  "palette": "apple-flat",
+  "palette": "st-framework",
   "direction": "LR",
   "legend": true,
   "notes": [
@@ -60,7 +60,7 @@
       "sub": "STM32L476 · 低功耗",
       "kind": "core",
       "group": "g_ctrl",
-      "col": 3,
+      "col": 4,
       "row": 0.8,
       "w": 1.65,
       "h": 0.74
@@ -71,7 +71,7 @@
       "sub": "隔离 500 kbps",
       "kind": "io",
       "group": "g_ctrl",
-      "col": 4,
+      "col": 5,
       "row": 0.8,
       "w": 1.35,
       "h": 0.54
@@ -81,8 +81,8 @@
       "text": "SPI 隔离",
       "sub": "数字隔离器",
       "kind": "io",
-      "col": 2,
-      "row": 2.2,
+      "col": 3,
+      "row": 0.8,
       "w": 1.25,
       "h": 0.54
     },
@@ -91,7 +91,7 @@
       "text": "充电控制",
       "sub": "继电器 + 预充",
       "kind": "power",
-      "col": 4,
+      "col": 5,
       "row": 2.2,
       "w": 1.35,
       "h": 0.54
@@ -111,7 +111,7 @@
       "text": "板载电源",
       "sub": "12 V → 5 V / 3.3 V",
       "kind": "power",
-      "col": 3,
+      "col": 4,
       "row": 2.2,
       "w": 1.4,
       "h": 0.54
@@ -138,9 +138,11 @@
       "to": "iso",
       "label": "SPI",
       "kind": "data",
-      "exit": "bottom",
-      "enter": "top",
-      "arrow": "both"
+      "exit": "right",
+      "enter": "left",
+      "arrow": "both",
+      "exit_on": "group",
+      "exit_at": "align"
     },
     {
       "from": "iso",
@@ -174,22 +176,17 @@
       "to": "chg",
       "label": "充电使能",
       "kind": "control",
-      "exit": "right",
-      "enter": "left",
       "arrow": "end"
-    },
-    {
-      "from": "pwr",
-      "to": "mcu",
-      "label": "3.3 V",
-      "kind": "power",
-      "exit": "top",
-      "enter": "bottom"
     }
   ],
   "fonts": {
     "ascii": "Times New Roman",
     "cjk": "SimSun"
   },
-  "target_page": "A4L"
+  "target_page": "A4L",
+  "style": {
+    "col_gap": {
+      "2": 0.72
+    }
+  }
 }

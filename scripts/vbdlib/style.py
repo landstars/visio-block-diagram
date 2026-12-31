@@ -51,9 +51,14 @@ class Palette:
     name: str
     ink: str = "#1D1D1F"          # 主文字 / 主描边
     ink2: str = "#6E6E73"         # 次级文字
-    line: str = "#1D1D1F"         # 连接线
+    line: str = "#1D1D1F"         # 连接线（数据线）
     line2: str = "#86868B"        # 次级连接线（控制 / 配置）
     paper: str = "#FFFFFF"
+    # 可选：连线主色（个别风格整体用彩色连线，如 ST 的灰蓝线；缺省＝line）
+    wire: str | None = None
+    # 可选：分组底框填充（缺省用成员色的浅填充 + 55% 透明，苹果风）；
+    #   "white" = 纯白底细框（ST/论文风：分组只是线框，不抢模块层级）
+    group_fill: str | None = None
     # 语义色：fill 填充，stroke 描边，text 文字
     tones: dict = field(default_factory=dict)
 
@@ -84,7 +89,7 @@ APPLE_FLAT = Palette(
         core=("#E8F1FD", "#2F6FDE", "#0B2B5B"),
         analog=("#EAF7EF", "#2E9E5B", "#0E3B22"),
         power=("#FDF1E3", "#D9822B", "#4A2A06"),
-        clock=("#F3ECFB", "#7B4FD6", "#2C1558"),
+        clock=("#E3F1F8", "#3E8CB5", "#123245"),
         memory=("#E7F6F8", "#1E9AA8", "#0B3A40"),
         io=("#F2F2F7", "#8E8E93", "#1D1D1F"),
         logic=("#FFFFFF", "#48484A", "#1D1D1F"),
@@ -123,7 +128,7 @@ TELECOM = Palette(
         core=("#DCE9F8", "#1F5FA8", "#0A2540"),
         analog=("#DFF0E6", "#2A8A57", "#0C3320"),
         power=("#FBEBDA", "#C7741E", "#4A2606"),
-        clock=("#EAE3F6", "#6A4BB5", "#291650"),
+        clock=("#DCEBF2", "#3F7F9E", "#12303E"),
         memory=("#D9F0F2", "#1B8794", "#083238"),
         io=("#ECECF0", "#7A7A82", "#1A1A1A"),
         logic=("#FFFFFF", "#3C3C40", "#1A1A1A"),
@@ -135,7 +140,31 @@ TELECOM = Palette(
     ),
 )
 
-PALETTES = {"apple-flat": APPLE_FLAT, "mono": MONO, "telecom": TELECOM}
+# 备选：ST datasheet 风（灰底功能块 + 淡紫总线条 + 暖黄存储器 + 灰蓝连线）
+# 参考 ST 芯片框图（如 STM32 系列 block diagram）：CPU/内核用中灰绿、存储器暖黄、
+# 总线矩阵淡紫横条、外设浅灰、连线灰蓝细线、小标签蓝底白字；整体低饱和、靠"层级灰度"分层。
+ST_FRAMEWORK = Palette(
+    name="st-framework",
+    ink="#1B1F24", ink2="#4E555C", line="#5A6A74", line2="#8B969E", wire="#6C8494",
+    group_fill="white",
+    tones=_tones(
+        core=("#D6E3F0", "#5B7FA6", "#142132"),      # 处理器/内核：浅蓝灰
+        analog=("#D5EEDC", "#4F9A72", "#12301F"),    # 模拟：浅绿
+        power=("#FBE7D0", "#C98A3C", "#3A2408"),     # 电源：浅杏
+        clock=("#DCEBF2", "#4A8CA6", "#16323D"),     # 时钟：浅青蓝（原浅紫，用户要求少用紫）
+        memory=("#FCEFB4", "#B99A3A", "#3A2E08"),    # 存储：亮暖黄
+        io=("#E3E8EC", "#7E8A93", "#1B2126"),        # 外设/接口：浅灰
+        logic=("#EEF2F5", "#8A959D", "#1B2126"),     # 逻辑：更浅灰
+        accent=("#F9D98C", "#B9862A", "#3A2A08"),    # 强调：亮黄
+        sub=("#F4F6F8", "#B9C2C8", "#4A5258"),       # 次要：近白
+        bus=("#D9E2E8", "#6E8494", "#1D2933"),       # 总线矩阵：灰蓝（原淡紫）
+        ground=("#E9EDF0", "#7D868D", "#1B2126"),
+        rf=("#CDE8E0", "#4F8C82", "#12302B"),        # 射频：浅青绿
+    ),
+)
+
+PALETTES = {"apple-flat": APPLE_FLAT, "mono": MONO, "telecom": TELECOM,
+            "st-framework": ST_FRAMEWORK}
 
 
 def get_palette(name: str | None) -> Palette:
@@ -167,4 +196,4 @@ def edge_color(palette: Palette, kind: str | None) -> str:
         return palette.tones["bus"]["stroke"]
     if k == "analog":
         return palette.tones["analog"]["stroke"]
-    return palette.line
+    return palette.wire or palette.line

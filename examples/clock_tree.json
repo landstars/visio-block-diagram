@@ -2,7 +2,7 @@
   "title": "FPGA 板卡时钟树（Clock Tree）",
   "caption": "图 4  FPGA 板卡时钟树",
   "page": "auto",
-  "palette": "apple-flat",
+  "palette": "st-framework",
   "direction": "LR",
   "legend": true,
   "notes": [

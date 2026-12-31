@@ -1,0 +1,264 @@
+{
+  "title": "冗余无线基站射频单元原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_a",
+      "title": "接收通道",
+      "kind": "rf",
+      "dashed": true,
+      "lane": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "g_c",
+      "title": "数字与发射",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "g_clk",
+      "title": "时钟与供电",
+      "kind": "clock",
+      "dashed": true,
+      "lane": [
+        4,
+        4
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ant0",
+      "text": "天线 0",
+      "kind": "rf",
+      "col": 0,
+      "row": 0,
+      "group": "g_a",
+      "shape": "stadium"
+    },
+    {
+      "id": "ant1",
+      "text": "天线 1",
+      "kind": "rf",
+      "col": 0,
+      "row": 1,
+      "group": "g_a",
+      "shape": "stadium"
+    },
+    {
+      "id": "drx0",
+      "text": "数字接收 0",
+      "kind": "rf",
+      "col": 1,
+      "row": 0,
+      "group": "g_a",
+      "sub": "多通道"
+    },
+    {
+      "id": "drx1",
+      "text": "数字接收 1",
+      "kind": "rf",
+      "col": 1,
+      "row": 1,
+      "group": "g_a",
+      "sub": "多通道"
+    },
+    {
+      "id": "ddf",
+      "text": "数字前端 DFE",
+      "kind": "core",
+      "col": 3,
+      "row": 0.5,
+      "group": "g_c",
+      "sub": "CFR / DPD",
+      "w": 1.4,
+      "h": 0.9
+    },
+    {
+      "id": "dtx",
+      "text": "数字发射",
+      "kind": "rf",
+      "col": 5,
+      "row": 0.5,
+      "group": "g_c",
+      "sub": "上变频"
+    },
+    {
+      "id": "lna",
+      "text": "低噪放大",
+      "kind": "rf",
+      "col": 1,
+      "row": 2,
+      "group": "g_a"
+    },
+    {
+      "id": "pa0",
+      "text": "功放 0",
+      "kind": "rf",
+      "col": 5,
+      "row": 2,
+      "group": "g_c",
+      "sub": "Doherty"
+    },
+    {
+      "id": "pa1",
+      "text": "功放 1",
+      "kind": "rf",
+      "col": 5,
+      "row": 3,
+      "group": "g_c",
+      "sub": "Doherty"
+    },
+    {
+      "id": "duplex",
+      "text": "双工滤波",
+      "kind": "rf",
+      "col": 3,
+      "row": 3,
+      "group": "g_c"
+    },
+    {
+      "id": "fe",
+      "text": "前端放大",
+      "kind": "rf",
+      "col": 2,
+      "row": 3,
+      "group": "g_c"
+    },
+    {
+      "id": "pll",
+      "text": "本振与时钟",
+      "kind": "clock",
+      "col": 3,
+      "row": 4,
+      "group": "g_clk"
+    },
+    {
+      "id": "pwr",
+      "text": "电源与监控",
+      "kind": "power",
+      "col": 2,
+      "row": 4,
+      "group": "g_clk",
+      "sub": "48 V 输入"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ant0",
+      "to": "drx0",
+      "kind": "rf",
+      "label": "接收"
+    },
+    {
+      "from": "ant1",
+      "to": "drx1",
+      "kind": "rf",
+      "label": "接收"
+    },
+    {
+      "from": "drx0",
+      "to": "ddf",
+      "kind": "bus",
+      "label": "数字中频"
+    },
+    {
+      "from": "drx1",
+      "to": "ddf",
+      "kind": "bus",
+      "label": "数字中频"
+    },
+    {
+      "from": "ddf",
+      "to": "dtx",
+      "kind": "bus",
+      "label": "基带"
+    },
+    {
+      "from": "dtx",
+      "to": "pa0",
+      "kind": "rf",
+      "label": "射频"
+    },
+    {
+      "from": "dtx",
+      "to": "pa1",
+      "kind": "rf",
+      "label": "射频"
+    },
+    {
+      "from": "pa0",
+      "to": "duplex",
+      "kind": "rf",
+      "label": "发射"
+    },
+    {
+      "from": "pa1",
+      "to": "duplex",
+      "kind": "rf",
+      "label": "发射"
+    },
+    {
+      "from": "duplex",
+      "to": "fe",
+      "kind": "rf",
+      "label": "合路"
+    },
+    {
+      "from": "fe",
+      "to": "lna",
+      "kind": "rf",
+      "label": "接收"
+    },
+    {
+      "from": "lna",
+      "to": "drx0",
+      "kind": "rf",
+      "label": "低噪"
+    },
+    {
+      "from": "pll",
+      "to": "ddf",
+      "kind": "clock",
+      "label": "时钟"
+    },
+    {
+      "from": "pll",
+      "to": "dtx",
+      "kind": "clock",
+      "label": "时钟"
+    }
+  ],
+  "style": {
+    "gap_x": 0.28,
+    "gap_y": 0.13,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.6,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：双通道接收经 DFE 合并；双功放输出经双工器合路。"
+  ]
+}

@@ -2,7 +2,7 @@
   "title": "AFE 信号链模块连接关系图",
   "caption": "图 3  AFE 信号链模块连接关系图",
   "page": "auto",
-  "palette": "apple-flat",
+  "palette": "st-framework",
   "direction": "LR",
   "notes": [
     "注：AIN± 为差分输入；VREF 与 MCLK 由下方基准/时钟单元提供，反馈网络以虚线表示。"

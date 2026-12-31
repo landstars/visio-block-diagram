@@ -2,7 +2,7 @@
   "title": "板卡电源树（Power Tree）",
   "caption": "图 2  板卡电源树",
   "page": "auto",
-  "palette": "apple-flat",
+  "palette": "st-framework",
   "direction": "LR",
   "notes": [
     "注：标注为各路电源的电压/电流与负载；虚线为可选负载。"

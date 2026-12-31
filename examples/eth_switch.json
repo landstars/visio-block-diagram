@@ -1,0 +1,324 @@
+{
+  "title": "工业以太网交换机原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_port",
+      "title": "用户端口",
+      "kind": "io",
+      "dashed": true,
+      "lane": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "g_sw",
+      "title": "交换核心",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "g_mgmt",
+      "title": "管理子系统",
+      "kind": "logic",
+      "dashed": true,
+      "lane": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": "g_pwr",
+      "title": "供电",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        7,
+        7
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "port0",
+      "text": "千兆电口 0",
+      "kind": "io",
+      "col": 0,
+      "row": 0,
+      "group": "g_port",
+      "sub": "RJ45"
+    },
+    {
+      "id": "port1",
+      "text": "千兆电口 1",
+      "kind": "io",
+      "col": 0,
+      "row": 1,
+      "group": "g_port",
+      "sub": "RJ45"
+    },
+    {
+      "id": "port2",
+      "text": "千兆电口 2",
+      "kind": "io",
+      "col": 0,
+      "row": 2,
+      "group": "g_port",
+      "sub": "RJ45"
+    },
+    {
+      "id": "port3",
+      "text": "千兆电口 3",
+      "kind": "io",
+      "col": 0,
+      "row": 3,
+      "group": "g_port",
+      "sub": "RJ45"
+    },
+    {
+      "id": "sfp0",
+      "text": "光口 0",
+      "kind": "io",
+      "col": 0,
+      "row": 4,
+      "group": "g_port",
+      "sub": "SFP 1G"
+    },
+    {
+      "id": "sfp1",
+      "text": "光口 1",
+      "kind": "io",
+      "col": 0,
+      "row": 5,
+      "group": "g_port",
+      "sub": "SFP 1G"
+    },
+    {
+      "id": "phy",
+      "text": "以太网 PHY",
+      "kind": "analog",
+      "col": 1,
+      "row": 1.5,
+      "group": "g_sw",
+      "sub": "×4",
+      "h": 1.0
+    },
+    {
+      "id": "switch",
+      "text": "交换芯片",
+      "kind": "core",
+      "col": 3,
+      "row": 1.5,
+      "group": "g_sw",
+      "sub": "8 端口",
+      "w": 1.5,
+      "h": 1.1
+    },
+    {
+      "id": "mac",
+      "text": "MAC/PHY 管理",
+      "kind": "io",
+      "col": 1,
+      "row": 4.5,
+      "group": "g_sw"
+    },
+    {
+      "id": "cpu",
+      "text": "管理 CPU",
+      "kind": "core",
+      "col": 3,
+      "row": 5,
+      "group": "g_mgmt",
+      "sub": "MIPS",
+      "w": 1.2,
+      "h": 0.6
+    },
+    {
+      "id": "flash",
+      "text": "配置 Flash",
+      "kind": "memory",
+      "col": 5,
+      "row": 3,
+      "group": "g_mgmt"
+    },
+    {
+      "id": "ddr",
+      "text": "运行内存",
+      "kind": "memory",
+      "col": 5,
+      "row": 3,
+      "group": "g_mgmt"
+    },
+    {
+      "id": "console",
+      "text": "调试串口",
+      "kind": "io",
+      "col": 5,
+      "row": 4,
+      "group": "g_mgmt",
+      "shape": "stadium"
+    },
+    {
+      "id": "led",
+      "text": "状态灯",
+      "kind": "io",
+      "col": 5,
+      "row": 5,
+      "group": "g_mgmt",
+      "shape": "stadium"
+    },
+    {
+      "id": "pwr",
+      "text": "电源 DC 12 V",
+      "kind": "power",
+      "col": 1,
+      "row": 7,
+      "group": "g_pwr",
+      "shape": "stadium"
+    },
+    {
+      "id": "dcdc",
+      "text": "DC-DC 稳压",
+      "kind": "power",
+      "col": 3,
+      "row": 7,
+      "group": "g_pwr",
+      "sub": "12 V → 3.3 / 1.8 / 1.0"
+    },
+    {
+      "id": "mgmt",
+      "text": "管理以太网",
+      "kind": "io",
+      "col": 5,
+      "row": 4,
+      "group": "g_mgmt"
+    }
+  ],
+  "edges": [
+    {
+      "from": "port0",
+      "to": "phy",
+      "kind": "data",
+      "label": "MDI",
+      "arrow": "both"
+    },
+    {
+      "from": "port1",
+      "to": "phy",
+      "kind": "data",
+      "label": "MDI",
+      "arrow": "both"
+    },
+    {
+      "from": "port2",
+      "to": "phy",
+      "kind": "data",
+      "label": "MDI",
+      "arrow": "both"
+    },
+    {
+      "from": "port3",
+      "to": "phy",
+      "kind": "data",
+      "label": "MDI",
+      "arrow": "both"
+    },
+    {
+      "from": "phy",
+      "to": "switch",
+      "kind": "bus",
+      "label": "RGMII",
+      "arrow": "both"
+    },
+    {
+      "from": "sfp0",
+      "to": "switch",
+      "kind": "bus",
+      "label": "SGMII",
+      "arrow": "both"
+    },
+    {
+      "from": "sfp1",
+      "to": "switch",
+      "kind": "bus",
+      "label": "SGMII",
+      "arrow": "both"
+    },
+    {
+      "from": "switch",
+      "to": "mac",
+      "kind": "logic",
+      "label": "SMI",
+      "arrow": "both"
+    },
+    {
+      "from": "switch",
+      "to": "cpu",
+      "kind": "data",
+      "label": "内部总线",
+      "arrow": "both"
+    },
+    {
+      "from": "cpu",
+      "to": "flash",
+      "kind": "bus",
+      "label": "SPI",
+      "arrow": "both"
+    },
+    {
+      "from": "cpu",
+      "to": "ddr",
+      "kind": "bus",
+      "label": "DDR2",
+      "arrow": "both"
+    },
+    {
+      "from": "cpu",
+      "to": "console",
+      "kind": "data",
+      "label": "UART"
+    },
+    {
+      "from": "cpu",
+      "to": "led",
+      "kind": "logic",
+      "label": "GPIO"
+    },
+    {
+      "from": "pwr",
+      "to": "dcdc",
+      "kind": "power",
+      "label": "12 V"
+    }
+  ],
+  "style": {
+    "gap_x": 0.28,
+    "gap_y": 0.13,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.45,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：电口经 PHY 接入交换芯片，光口直连 SGMII；管理 CPU 经内部总线配置交换芯片。"
+  ]
+}

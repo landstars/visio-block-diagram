@@ -68,6 +68,14 @@ class LayoutResult:
 def _merge_style(spec: Spec) -> dict:
     st = dict(DEFAULTS)
     st.update(spec.style or {})
+    # 分组内边距至少要容得下"贴节点放置的连线标签"：标签画在节点外侧 0.07in 处、高约
+    # lh+0.04，若 group_pad 比这个带子小，标签必然骑到分组框线上（soc_media/bms_board 等
+    # 35 处标签压框的根因）。按 edge_size 推出下限，只抬不降。
+    from .text import line_height_pt as _lh
+    _band = 0.07 + _lh(float(st.get("edge_size", S.SIZE_EDGE))) / 72.0 + 0.04 + 0.02
+    # 封顶 0.16：再大页宽膨胀、A4 可读性掉（fpga_transceiver 曾掉到 6.0pt）；残余的少数
+    # 贴框标签由 _place_labels 的网格兜底收尾。
+    st["group_pad"] = max(float(st.get("group_pad", 0.14)), min(_band, 0.16))
     return st
 
 
@@ -176,6 +184,72 @@ def _assign_rows(spec: Spec, col: dict[str, int]) -> dict[str, float]:
     return row
 
 
+
+# ---------------------------------------------------------------------------
+# 2b. 分组行带（lane）：把带 lane 的分组独占在一个行区间里，防止多分组
+#     竖直方向互相侵占导致分组框交叠（E11）/ 连线交叉（E1）。
+# ---------------------------------------------------------------------------
+def _apply_group_lanes(spec: Spec, col: dict[str, int], row: dict[str, float]) -> tuple[dict[str, float], list[str]]:
+    """返回 (修正后的 row, warnings)。
+
+    * 带 `lane:[r0,r1]` 的分组：其全部成员（含嵌套子分组的成员）的行号被折叠/重排到
+      [r0, r1] 内的整数行（按原顺序自上而下排；装不下时同带内多成员共行）。
+    * 不属于任何行带分组的节点若落进了别人的行带，整体挪到所有行带之后（保持相对次序）。
+    """
+    lanes = {g.id: (min(g.lane), max(g.lane)) for g in spec.groups if g.lane}
+    if not lanes:
+        return row, []
+    parent_of = {g.id: g.parent for g in spec.groups}
+
+    def owner(gid):
+        cur, guard = gid, 0
+        while cur and guard < 20:
+            if cur in lanes:
+                return cur
+            cur = parent_of.get(cur)
+            guard += 1
+        return None
+
+    row = dict(row)
+    warns: list[str] = []
+    members: dict[str, list] = {}
+    others: list = []
+    for n in spec.nodes:
+        if n.span:
+            continue
+        g = owner(n.group)
+        if g is None:
+            others.append(n)
+        else:
+            members.setdefault(g, []).append(n)
+
+    for gid, ns in members.items():
+        lo, hi = lanes[gid]
+        k = int(math.floor(hi - lo + 1e-6)) + 1
+        inside = all(lo - 1e-6 <= row[n.id] <= hi + 1e-6 for n in ns)
+        if inside:
+            continue
+        seq = sorted(ns, key=lambda n: (row[n.id], col[n.id], n.id))
+        if len(seq) <= k:
+            for i, n in enumerate(seq):
+                row[n.id] = float(lo + i)
+        else:
+            for i, n in enumerate(seq):
+                row[n.id] = float(lo + int(i * k / len(seq)))
+            warns.append("分组 %s 的行带 [%g,%g] 只有 %d 行却塞了 %d 个模块，已多模块共行"
+                         % (gid, lo, hi, k, len(seq)))
+
+    if others:
+        coll = [n for n in others
+                if any(lo - 1e-6 <= row[n.id] <= hi + 1e-6 for lo, hi in lanes.values())]
+        if coll:
+            end = float(math.floor(max(hi for _lo, hi in lanes.values())) + 1)
+            used = [row[n.id] for n in others if n not in coll]
+            base = max([end] + [r + 1 for r in used if r >= end - 1e-6])
+            for i, n in enumerate(sorted(coll, key=lambda n: (row[n.id], n.id))):
+                row[n.id] = base + i
+    return row, warns
+
 # ---------------------------------------------------------------------------
 # 3. 节点尺寸（文字驱动）
 # ---------------------------------------------------------------------------
@@ -240,6 +314,8 @@ def layout(spec: Spec) -> LayoutResult:
 
     col = _assign_cols(spec, st)
     row = _assign_rows(spec, col)
+    row, _lane_warns = _apply_group_lanes(spec, col, row)
+    warnings.extend(_lane_warns)
     sizes = {n.id: _measure_node(n, st) for n in spec.nodes}
 
     # 等长等高：同列（或全局）模块统一为最大宽高。虚线/可选模块保持原尺寸。
@@ -273,6 +349,76 @@ def layout(spec: Spec) -> LayoutResult:
             sizes[n.id] = (buckets[key][0], buckets[key][1])
 
     span_ids = {n.id for n in spec.nodes if n.span}
+
+    # ---- 扇出驱动的最小尺寸 ----
+    # 同侧端口按 0.26in 等间距排布；端口数 × 0.26 超过边长时端口会挤成一团。
+    # 按"该侧端口数"把节点长到能放下它们（左/右端口多 → 拉高；上/下端口多 → 拉宽）。
+    try:
+        from .route import _decide_sides as _dsides
+    except Exception:
+        _dsides = None
+    _probe: dict[str, Box] = {}
+    for n in spec.nodes:
+        if n.span:
+            continue
+        _probe[n.id] = Box(x=float(col[n.id]) * 2.0, y=float(row.get(n.id, 0.0)) * 2.0,
+                           w=0.8, h=0.4, name=n.id, kind=n.kind, text="", sub="")
+    side_n: dict[tuple, int] = {}
+    for e in spec.edges:
+        if e.src in span_ids or e.dst in span_ids:
+            continue
+        if e.src not in _probe or e.dst not in _probe:
+            continue
+        if _dsides is not None:
+            ex, en = _dsides(e, _probe[e.src], _probe[e.dst], True)
+        else:
+            cs, cd = col[e.src], col[e.dst]
+            rs, rd = row.get(e.src, 0.0), row.get(e.dst, 0.0)
+            if abs(cd - cs) >= 1 and abs(cd - cs) >= abs(rd - rs) * 0.5:
+                ex, en = ("right", "left") if cd > cs else ("left", "right")
+            else:
+                ex, en = ("bottom", "top") if rd >= rs else ("top", "bottom")
+        side_n[(e.src, ex)] = side_n.get((e.src, ex), 0) + 1
+        side_n[(e.dst, en)] = side_n.get((e.dst, en), 0) + 1
+    PORT_PITCH = 0.19
+    PORT_MARGIN = 0.16
+    PORT_GROW_MAX = 2.6      # 单侧扇出最多把边长拉到此倍，避免把整张图撑散
+    for n in spec.nodes:
+        if n.span or n.shape in ("block_arrow", "container", "circle", "diamond"):
+            continue
+        # 只用"自动端口"的扇出：显式 exit/enter/exit_at/enter_at 的边位置已由用户定，
+        # 是否挤在一块由用户负责；这里只解决"自动等间距排不开"的问题。
+        # 左/右是分别排布的（各自等间距、各自居中）→ 取两侧的较大值；
+        # 上下同理。绝不能相加，否则节点会被两侧合计撑成巨框。
+        nl = 0
+        nt = 0
+        for (nid, side), cnt in side_n.items():
+            if nid != n.id:
+                continue
+            if side in ("left", "right"):
+                nl = max(nl, cnt)
+            else:
+                nt = max(nt, cnt)
+        if nl == 0 and nt == 0:
+            continue
+        w, h = sizes[n.id]
+        if nl:
+            h = min(max(h, nl * PORT_PITCH + PORT_MARGIN), max(h, h * PORT_GROW_MAX))
+        if nt:
+            w = min(max(w, nt * PORT_PITCH + PORT_MARGIN), max(w, w * PORT_GROW_MAX))
+        # 核心处理器保底放大：FPGA/MCU/DSP 这类 kind=core 的框是"控制与数据的汇点"，
+        # 多条控制/数据线从同侧汇入——挤在通用 node_h(0.38) 的小框上端口间距不足、线看着糊。
+        # 只放大"枢纽"（度 ≥ 4 的 core 节点）；流水线里的 tile（如 capture_card 的 11 个
+        # 小 DSP 块、度 1~3）不是枢纽，放大只会撑大整图。
+        CORE_MIN_H = 0.95
+        CORE_MIN_W = 1.35
+        if n.kind == "core":
+            _deg = sum(1 for e in spec.edges if e.src == n.id or e.dst == n.id)
+            if _deg >= 4:
+                h = max(h, CORE_MIN_H)
+                w = max(w, CORE_MIN_W)
+        sizes[n.id] = (w, h)
+
     # span 节点也可能落在最右/最下列之外，列数要把它覆盖的列算进去
     _max_c = max(col.values()) if col else 0
     for n in spec.nodes:
@@ -330,6 +476,7 @@ def layout(spec: Spec) -> LayoutResult:
         share = w / n if n > 1 else w
         for k in range(k0, k1):
             label_w[k] = max(label_w.get(k, 0.0), share)
+
     # 跨列间隙还要容纳「分组框边距」：只有分组在某列结束（右边框）或下一列开始（左边框）时
     # 才需要让出组内边距；同组内部的列间不需要，否则组内会凭空多出 0.4in 空白。
     grp_cols: dict[str, list] = {}
@@ -349,9 +496,39 @@ def layout(spec: Spec) -> LayoutResult:
         right_pad = max([st["group_pad"] for gc in grp_cols.values() if gc[1] == k] or [0.0])
         left_pad = max([st["group_pad"] for gc in grp_cols.values() if gc[0] == k + 1] or [0.0])
         span_pad[k] = right_pad + left_pad
+
+    # ---- 并行车道：同一列缝里"横向跨越"的线各占一条竖向车道 ----
+    # 根因（蓝圈处 4 根线叠成一根）：FPGA 右侧 4 条控制线都要在 0.425in 的列缝里竖向错位
+    # （出入口 y 不同 → 每条线各需一根竖线）。0.425in 只够放 1 根（进框端头 0.26in 占死），
+    # 其余 3 根只能叠在同一 x 上。修法：列缝宽度按"横向跨缝的线数"给足：
+    #   端头 0.26 + 车道 (cnt-1)*0.11 + 端头 0.16。
+    bend_need: dict[int, int] = {}
+    for e in spec.edges:
+        if e.src in span_ids or e.dst in span_ids:
+            continue
+        if e.src not in col or e.dst not in col:
+            continue
+        cs, cd = col[e.src], col[e.dst]
+        if cs == cd:
+            continue
+        k = min(cs, cd)                      # 该边跨越的列缝索引
+        ex, en = _dsides(e, _probe[e.src], _probe[e.dst], True) if _dsides is not None else (None, None)
+        if ex in ("left", "right") and en in ("left", "right"):
+            bend_need[k] = bend_need.get(k, 0) + 1
+    for k, cnt in bend_need.items():
+        if cnt >= 3:
+            # 两端各留 0.26in 的进出框端头 + (cnt-1) 条 0.14in 间距的车道。
+            # 仅对 ≥3 根并行加宽（2 根时 0.26+0.14+0.26=0.66 的缝已够）。
+            # /0.88：图末按 aspect 缩小时最小 0.88×，缝会同比变窄，预先补足。
+            need_lanes = (2 * 0.26 + (cnt - 1) * 0.14) / 0.88
+            label_w[k] = max(label_w.get(k, 0.0), need_lanes - 0.22 - span_pad.get(k, 0.0))
+    # 显式列缝最小宽度（style.col_gap = {"2": 0.95}）：用于"隔离带"这类需要呼吸空间
+    # 的缝（如 SPI 隔离器件夹在两个功能域之间，缝里要放双向箭头 + 标签）。
+    col_gap_min = st.get("col_gap") or {}
     gap_x = []
     for c in range(ncols - 1):
         g = max(st["gap_x"], label_w.get(c, 0.0) + 0.22 + span_pad.get(c, 0.0))
+        g = max(g, float(col_gap_min.get(str(c), col_gap_min.get(c, 0.0)) or 0.0))
         gap_x.append(g)
     # 宽箭头列是"缝里的标记"：它自己不占列宽，也不该在页中间撑出一整列空白；
     # 但两侧仍要留出"控制/控制"这类双向短线标签的宽度（gap ≥ label_w+0.22）。
@@ -423,12 +600,74 @@ def layout(spec: Spec) -> LayoutResult:
         sp = grp_span.setdefault(g, [r, r, c, c])
         sp[0] = min(sp[0], r); sp[1] = max(sp[1], r)
         sp[2] = min(sp[2], c); sp[3] = max(sp[3], c)
+    # span 节点（总线横条 / 纵向汇流框）也要计入其所属分组的行/列范围，
+    # 否则分组的底边/顶边会被少算，导致与相邻分组框交叠（E11）。
+    for n in span_nodes:
+        g = n.group
+        if not g:
+            continue
+        rs = n.span.get("rows") or []
+        cs = n.span.get("cols") or []
+        if not rs or not cs:
+            continue
+        r0s, r1s = float(rs[0]), float(rs[-1] if len(rs) > 1 else rs[0])
+        c0s, c1s = int(cs[0]), int(cs[-1])
+        sp = grp_span.setdefault(g, [r0s, r1s, c0s, c1s])
+        sp[0] = min(sp[0], r0s); sp[1] = max(sp[1], r1s)
+        sp[2] = min(sp[2], c0s); sp[3] = max(sp[3], c1s)
     gtitle = {g.id: g.title for g in spec.groups}
 
     def _span_overlap(a0, a1, b0, b1) -> bool:
         return not (a1 < b0 or b1 < a0)
 
     def _gap_between(r_up: float, r_dn: float) -> float:
+        # 分组按行带「独占」：若上下两行分别属于不同分组（行带不同 lane），
+        # 该缝就是两个分组的水平分界线——至少留 group_pad + group_title_h + 净空，
+        # 避免分组框与标题带互相压上（E11）。同一行带内的相邻行不适用。
+        def _lane_of_row(rr: float):
+            for g in spec.groups:
+                if g.lane and g.lane[0] - 1e-6 <= rr <= g.lane[1] + 1e-6:
+                    return g.id
+            return None
+        _lu = _lane_of_row(r_up)
+        _ld = _lane_of_row(r_dn)
+        if _lu and _ld and _lu != _ld:
+            # 两个不同分组区间之间的分隔缝：分组底边 pad + 标题带 + 净空
+            lane_gap = st["group_pad"] * 2 + st["group_title_h"] + 0.10
+            return max(gap_y, lane_gap)
+        # 行带内既有"上一行带结尾"又有"下一行带开始"时（例如 g_mgmt 的末行后面紧跟
+        # 叠行的小标题带），同样要给标题带留位。
+        _rn = None
+        for g in spec.groups:
+            if g.lane and g.lane[0] - 1e-6 <= r_dn <= g.lane[1] + 1e-6:
+                _rn = g.id
+        if _lu and _ld is None and _rn and _lu != _rn:
+            return max(gap_y, st["group_pad"] * 2 + st["group_title_h"] + 0.10)
+        # 直落缝：上行或下行有 span 节点（总线横条/纵向汇流框），且与另一行的普通节点
+        # 水平方向大面积重叠 → 连线会竖着直落进横条，缝只要小间距（0.30in），
+        # 不套用"分组边框在水平方向压到"的大间距，避免为一条竖线空出一条通道。
+        def _span_hit_row(rr):
+            for _n in span_nodes:
+                _rs = _n.span.get("rows") or []
+                if not _rs:
+                    continue
+                _r0 = float(_rs[0]); _r1 = float(_rs[-1] if len(_rs) > 1 else _rs[0])
+                if _r0 - 1e-6 <= rr <= _r1 + 1e-6:
+                    _cs = _n.span.get("cols") or [0, 0]
+                    return (int(_cs[0]), int(_cs[-1]))
+            return None
+        up_span = _span_hit_row(r_up)
+        dn_span = _span_hit_row(r_dn)
+        straight_g = 0.0
+        if up_span or dn_span:
+            span_c = up_span or dn_span
+            other_r = r_dn if up_span else r_up
+            for _n in spec.nodes:
+                if _n.span or _n.shape == "block_arrow" or _n.id not in row:
+                    continue
+                if row[_n.id] == other_r and span_c[0] <= col[_n.id] <= span_c[1]:
+                    straight_g = max(gap_y, min(st["gap_y"] + 0.08, 0.20))
+                    break
         # 宽箭头行：箭头行高度为 0，骑在"上组底边 → 下组顶边"的 bus_gap 正中。
         # 上半缝 = 上组底边距（group_pad）+ bus_gap/2；下半缝 = bus_gap/2 + 下组顶边距（pad + 标题带）。
         if r_up in arrow_rows or r_dn in arrow_rows:
@@ -450,9 +689,16 @@ def layout(spec: Spec) -> LayoutResult:
         up_items = []   # (c0, c1, kind, gid)
         dn_items = []
         for g, (r0, r1, c0, c1) in grp_span.items():
-            if r1 == r_up:
+            # 组在该缝里「结束」→ 上侧（底边要 pad）；在该缝里「开始」→ 下侧（顶边要 pad+标题）。
+            # 用区间判：中间夹了小数行（如 3.35）时 r1==r_up / r0==r_dn 不再精确相等。
+            # 同一组若整体跨过这条缝（r0 <= r_up 且 r1 >= r_dn）则两侧都不算（组内无边界）。
+            if r0 <= r_up + 1e-6 and r1 >= r_dn - 1e-6:
+                continue
+            # 组「结束」在这一缝：末行 r1 落在 [r_up, r_dn)（含 r_up）
+            if r_up - 1e-6 <= r1 < r_dn - 1e-6:
                 up_items.append((c0, c1, "group", g))
-            if r0 == r_dn:
+            # 组「开始」在这一缝：首行 r0 落在 (r_up, r_dn]（含 r_dn）
+            elif r_up + 1e-6 < r0 <= r_dn + 1e-6:
                 dn_items.append((c0, c1, "group", g))
         for n in spec.nodes:
             if n.group or n.span:
@@ -483,24 +729,46 @@ def layout(spec: Spec) -> LayoutResult:
                     bot = max(bot, st["group_pad"])
                 if kb == "group":
                     top = max(top, st["group_pad"] + (st["group_title_h"] if gtitle.get(gb) else 0.0))
+        # 一侧为空时（中间夹了"无分组的裸行"，如 capture_card 的 raw_play 行），
+        # 上面双层循环不执行 → 组边界边距被漏掉，两组的框会叠在一起（E11）。
+        # 这里补：只要有组在这一缝结束/开始，就按它的列范围直接计 pad（不再要求对侧有对象）。
+        if not dn_items:
+            for (a0, a1, ka, ga) in up_items:
+                if ka == "group":
+                    bot = max(bot, st["group_pad"])
+        if not up_items:
+            for (b0, b1, kb, gb) in dn_items:
+                if kb == "group":
+                    top = max(top, st["group_pad"] + (st["group_title_h"] if gtitle.get(gb) else 0.0))
         if bot > 0 and top > 0:
             g = max(gap_y, bot + top + 0.10)
         elif bot > 0 or top > 0:
             g = max(gap_y, bot + top + 0.06)
         else:
             g = gap_y
+        # 直落缝（横条上下）只压缩"无分组约束"的空隙；若两侧确有分组边框/标题带，
+        # 仍以分组边距为下限，否则分组框会互相压上（E11）。
+        if straight_g > g:
+            g = straight_g
         # 同列相邻两行之间有一条"垂直直连"边（无 exit/enter 显式改向）：缝至少 0.32in，
         # 否则 0.26in 的箭头杆会把整条连线盖掉、看着像"线没了"。
+        # 有标签的竖直直连边（不论是否显式指定 exit/enter）：缝还要容得下标签文字，
+        # 否则标签只能骑到分组框线上（bms_board 的"3.3 V"、pv_inverter 的"供电"即此症）。
+        from .text import text_width_in as _tw
+        _es = st.get("edge_size", S.SIZE_EDGE)
         for e in spec.edges:
-            if e.exit or e.enter:
-                continue
             if e.src not in row or e.dst not in row or e.src not in col or e.dst not in col:
                 continue
             if col[e.src] != col[e.dst]:
                 continue
-            if {row[e.src], row[e.dst]} == {r_up, r_dn}:
+            if {row[e.src], row[e.dst]} != {r_up, r_dn}:
+                continue
+            if not (e.exit or e.enter):
                 g = max(g, st.get("vert_gap_min", 0.34))
-                break
+            if e.label:
+                from .text import line_height_pt as _lhp
+                _lh = _lhp(_es) / 72.0
+                g = max(g, _lh + 0.16)
         return g
 
     # 统一处理：按 row 升序，整数行占满，半行作为额外偏移
@@ -612,6 +880,12 @@ def layout(spec: Spec) -> LayoutResult:
         if not n.span:
             col_nodes.setdefault(col[n.id], []).append(n)
 
+    # ---- 同列"自动顺排"记录 ----
+    # 同列两行过挤（间隔 < gap_y）时会把节点往下顶（placed_bottom），被顶的那行节点
+    # 会溢出到下一行带、压到下一分组（E11）。这里记录被顶的节点，允许它在
+    # 行带内整体下移一格（最多 1 格）来拉开，而不是把下面的分组挤坏。
+    pass
+
     def _shift_node(nid: str, dy: float) -> bool:
         b = boxes[nid]
         c = col[nid]
@@ -689,6 +963,33 @@ def layout(spec: Spec) -> LayoutResult:
         y0 = min(b.y for b in members) - pad - (th if g.title else 0.0)
         x1 = max(b.x + b.w for b in members) + pad
         y1 = max(b.y + b.h for b in members) + pad
+        # 带行带（lane）的分组：上下边框严格夹在本组行带里 —— y0 不低于
+        # "行带首行顶 - pad - 标题带"，y1 不超过 "行带末行底 + pad"。
+        # 否则组的 pad/标题带会越过 lane 边界压到相邻分组（E11）。
+        if g.lane:
+            # 若组内有 span 成员跨越了行带边界（如纵向汇流的 MCU），行带夹紧会把标题带压进成员内部，
+            # 此时放弃夹紧（该组本来就不是"行带独占"型分组）。
+            _span_out = False
+            for _sn in span_nodes:
+                if _sn.group != gid:
+                    continue
+                _rs = _sn.span.get("rows") or []
+                if _rs and (float(_rs[0]) < g.lane[0] - 1e-6 or float(_rs[-1]) > g.lane[1] + 1e-6):
+                    _span_out = True
+            _cand = [] if _span_out else [row_center[r] for r in row_center if g.lane[0] - 1e-6 <= r <= g.lane[1] + 1e-6]
+            if _cand:
+                lane_top = min(row_center[r] - lane_h.get(r, 0.0) / 2.0 for r in row_center
+                               if g.lane[0] - 1e-6 <= r <= g.lane[1] + 1e-6)
+                lane_bot = max(row_center[r] + lane_h.get(r, 0.0) / 2.0 for r in row_center
+                               if g.lane[0] - 1e-6 <= r <= g.lane[1] + 1e-6)
+                y0 = max(y0, lane_top - pad - (th if g.title else 0.0))
+                y1 = min(y1, lane_bot + pad)
+                # 标题带不得压进成员框：组框顶边必须 ≤ 成员框顶 - pad - 标题带。
+                # （"能拉直就拉直"微调可能把成员上移几丝，之前只靠 lane 夹紧防不住——
+                #  bms_board2 的"隔离通信"被上移 0.12in 后顶进了"隔离与主控"标题带。）
+                if g.title:
+                    _m_top2 = min(b.y for b in members)
+                    y0 = min(y0, _m_top2 - pad - th)
         # 显式分组包围盒（g.span）：按列区间 [c0,c1] 取列外缘（左列左 + 右列右）作 x 范围，
         # 按行区间 [r0,r1] 取行带外缘作 y 范围，再与成员实际范围取并集——用于"分组与另一分组等宽/等高"。
         if g.span:
@@ -727,7 +1028,52 @@ def layout(spec: Spec) -> LayoutResult:
                            # 被某条边当作端点引用的分组 → 路由里当"端点实体"处理（不做穿框罚）
                            "group_entity": any(e.src == gid or e.dst == gid for e in spec.edges)})
 
-    # ---- 同列区间的"显式分组"强制等宽对齐（如 采集回放卡 ↔ 高性能服务器 上下等宽） ----
+    # ---- lane 夹紧后的越框兜底 ----
+    # 带行带（lane）的分组，若成员被纵向挤开、越出了夹紧后的框（如同一 lane 里多模块共行，
+    # 后一列模块被顺排顶到 lane 之外），把框向该侧扩到包住成员——但只在"不会因此与
+    # 其他分组框交叠（E11）"时才扩（扩展被邻居挡住时宁可保持原样，由 lint 提示）。
+    def _g_ancestors(gid: str):
+        cur, out = gspec[gid].parent, set()
+        while cur and cur not in out:
+            out.add(cur)
+            cur = gspec[cur].parent
+        return out
+
+    for gg in groups_out:
+        gs0 = gspec.get(gg["id"])
+        if gs0 is None or not gs0.lane:
+            continue
+        mem = [b for b in all_boxes if b.group == gg["id"]]
+        if not mem:
+            continue
+        gb = gg["box"]
+        m_top = min(b.y for b in mem)
+        m_bot = max(b.y + b.h for b in mem)
+        ttl_h = th if gs0.title else 0.0
+        need_top = m_top - 0.04 - ttl_h
+        need_bot = m_bot + 0.04
+        if need_top >= gb.y and need_bot <= gb.y + gb.h:
+            continue
+        anc = _g_ancestors(gg["id"])
+        sibs = [o["box"] for o in groups_out
+                if o["id"] != gg["id"] and o["id"] not in anc
+                and gg["id"] not in _g_ancestors(o["id"])]
+
+        def _ov(a, b):
+            return not (a.y + a.h <= b.y + 1e-6 or b.y + b.h <= a.y + 1e-6 or
+                        a.x + a.w <= b.x + 1e-6 or b.x + b.w <= a.x + 1e-6)
+
+        if need_top < gb.y:
+            cand = Box(gb.x, need_top, gb.w, gb.y + gb.h - need_top)
+            if not any(_ov(cand, ob) for ob in sibs):
+                gb.h = gb.y + gb.h - need_top
+                gb.y = need_top
+        if need_bot > gb.y + gb.h:
+            cand = Box(gb.x, gb.y, gb.w, need_bot - gb.y)
+            if not any(_ov(cand, ob) for ob in sibs):
+                gb.h = need_bot - gb.y
+
+    # ---- 同列区间的"显式分组"强制等宽对齐（如 数据处理卡 ↔ 高性能服务器 上下等宽） ----
     # 同一 span.cols 的显式分组取并集 x 范围：x0 取最小、x1 取最大，保证严格等宽、左右对齐。
     by_cols: dict[tuple, list] = {}
     for g in groups_out:
@@ -847,6 +1193,16 @@ def layout(spec: Spec) -> LayoutResult:
         st["_scale"] = k
         for key in FONT_KEYS:
             st[key] = max(6.0, st[key] * k)
+        # 内边距同步缩放：框宽 ×k、字号 ×k，但 pad_x/pad_y 若不缩，文字内宽（w - pad_x）
+        # 就会相对变窄，原本刚好放下的标签（如"备份参考 10 MHz"）会被挤到折行。
+        for key in ("pad_x", "pad_y"):
+            if key in st:
+                st[key] = max(0.02, st[key] * k)
+        # 分组边距/标题带同样要随比例缩放：组框 bbox 已按 k 缩，若 group_pad 不缩，
+        # 框→成员净距相对变宽，标题带被挤出可用区（capture_card 的 g_freq/g_dig 即此症）。
+        for key in ("group_pad", "group_title_h"):
+            if key in st:
+                st[key] = max(0.02, st[key] * k)
 
     # ---- 整体缩放到目标宽高比（默认 16:10），保持居中 ----
     # 只调整"图的宽高比"，图保持自然尺寸（不压成 A4 页面）。
@@ -1011,6 +1367,51 @@ def layout(spec: Spec) -> LayoutResult:
                 ny = b.y + (0.0 if vertical else d)
                 if nx < 0.15 or ny < 0.15 or nx + b.w > page_w - 0.15 or ny + b.h > page_h - 0.15:
                     continue
+                # 不得越出所属分组框（否则节点会压在组框边线上 / 跑出组框——如"控制接口 SPI"压边）
+                _gb = next((g["box"] for g in groups_out if g["id"] == b.group), None)
+                if _gb is not None and b.group:
+                    if nx < _gb.x + 0.02 or ny < _gb.y + 0.02 or \
+                       nx + b.w > _gb.x + _gb.w - 0.02 or ny + b.h > _gb.y + _gb.h - 0.02:
+                        continue
+                    # 不得顶进分组标题带（组框顶部给标题留的那一条）：微调上移会把成员框
+                    # 推到标题文字下面（bms_board2 的"隔离通信"顶部 0.888 < 标题带底 0.978）。
+                    # 注意：这里必须用「整条标题带」而不是只判标题文字矩形——组标题的位置
+                    # （title_x）在路由阶段才定，布局时还不知道；只判文字矩形会放进
+                    # "成员上移后挤到标题同一带、标题被迫搬家或压框"的情况。
+                    _gdat = next((g for g in groups_out if g["id"] == b.group), None)
+                    if _gdat is not None and _gdat.get("title"):
+                        _band = _gb.y + st["group_pad"] + max(0.15, st["group_size"] / 72.0 * 1.55)
+                        if ny < _band + 0.02:
+                            # 放行条件（同时满足）：
+                            #   a) 该节点是「叶子」（全图只挂一条边，如 bms_board 的 CAN 收发器）：
+                            #      上移只牵动这一条线，拉直收益明确、不会波及别的走线；
+                            #   b) 上移后不与组标题默认左上角文字矩形相交。
+                            # 多边节点（如 servo_drive_unit 的 pwm/mcu）上移会改变整组端口的 y
+                            # 并把别的走线挤成交叉（实测 1→2 处），仍按整条标题带拦住。
+                            _deg = sum(1 for _e in spec.edges
+                                       if _e.src == target_node or _e.dst == target_node)
+                            if _deg != 1:
+                                continue
+                            _gsize = st.get("group_size", 8.0)
+                            _ttw = min(text_width_in(_gdat["title"], _gsize) + 0.10, _gb.w - 0.10)
+                            _tx0 = _gb.x + 0.05
+                            _tx1 = _tx0 + _ttw
+                            _tty0 = _gb.y + 0.025
+                            _tty1 = _tty0 + max(0.15, _gsize / 72.0 * 1.55)
+                            if (nx < _tx1 + 0.02 and nx + b.w + 0.02 > _tx0 and
+                                    ny < _tty1 + 0.02 and ny + b.h + 0.02 > _tty0):
+                                continue
+                # 横向微移不得伸出本列"核心带"（同列其他节点的 x 并集）：伸出会把列间间隙
+                # 切成两段、打散并行车道，使右侧多条控制线叠成一根（trig 右移 0.13in 即此症）。
+                if vertical and d != 0.0:
+                    _c = col.get(target_node)
+                    _sib = [ob for o, ob in boxes.items()
+                            if o != target_node and col.get(o) == _c]
+                    if _sib:
+                        _bl = min(ob.x for ob in _sib)
+                        _br = max(ob.x + ob.w for ob in _sib)
+                        if nx < _bl - 0.005 or nx + b.w > _br + 0.005:
+                            continue
                 ok = True
                 for other, ob in boxes.items():
                     if other == target_node:

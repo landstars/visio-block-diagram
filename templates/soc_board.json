@@ -1,8 +1,8 @@
 {
-  "title": "某型数据采集处理板卡原理框图",
-  "caption": "图 1  数据采集处理板卡原理框图",
+  "title": "某型数据处理板卡原理框图",
+  "caption": "图 1  数据处理板卡原理框图",
   "page": "auto",
-  "palette": "apple-flat",
+  "palette": "st-framework",
   "direction": "LR",
   "legend": true,
   "notes": [
@@ -185,14 +185,6 @@
       "to": "fpga",
       "label": "REFCLK",
       "kind": "clock",
-      "exit": "top",
-      "enter": "bottom"
-    },
-    {
-      "from": "pwr",
-      "to": "fpga",
-      "label": "1.0 V / 1.8 V",
-      "kind": "power",
       "exit": "top",
       "enter": "bottom"
     }

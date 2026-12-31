@@ -31,16 +31,26 @@ def _draw_group(sw: ShapeWriter, g: dict, palette: S.Palette, st: dict, shapes: 
     gb: Box = g["box"]
     kind = g["kind"]
     tone = S.resolve_tone(palette, kind if kind in palette.tones else "sub")
-    # 分组底：极浅填充 + 细描边；虚线分组用虚线
-    fill = tone["fill"] if kind not in ("sub",) else "#FFFFFF"
-    stroke = tone["stroke"]
+    # 分组底：极浅填充 + 细描边；虚线分组用虚线。
+    # 风格开关 palette.group_fill=="white"：组框一律纯白底（ST datasheet / 论文风——
+    # 分组只是线框，层级交给模块自身的灰度），否则用成员色的 55% 透明浅底（苹果风）。
+    white = str(getattr(palette, "group_fill", "") or "") == "white"
+    if white:
+        fill = "#FFFFFF"
+        ftrans = 0.0
+        ltrans = 0.0
+        stroke = palette.ink2 if kind in ("sub", "logic") else tone["stroke"]
+    else:
+        fill = tone["fill"] if kind not in ("sub",) else "#FFFFFF"
+        ftrans = 55.0 if kind != "sub" else 0.0
+        ltrans = 25.0 if kind == "sub" else 0.0
+        stroke = tone["stroke"]
     shapes.append(sw.box(
         gb, fill=fill, line=stroke, lw=S.LW_GROUP,
         radius=0.06 if gb.w > 0.6 else 0.02,
         text="", sub="", size=st["group_size"] if "group_size" in st else S.SIZE_GROUP,
         sub_size=0.0, color=palette.ink2, sub_color=palette.ink2,
-        dashed=g["dashed"], fill_trans=0.55 if kind != "sub" else 0.0,
-        line_trans=0.25 if kind == "sub" else 0.0,
+        dashed=g["dashed"], fill_trans=ftrans, line_trans=ltrans,
     ))
 
 
@@ -52,11 +62,15 @@ def group_title_rect(g: dict, size: float | None = None) -> tuple:
     h = max(0.15, size / 72.0 * 1.55)
     gb: Box = g["box"]
     tw = min(text_width_in(g["title"], size) + 0.10, gb.w - 0.10)
+    # 顶边距 0.03→0.025：组框顶部留给标题的带子 = group_pad + group_title_h，
+    # 若带子恰好等于 h+0.03（capture_card / st_datacard 缩放到 0.88 后），标题会刚好
+    # 压到成员框顶边 0.004in。把顶边距收 5 丝，留出文字与框线的净空。
+    ty = gb.y + 0.025
     if g.get("title_x") is not None:
-        return (g["title_x"] + 0.01, gb.y + 0.03, tw, h)
+        return (g["title_x"] + 0.01, ty, tw, h)
     if g.get("title_side") == "right":
-        return (gb.x + gb.w - 0.05 - tw, gb.y + 0.03, tw, h)
-    return (gb.x + 0.06, gb.y + 0.03, tw, h)
+        return (gb.x + gb.w - 0.05 - tw, ty, tw, h)
+    return (gb.x + 0.06, ty, tw, h)
 
 
 def _draw_group_title(sw: ShapeWriter, g: dict, palette: S.Palette, shapes: list[str], st: dict | None = None) -> None:

@@ -2,7 +2,7 @@
   "title": "工业相机主板原理框图",
   "caption": "图 1  工业相机主板原理框图",
   "page": "auto",
-  "palette": "apple-flat",
+  "palette": "st-framework",
   "direction": "LR",
   "legend": true,
   "notes": [
@@ -178,14 +178,6 @@
       "label": "系统时钟",
       "kind": "clock",
       "exit": "right",
-      "enter": "bottom"
-    },
-    {
-      "from": "pwr",
-      "to": "fpga",
-      "label": "3 路电源",
-      "kind": "power",
-      "exit": "top",
       "enter": "bottom"
     }
   ],

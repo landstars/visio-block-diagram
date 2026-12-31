@@ -1,0 +1,257 @@
+{
+  "title": "光伏并网逆变器原理框图",
+  "page": "auto",
+  "target_page": "A4L",
+  "palette": "st-framework",
+  "direction": "LR",
+  "legend": true,
+  "groups": [
+    {
+      "id": "g_dc",
+      "title": "直流侧",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "g_inv",
+      "title": "逆变与并网",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "g_ctrl",
+      "title": "控制与驱动",
+      "kind": "core",
+      "dashed": false,
+      "lane": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "g_io",
+      "title": "并网接口",
+      "kind": "io",
+      "dashed": true,
+      "lane": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "g_pwr",
+      "title": "辅助电源",
+      "kind": "power",
+      "dashed": true,
+      "lane": [
+        3,
+        3
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pv",
+      "text": "光伏组串",
+      "kind": "power",
+      "col": 0,
+      "row": 0,
+      "group": "g_dc",
+      "shape": "stadium",
+      "sub": "MPPT 输入"
+    },
+    {
+      "id": "boost",
+      "text": "Boost 升压",
+      "kind": "power",
+      "col": 1,
+      "row": 0,
+      "group": "g_dc"
+    },
+    {
+      "id": "bus",
+      "text": "直流母线",
+      "kind": "power",
+      "col": 2,
+      "row": 0,
+      "group": "g_dc",
+      "sub": "600 V DC"
+    },
+    {
+      "id": "inv",
+      "text": "H 桥逆变",
+      "kind": "power",
+      "col": 3,
+      "row": 0,
+      "group": "g_inv"
+    },
+    {
+      "id": "lcl",
+      "text": "LCL 滤波",
+      "kind": "power",
+      "col": 4,
+      "row": 0,
+      "group": "g_inv"
+    },
+    {
+      "id": "grid",
+      "text": "并网输出",
+      "kind": "power",
+      "col": 5,
+      "row": 0,
+      "group": "g_inv",
+      "shape": "stadium",
+      "sub": "230 V AC"
+    },
+    {
+      "id": "mppt",
+      "text": "MPPT 控制器",
+      "kind": "logic",
+      "col": 1,
+      "row": 2,
+      "group": "g_ctrl"
+    },
+    {
+      "id": "mcu",
+      "text": "数字控制 DSP",
+      "kind": "core",
+      "col": 2,
+      "row": 2,
+      "group": "g_ctrl",
+      "sub": "TMS320",
+      "w": 1.3,
+      "h": 0.62
+    },
+    {
+      "id": "pwm",
+      "text": "PWM 驱动",
+      "kind": "core",
+      "col": 3,
+      "row": 2,
+      "group": "g_ctrl"
+    },
+    {
+      "id": "samp",
+      "text": "采样与保护",
+      "kind": "analog",
+      "col": 4,
+      "row": 2,
+      "group": "g_ctrl"
+    },
+    {
+      "id": "relay",
+      "text": "并网继电器",
+      "kind": "io",
+      "col": 5,
+      "row": 2,
+      "group": "g_io",
+      "shape": "stadium"
+    },
+    {
+      "id": "aux",
+      "text": "辅助电源",
+      "kind": "power",
+      "col": 2,
+      "row": 3,
+      "group": "g_pwr"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pv",
+      "to": "boost",
+      "kind": "power",
+      "label": "DC"
+    },
+    {
+      "from": "boost",
+      "to": "bus",
+      "kind": "power",
+      "label": "升压后"
+    },
+    {
+      "from": "bus",
+      "to": "inv",
+      "kind": "power",
+      "label": "DC"
+    },
+    {
+      "from": "inv",
+      "to": "lcl",
+      "kind": "power",
+      "label": "PWM 波"
+    },
+    {
+      "from": "lcl",
+      "to": "grid",
+      "kind": "power",
+      "label": "AC"
+    },
+    {
+      "from": "mppt",
+      "to": "boost",
+      "kind": "logic",
+      "label": "PWM"
+    },
+    {
+      "from": "mcu",
+      "to": "mppt",
+      "kind": "logic",
+      "label": "控制",
+      "arrow": "both"
+    },
+    {
+      "from": "mcu",
+      "to": "pwm",
+      "kind": "logic",
+      "label": "PWM"
+    },
+    {
+      "from": "pwm",
+      "to": "inv",
+      "kind": "logic",
+      "label": "驱动"
+    },
+    {
+      "from": "samp",
+      "to": "mcu",
+      "kind": "analog",
+      "label": "采样"
+    },
+    {
+      "from": "mcu",
+      "to": "relay",
+      "kind": "logic",
+      "label": "继电器控制"
+    }
+  ],
+  "style": {
+    "gap_x": 0.26,
+    "gap_y": 0.14,
+    "group_pad": 0.08,
+    "group_title_h": 0.16,
+    "pad_x": 0.11,
+    "pad_y": 0.05,
+    "node_w": 0.92,
+    "node_w_min": 0.74,
+    "node_w_max": 1.6,
+    "node_h": 0.38,
+    "uniform_size": "col",
+    "aspect": 1.7,
+    "margin_x": 0.32,
+    "edge_size": 7.4,
+    "group_size": 7.8,
+    "bus_gap": 0.28
+  },
+  "notes": [
+    "注：直流母线为功率汇总点；MPPT 与 PWM 均由数字控制 DSP 管理。"
+  ]
+}
