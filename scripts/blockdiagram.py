@@ -44,6 +44,8 @@ def main(argv=None) -> int:
     ap.add_argument("--embed", choices=["png", "ole"], default="png",
                     help="插入 Word 的方式：png（300dpi 位图，默认，打印清晰、任何电脑显示一致）/ ole（嵌入 .vsdx，双击可编辑）")
     ap.add_argument("--insert", help="把生成结果插入指定 .docx（追加到文末；配合 --embed png|ole）")
+    ap.add_argument("--engine", choices=["classic", "elk"], default=None,
+                    help="布局引擎：classic（默认，自研网格+路由）/ elk（Eclipse Layout Kernel 分层+正交，需 node + npm i elkjs）；spec 可写 engine: elk")
     args = ap.parse_args(argv)
 
     from vbdlib.preview import visio_available
@@ -117,7 +119,8 @@ def main(argv=None) -> int:
     out = args.out or str(Path.cwd() / "out" / spec_path.stem)
     try:
         res = render_spec(spec_data, out, backend="both" if args.svg else "vsdx",
-                          preview=args.preview, preview_dpi=args.dpi, lint=not args.no_lint)
+                          preview=args.preview, preview_dpi=args.dpi, lint=not args.no_lint,
+                          engine=args.engine)
     except Exception as e:
         print("渲染失败：%s" % e, file=sys.stderr)
         return 1

@@ -303,15 +303,22 @@ def _draw_legend(sw: ShapeWriter, spec: Spec, lay, palette: S.Palette, st: dict,
 
 def render_spec(spec_data: dict, out_base: str, backend: str = "vsdx",
                 preview: bool = False, preview_dpi: int = 200,
-                lint: bool = True) -> RenderResult:
+                lint: bool = True, engine: str | None = None) -> RenderResult:
     spec = parse_spec(spec_data)
     lr = spec.direction != "TB"
     palette = S.get_palette(spec.palette)
+    engine = (engine or spec.engine or "classic").lower()
 
-    lay: LayoutResult = layout(spec)
-    routes, rwarn = route_edges(spec, lay.nodes, lay.groups, palette, lr,
-                                lay.page_w, lay.page_h, lay.style)
-    warnings = list(lay.warnings) + rwarn
+    if engine == "elk":
+        # ELK 后端：对齐/间距/正交通道交给 Eclipse Layout Kernel
+        from .elk_layout import build as elk_build
+        lay, routes, ewarn = elk_build(spec)
+        warnings = list(lay.warnings) + list(ewarn)
+    else:
+        lay: LayoutResult = layout(spec)
+        routes, rwarn = route_edges(spec, lay.nodes, lay.groups, palette, lr,
+                                    lay.page_w, lay.page_h, lay.style)
+        warnings = list(lay.warnings) + rwarn
 
     sw = ShapeWriter(lay.page_w, lay.page_h)
     shapes: list[str] = []

@@ -128,6 +128,7 @@ class Spec:
     legend: bool = False
     show: dict = field(default_factory=dict)   # title/caption/notes/legend 是否绘制（默认全关：图插入文档，图号图名由文档负责）
     frame: dict | None = None
+    engine: str | None = None                  # "classic"（默认）| "elk"：ELK 分层布局后端
     raw: dict = field(default_factory=dict)
 
 
@@ -179,6 +180,7 @@ def parse_spec(data: dict) -> Spec:
         notes=[str(x) for x in data.get("notes", []) or []],
         style=dict(data.get("style", {}) or {}),
         legend=bool(data.get("legend", False)),
+        engine=(str(data.get("engine")) if data.get("engine") else None),
         show=dict(data.get("show", {}) or {}),
         frame=(dict(data["frame"]) if isinstance(data.get("frame"), dict) else
                ({"title": ""} if data.get("frame") else None)),

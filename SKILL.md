@@ -1,7 +1,7 @@
 ---
 name: visio-block-diagram
 description: "工程框图绘制：把整机/设备、板卡、电路模块的连接关系画成 Visio .vsdx 原生框图。适用于整机系统原理框图、设备内模块连接图、板卡内电路模块连接图、电源树、时钟树、信号链框图。当用户说「画一张系统框图」「画板卡原理框图」「画整机框图」「画模块连接关系图」「用 Visio 画框图」「出 .vsdx 框图」「画电源树/时钟树」时触发。输出扁平化、宋体+Times New Roman、连线横平竖直不交叉的工程图风格（参考 ADI/TI/Xilinx/ST/华为 datasheet 与 IEEE/IEC 工程制图惯例）。支持先写 MD 草稿做元素/连线/包含关系统计与布线评估再转 Visio。不用于流程图、时序图、网络拓扑、思维导图。"
-version: 1.4.2
+version: 1.5.0
 display_name: 工程框图绘制（Visio）
 display_name_en: Engineering Block Diagram (Visio)
 license: MIT
@@ -22,6 +22,12 @@ python scripts/blockdiagram.py --check
 - `.vsdx` 由**纯 Python 直接写 OOXML**，不依赖 Visio 激活（本机 Visio 未激活也能出可编辑文件）。
 - `--preview` 才需要本机 Visio（COM）导出 PDF/PNG；不可用时静默降级，不影响 .vsdx。
 - `--svg` 额外输出同几何 SVG，便于网页预览。
+- **布局引擎二选一**（v1.5.0 起）：`classic`（默认，自研网格+车道路由，零依赖）与
+  `elk`（Eclipse Layout Kernel 分层+正交布线，需 Node ≥16 且在 skill 根目录 `npm i elkjs`）。
+  spec 写 `"engine": "elk"` 或命令行 `--engine elk` 启用；ELK 负责跨分组对齐、层距、
+  正交通道与端口排序，"固定模块"（分组标 `"data": {"fixed": true}`，如 SoM）由 Python
+  预排内部堆叠后作为一个带边框端口的大节点参与全局布局——模块内 0 折直连、
+  模块间交给 ELK，两全。ELK 不可用时自动回退 classic。
 
 ## 二、标准流程
 

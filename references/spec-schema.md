@@ -26,6 +26,9 @@
 `col_gap`(如 `{"2": 0.80}`) 显式列缝最小宽度（按列缝下标；用于"隔离带"这类需要呼吸空间的缝）
 `lane_smart`(false 默认；true 时「同 row 的左右直连线」不再计入竖向车道需求 → 列缝更窄更紧凑；会改变既有图布线，按图开启)
 `vert_gap_pad`(0 默认；同列竖向直连边（带标签）额外增加的行间留白，放标签与箭头不挤，如 0.26)
+`engine`("classic" 默认 | "elk"：Eclipse Layout Kernel 分层+正交布局后端；需 node + npm i elkjs，不可用回退 classic)
+分组字段 `"data": {"fixed": true}`（engine=elk 时）：固定模块——成员竖排由 Python 预排
+（端口等距对称、内部连线 0/2 折直连），对外连线接到模块边框端口参与 ELK 全局布局
 
 ## groups
 
