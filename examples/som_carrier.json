@@ -38,9 +38,6 @@
           0,
           3
         ]
-      },
-      "data": {
-        "fixed": true
       }
     }
   ],
@@ -304,7 +301,7 @@
       "arrow": "both",
       "exit": "bottom",
       "enter": "right",
-      "exit_on": "group"
+      "exit_at": 0.939
     }
   ],
   "style": {
@@ -325,6 +322,5 @@
   "fonts": {
     "ascii": "Times New Roman",
     "cjk": "SimSun"
-  },
-  "engine": "elk"
+  }
 }

@@ -79,11 +79,15 @@ scripts/vbdlib/             引擎（style/text/geom/model/layout/route/vsdx/svg
 
 ## 版本
 
+- `1.5.1`（2027-01-01）：`som_carrier` 从 ELK 回退 classic（恢复 v1.4.2 端口设置）——ELK 首版在图上出现
+  两处退化：① `PCIe/SDIO→M.2 Key E` 线在 SoC 右侧出钩；② `UART/I2C/SPI→40-pin` 改从 SoM 边框底部
+  穿出，箭头与标签挤压。ELK 保留为实验后端（`--engine elk` / `"engine":"elk"`），逐图验证后再转正。
+  回退后实测：8.74×6.36in、A4 主字 8.6pt、0 error/0 warn/0 交叉、全部连线 ≤2 折。
 - `1.5.0`（2026-12-31）：**新增 ELK（Eclipse Layout Kernel）布局后端**——调研 Graphviz/dagre/yFiles/OGDF/elkjs 后
   选型 elkjs（分层+正交+端口约束+层级嵌套，JS 可嵌入）：spec 写 `"engine": "elk"`（或 `--engine elk`）启用，
   需要 Node ≥16 + `npm i elkjs`，不可用自动回退 classic。分工：模块内部（固定模块，分组标 `"data": {"fixed": true}`）
   由 Python 预排竖向堆叠 + 端口等距对称 + 0 折直连，模块间对齐/层距/正交通道/端口排序交给 ELK；
-  `som_carrier` 已迁移（8.74×6.36 → **8.09×5.91**，A4 主字 8.6pt，0 error/0 warn/0 交叉，全部连线 ≤2 折）。
+`som_carrier` 曾试迁移后回退（见 1.5.1），其余 34 例仍走 classic，可逐图迁移。
   其余 34 例仍走 classic，可逐图迁移。
 - `1.4.2`（2026-12-31）：`som_carrier` 按标注二次重排——左列外部接口按信号归类自上而下排 `DC → USB Type-C → RJ45 → 摄像头 FPC → 40-pin 扩展排针`，
   USB 路移到 RJ45 上方后不再与网口线并行抢道，PHY 与 SoC 同行 `RGMII` 成为 0 折直线；摄像头 FPC 与 40-pin 均落到左侧；
